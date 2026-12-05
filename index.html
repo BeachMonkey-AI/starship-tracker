@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starship V3 fleet tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a fleet status board, dense and exact
+   IDEA the Starbase pad board at night: steel, frost, engine flame
+   PICTURE one card per booster and ship pairing, each lane a line drawn to scale in days with milestone dots
+   COLOUR night ground; steel assembly, frost cryo, flame static fire; gold caught, sea splash, red lost
+   TYPE Barlow Condensed for serials and titles + Inter for text
+   LAYOUT title, finding and legend, a day ruler, then cards newest first; phone keeps the same lanes, narrower */
+:root{color-scheme:dark;--bg:#0a0d12;--panel:#121821;--line:#2a3444;--ink:#eef2f6;--mute:#9aa7b6;--steel:#cfd7e1;--asm:#8e9aab;--out:#3b4658;--cry:#bfe3ff;--fir:#ff6b1f;--catch:#ffc940;--splash:#1fa8cc;--lost:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,44px) max(4vw,16px) 8px;max-width:1240px;margin:0 auto}
+.list{padding:0 max(4vw,16px) 24px;max-width:1240px;margin:0 auto}
+h1,.fn,.vid,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance;max-width:22ch}
+.lead{max-width:66ch;color:var(--mute);margin:0 0 14px}
+.lead b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:22px;height:6px;border-radius:3px;display:inline-block}
+.kd{width:12px;height:12px;border-radius:50%;display:inline-block}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center}
+.ruler{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 14px 4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.ruler .vid{font:13px Inter,sans-serif;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;margin-bottom:10px}
+.card.pend{border-color:color-mix(in srgb,var(--fir) 55%,var(--line))}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:4px}
+.fn{font-size:26px;font-weight:700;line-height:1}
+.pair{font-weight:600}
+.when{color:var(--mute);font-size:14px}
+.chip{font-size:13px;border-radius:999px;padding:1px 10px;border:1px solid var(--line);white-space:nowrap}
+.chip.act{border-color:var(--fir);color:var(--fir)}.chip.c{border-color:var(--catch);color:var(--catch)}.chip.s{border-color:var(--splash);color:#7fd8ee}.chip.x{border-color:var(--lost);color:var(--lost)}
+.days{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.vid{font-size:20px;font-weight:700}
+.trk{position:relative;height:46px}
+.ruler .trk{height:22px}
+.gt{position:absolute;top:4px;bottom:16px;border-left:1px solid var(--line);opacity:.6}
+.rl{position:absolute;top:2px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.rl.first{transform:none}
+.sg{position:absolute;top:13px;height:6px;border-radius:3px}
+.sg.asm{background:var(--asm)}.sg.out{background:var(--out);height:3px;top:14.5px}.sg.cry{background:var(--cry)}.sg.fir{background:var(--fir)}
+.pj{position:absolute;top:15px;height:0;border-top:2px dashed var(--fir)}
+.nw{position:absolute;top:6px;height:20px;border-left:2px solid var(--ink);transform:translateX(-1px)}
+.dl{position:absolute;top:26px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap;line-height:1.3}
+.dt{position:absolute;top:16px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--panel);padding:0;cursor:pointer;display:grid;place-items:center;color:#0a0d12;z-index:1}
+.dt::after{content:"";position:absolute;inset:-10px}
+.dt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dt.a{background:var(--steel)}.dt.c{background:var(--cry)}.dt.s{background:var(--fir)}
+.dt.p{background:var(--panel);border:2px solid var(--ink)}
+.dt.l{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;background:var(--fir);border:2px solid var(--ink)}
+.dt.n{width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--panel);border:2px dashed var(--fir)}
+.dt.oc,.dt.os,.dt.ox{width:20px;height:20px;margin:-10px 0 0 -10px;border:0}
+.dt.oc{background:var(--catch)}.dt.os{background:var(--splash)}.dt.ox{background:var(--lost)}
+.dt svg{width:12px;height:12px;display:block}
+.note{margin:4px 0 0;font-size:14px;color:var(--mute);max-width:90ch}
+#tip{position:fixed;z-index:9;max-width:280px;background:#1b2431;border:1px solid #3a475b;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45);display:none}
+#tip p{margin:0}#tip p+p{margin-top:4px}
+#tip b{font-weight:600}
+#tip i{font-style:normal;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);max-width:90ch;padding:0 max(4vw,16px) 32px;margin:0 auto;max-width:1240px}
+.src p{margin:0 0 6px;max-width:90ch}
+@media(max-width:600px){
+.row{grid-template-columns:38px minmax(0,1fr)}
+.card{padding:10px 10px 8px}
+.ruler{padding:8px 10px 4px}
+.vid{font-size:17px}
+.fn{font-size:23px}
+.days{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="band">
+<h1 id="hl">Starship V3 fleet tracker</h1>
+<p class="lead"><b id="lb"></b> <span id="ld"></span> Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot for the milestone.</p>
+<div class="legend" id="lg"></div>
+</header>
+<div class="list">
+<div class="ruler row"><span class="vid">Days</span><div class="trk" id="rul"></div></div>
+<div id="cards"></div>
+</div>
+<footer class="src">
+<p>Data as of <span id="asof">Dec 5, 2026</span>, from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay.</p>
+<p id="cav"></p>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+function init(D){
+const TODAY=D.asOf,C=D.cards;
+const SPAN=Math.max(...C.map(c=>{const ends=c.L.flatMap(l=>l.m.map(e=>e[0])).concat(c.launch||[],c.pend?D.asOf:[]).sort();const st=c.L.map(l=>l.m[0][0]).sort()[0];return Math.round((new Date(ends[ends.length-1])-new Date(st))/864e5)}))+10;
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const diff=(a,b)=>Math.round((dd(b)-dd(a))/864e5);
+const fmt=s=>{const d=dd(s);return MN[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()};
+const IC={c:'<path d="M3 1v10M9 1v10M3 4h6" stroke="currentColor" stroke-width="2" fill="none"/>',s:'<path d="M1 7c1.7-2.5 3.3 2.5 5 0s3.3 2.5 5 0" stroke="currentColor" stroke-width="2" fill="none"/>',x:'<path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="2.2"/>'};
+const PR={a:0,p:1,c:2,s:3,n:4,l:5,o:6};
+
+for(const c of C){
+ c.start=c.L.map(l=>l.m[0][0]).sort()[0];
+ const done=c.L.some(l=>l.m.some(m=>m[1]==='l'));
+ c.daysTxt=c.launch&&done?`${diff(c.start,c.launch)} days stacking to launch`:c.net?`${diff(c.start,TODAY)} days so far, ${diff(c.start,c.launch)} if it flies Dec 16`:c.t==='Booster 18'?`${diff(c.start,'2025-11-21')} days, stacking to loss`:`${diff(c.start,TODAY)} days so far`;
+}
+
+document.getElementById('lg').innerHTML=
+ [['var(--asm)','Assembly'],['var(--out)','Outfitting'],['var(--cry)','Cryo tests and engines'],['var(--fir)','Static fires and pad']].map(([c,t])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join('')+
+ [['background:var(--steel)','Stacking'],['background:var(--cry)','Cryo test'],['background:var(--fir)','Static fire'],['border:2px solid var(--ink)','Pad or move'],['background:var(--fir);border:2px solid var(--ink)','Launch'],['background:var(--catch)','Caught'],['background:var(--splash)','Splashdown'],['background:var(--lost)','Lost'],['border:2px dashed var(--fir)','Planned']].map(([s,t])=>`<span><i class="kd" style="${s}"></i>${t}</span>`).join('')+
+ `<span><i style="display:inline-block;height:14px;border-left:2px solid var(--ink)"></i>Today</span>`;
+
+document.getElementById('cards').innerHTML=C.map((c,ci)=>`<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${c.L.map((l,li)=>`<div class="row"><span class="vid">${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>`).join('');
+
+const tips=[];
+function lane(el){
+ const c=C[+el.dataset.c],l=c.L[+el.dataset.l],W=el.clientWidth;
+ if(!W)return;
+ const x=s=>Math.min(W-2,diff(c.start,s)*W/SPAN);
+ const m=l.m,ends=m.find(e=>e[1]==='o'),launched=m.find(e=>e[1]==='l');
+ const endD=ends?ends[0]:TODAY;
+ let h='';
+ for(let d=30;d<SPAN;d+=30)h+=`<i class="gt" style="left:${(d*W/SPAN).toFixed(1)}px"></i>`;
+ const idx=t=>m.findIndex(e=>e[1]===t);
+ let lastA=-1;m.forEach((e,i)=>{if(e[1]==='a')lastA=i});
+ const fC=idx('c'),fS=idx('s'),fL=launched?launched[0]:null;
+ const sp=[];
+ if(l.stk)sp.push(['asm',m[0][0],TODAY]);
+ else{
+  if(lastA>0)sp.push(['asm',m[0][0],m[lastA][0]]);
+  const aEnd=m[lastA][0];
+  if(fC<0)sp.push(['out',aEnd,endD]);
+  else{
+   sp.push(['out',aEnd,m[fC][0]]);
+   const cEnd=fS>=0?m[fS][0]:(fL||TODAY);
+   sp.push(['cry',m[fC][0],cEnd]);
+   if(fS>=0)sp.push(['fir',m[fS][0],fL||TODAY]);
+  }
+ }
+ for(const[k,a,b]of sp){const x1=x(a),x2=x(b),w=x2-x1;if(w<=0)continue;h+=`<i class="sg ${k}" style="left:${x1.toFixed(1)}px;width:${w.toFixed(1)}px"></i>`;
+  if(w>=38)h+=`<span class="dl" style="left:${(x1+w/2).toFixed(1)}px">${diff(a,b)} d</span>`}
+ const items=m.slice();
+ if(!ends){
+  const xt=x(TODAY);
+  if(c.launch){h+=`<i class="pj" style="left:${xt}px;width:${(x(c.launch)-xt).toFixed(1)}px"></i>`;items.push([c.launch,'n','Planned launch, no earlier than this date (tracking documents, not SpaceX)'])}
+  else if(c.t!=='In the factory'){const w=Math.min(28,W-2-xt);if(w>4)h+=`<i class="pj" style="left:${xt}px;width:${w}px"></i>`}
+  h+=`<i class="nw" style="left:${xt.toFixed(1)}px"></i>`;
+ }
+ const gs=[];
+ for(const it of items){const xi=x(it[0]),g=gs[gs.length-1];if(g&&xi-g.x<11){g.its.push(it);g.x=(g.x*(g.its.length-1)+xi)/g.its.length}else gs.push({x:xi,its:[it]})}
+ for(const g of gs){
+  const top=g.its.reduce((a,b)=>PR[b[1]]>=PR[a[1]]?b:a);
+  const cls=top[1]==='o'?'o'+top[3]:top[1];
+  const k=tips.length;
+  tips.push(g.its.map(it=>`<p><b>${fmt(it[0])}</b> · ${it[2]}<br><i>Day ${diff(c.start,it[0])}${fL&&it[0]<fL?` · ${diff(it[0],fL)} days before launch`:''}</i></p>`).join(''));
+  const lbl=g.its.map(it=>fmt(it[0])+': '+it[2]).join('; ');
+  h+=`<button class="dt ${cls}" style="left:${g.x.toFixed(1)}px" data-k="${k}" aria-label="${l.id} ${lbl.replace(/"/g,'&quot;')}">${top[1]==='o'?`<svg viewBox="0 0 12 12">${IC[top[3]]}</svg>`:''}</button>`;
+ }
+ el.innerHTML=h;
+}
+function ruler(){
+ const el=document.getElementById('rul'),W=el.clientWidth;if(!W)return;
+ const step=W<420?60:30;let h=`<span class="rl first" style="left:0">0</span>`;
+ for(let d=step;d<SPAN;d+=step){const lx=d*W/SPAN;if(W-lx<24)break;h+=`<span class="rl" style="left:${lx.toFixed(1)}px">${d}${d+step>=SPAN||W-(d+step)*W/SPAN<40?' d':''}</span>`}
+ el.innerHTML=h;
+}
+function draw(){tips.length=0;ruler();document.querySelectorAll('#cards .trk').forEach(lane);hide()}
+
+const tip=document.getElementById('tip');let cur=null;
+function show(b){
+ cur=b;tip.innerHTML=tips[+b.dataset.k];tip.style.display='block';
+ const r=b.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,vw=document.documentElement.clientWidth;
+ let left=r.left+r.width/2-tw/2;left=Math.max(8,Math.min(vw-tw-8,left));
+ let top=r.top-th-10;if(top<8)top=r.bottom+10;
+ tip.style.left=left+'px';tip.style.top=top+'px';
+}
+function hide(){cur=null;tip.style.display='none'}
+const box=document.getElementById('cards');
+box.addEventListener('pointerover',e=>{const b=e.target.closest('.dt');if(b&&e.pointerType==='mouse')show(b)});
+box.addEventListener('pointerout',e=>{const b=e.target.closest('.dt');if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hide()});
+box.addEventListener('click',e=>{const b=e.target.closest('.dt');if(!b)return;e.stopPropagation();show(b)});
+box.addEventListener('focusin',e=>{const b=e.target.closest('.dt');if(b)show(b)});
+box.addEventListener('focusout',hide);
+document.addEventListener('click',e=>{if(!e.target.closest('.dt'))hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+window.addEventListener('scroll',hide,{passive:true});
+
+document.getElementById('asof').textContent=fmt(TODAY);
+for(const[i,k]of[['hl','headline'],['lb','leadBold'],['ld','lead'],['cav','caveats']])if(D[k])document.getElementById(i).textContent=D[k];
+const ro=new ResizeObserver(draw);ro.observe(box);
+draw();
+}
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{document.getElementById('cards').textContent='Could not load data.json ('+e.message+').'});
+}
+</script>
+</body>
+</html>

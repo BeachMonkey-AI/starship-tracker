@@ -1,0 +1,704 @@
+{
+ "asOf": "2026-12-05",
+ "headline": "Starship V3: stacking to launch fell from 222 days to 137",
+ "leadBold": "Flight 16 (Booster 23 + Ship 43) is next, no earlier than Dec 16.",
+ "lead": "Booster 24 is being readied to ship to Florida for Flight 17.",
+ "caveats": "Not confirmed by SpaceX: Flight 16's Dec 16 date comes from tracking documents, and one tracker estimates Dec 21. Flight 17's pairing (B24 + S44) and its Florida pad are reported, not announced. B24's cryo test is dated Nov 22 by one source and Nov 23 by another; S41's static fires are Aug 19–20 or Aug 20–21 depending on source. NASASpaceflight reported a six-engine fire for S43 on Dec 5 that no other source shows yet, so it isn't plotted.",
+ "note": "Milestone dates per vehicle. Types: a=assembly/stacking, c=cryo test, s=static fire, p=pad/move/other, l=launch, o=outcome (4th field: c caught, s splashdown, x lost). Card 'launch' is the flight date or NET; 'net':1 marks a planned date; 'pend':1 marks not yet flown; 'stk':1 on a lane marks still stacking. headline, leadBold, lead and caveats are the page's top text and footer; update them with the data.",
+ "cards": [
+  {
+   "t": "In the factory",
+   "when": "Not yet paired",
+   "st": "Stacking",
+   "sc": "act",
+   "pend": 1,
+   "note": "Next in line. No flights assigned yet; trackers guess early 2027.",
+   "L": [
+    {
+     "id": "B25",
+     "stk": 1,
+     "m": [
+      [
+       "2026-11-02",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ]
+     ]
+    },
+    {
+     "id": "S45",
+     "m": [
+      [
+       "2026-10-22",
+       "a",
+       "Stacking began in Mega Bay 2"
+      ],
+      [
+       "2026-11-10",
+       "a",
+       "Stacking complete, outfitting"
+      ]
+     ]
+    },
+    {
+     "id": "S46",
+     "stk": 1,
+     "m": [
+      [
+       "2026-11-19",
+       "a",
+       "Stacking began in Mega Bay 2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 17",
+   "when": "Date TBD · LC-39A, Florida",
+   "st": "Readying for Florida",
+   "sc": "act",
+   "pend": 1,
+   "launch": null,
+   "note": "Expected first Starship launch from Florida. B24 was tipped horizontal Dec 4 for the barge trip; engines get fitted in Florida. Pairing reported, not confirmed.",
+   "L": [
+    {
+     "id": "B24",
+     "m": [
+      [
+       "2026-09-28",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2026-10-30",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-11-20",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2026-11-23",
+       "c",
+       "Cryo proof test"
+      ],
+      [
+       "2026-11-24",
+       "p",
+       "Rolled back with S44"
+      ],
+      [
+       "2026-12-04",
+       "p",
+       "Tipped horizontal in Gigabay to ship to Florida"
+      ]
+     ]
+    },
+    {
+     "id": "S44",
+     "m": [
+      [
+       "2026-09-22",
+       "a",
+       "Stacking began in Mega Bay 2"
+      ],
+      [
+       "2026-10-20",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-11-20",
+       "c",
+       "Cryo testing began (3 test days)"
+      ],
+      [
+       "2026-11-23",
+       "c",
+       "Cryo testing complete"
+      ],
+      [
+       "2026-11-24",
+       "p",
+       "Rolled back with B24; engines going in"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 16",
+   "when": "NET Dec 16, 2026 · Starbase",
+   "st": "Static fires under way",
+   "sc": "act",
+   "pend": 1,
+   "launch": "2026-12-16",
+   "net": 1,
+   "note": "Ship lit one engine Dec 4 in a deorbit-burn test. Six-engine fire and the booster’s 33-engine fire at Pad 2 are next. Likely another dual catch try.",
+   "L": [
+    {
+     "id": "B23",
+     "m": [
+      [
+       "2026-08-14",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2026-09-25",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-10-13",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2026-10-15",
+       "c",
+       "Cryo proof test (only one recorded)"
+      ],
+      [
+       "2026-10-27",
+       "p",
+       "Back at Massey’s, Oct 27–30"
+      ],
+      [
+       "2026-11-15",
+       "p",
+       "Engines being installed"
+      ]
+     ]
+    },
+    {
+     "id": "S43",
+     "m": [
+      [
+       "2026-08-18",
+       "a",
+       "Stacking began in Mega Bay 2"
+      ],
+      [
+       "2026-09-15",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-10-23",
+       "c",
+       "Cryo proof tests (two that evening)"
+      ],
+      [
+       "2026-10-26",
+       "p",
+       "Catch-practice lifts at Pad 2, Oct 26–27"
+      ],
+      [
+       "2026-11-03",
+       "p",
+       "Lifted to catch height at Pad 2"
+      ],
+      [
+       "2026-12-04",
+       "s",
+       "1-engine static fire, ~14 s deorbit burn test"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 15",
+   "when": "Nov 13, 2026",
+   "st": "Ship caught, booster lost",
+   "sc": "c",
+   "launch": "2026-11-13",
+   "note": "Ship flew 14 orbits, deployed 26 Starlink V3 satellites and was caught by the tower, a first. Booster aborted its catch and was lost over the Gulf.",
+   "L": [
+    {
+     "id": "B22",
+     "m": [
+      [
+       "2026-06-29",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2026-08-14",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-09-08",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2026-09-09",
+       "c",
+       "Cryo proof test 1"
+      ],
+      [
+       "2026-09-10",
+       "c",
+       "Cryo proof test 2"
+      ],
+      [
+       "2026-10-24",
+       "p",
+       "Rolled to Pad 2"
+      ],
+      [
+       "2026-10-25",
+       "s",
+       "33-engine static fire, ~15 s"
+      ],
+      [
+       "2026-11-10",
+       "p",
+       "On the launch mount"
+      ],
+      [
+       "2026-11-13",
+       "l",
+       "Launch, Flight 15"
+      ],
+      [
+       "2026-11-13",
+       "o",
+       "Catch aborted; lost over the Gulf",
+       "x"
+      ]
+     ]
+    },
+    {
+     "id": "S42",
+     "m": [
+      [
+       "2026-07-03",
+       "a",
+       "Stacking began in Mega Bay 2"
+      ],
+      [
+       "2026-07-24",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-09-03",
+       "c",
+       "Two cryo proof tests"
+      ],
+      [
+       "2026-09-10",
+       "p",
+       "Catch rehearsals at Pad 2, Sep 10 and 12"
+      ],
+      [
+       "2026-10-09",
+       "c",
+       "Third cryo test"
+      ],
+      [
+       "2026-10-26",
+       "s",
+       "1-engine static fire"
+      ],
+      [
+       "2026-10-27",
+       "s",
+       "6-engine static fire, ~60 s"
+      ],
+      [
+       "2026-11-12",
+       "p",
+       "Stacked on B22"
+      ],
+      [
+       "2026-11-13",
+       "l",
+       "Launch, Flight 15"
+      ],
+      [
+       "2026-11-14",
+       "o",
+       "Caught by the tower after 14 orbits",
+       "c"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 14",
+   "when": "Sep 28, 2026",
+   "st": "First orbit",
+   "sc": "s",
+   "launch": "2026-09-28",
+   "note": "First Starship in orbit; 26 Starlink V3 satellites deployed. One ship engine quit early, so it came home after about 3 hours. First V3 booster soft splashdown.",
+   "L": [
+    {
+     "id": "B21",
+     "m": [
+      [
+       "2026-05-07",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2026-06-28",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-07-18",
+       "c",
+       "Cryo proof tests begin (Jul 18–20)"
+      ],
+      [
+       "2026-07-20",
+       "c",
+       "Cryo proof test 3"
+      ],
+      [
+       "2026-08-28",
+       "s",
+       "33-engine static fire, ~15 s"
+      ],
+      [
+       "2026-09-21",
+       "p",
+       "Rolled to Pad 2"
+      ],
+      [
+       "2026-09-24",
+       "p",
+       "Wet dress rehearsal"
+      ],
+      [
+       "2026-09-26",
+       "p",
+       "S41 stacked on top"
+      ],
+      [
+       "2026-09-28",
+       "l",
+       "Launch, Flight 14"
+      ],
+      [
+       "2026-09-28",
+       "o",
+       "Soft splashdown in the Gulf, first for V3",
+       "s"
+      ]
+     ]
+    },
+    {
+     "id": "S41",
+     "m": [
+      [
+       "2026-04-17",
+       "a",
+       "Stacking began in Mega Bay 2"
+      ],
+      [
+       "2026-05-20",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-06-29",
+       "c",
+       "Cryo proof tests (Jun 29–30)"
+      ],
+      [
+       "2026-08-19",
+       "s",
+       "1-engine static fire"
+      ],
+      [
+       "2026-08-20",
+       "s",
+       "6-engine static fire"
+      ],
+      [
+       "2026-09-23",
+       "p",
+       "Rolled to the launch site"
+      ],
+      [
+       "2026-09-28",
+       "l",
+       "Launch, Flight 14"
+      ],
+      [
+       "2026-09-28",
+       "o",
+       "First orbit; splashdown north of Hawaii",
+       "s"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 13",
+   "when": "Jul 24, 2026",
+   "st": "Ship recovered",
+   "sc": "s",
+   "launch": "2026-07-24",
+   "note": "First Starlink V3 deployment. Booster lost engines on the landing burn. Ship was the first to survive splashdown intact and is back at Starbase.",
+   "L": [
+    {
+     "id": "B20",
+     "m": [
+      [
+       "2026-02-05",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2026-04-30",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-06-06",
+       "c",
+       "Cryo proof tests (Jun 5–7)"
+      ],
+      [
+       "2026-07-09",
+       "p",
+       "Mounted on Pad 2"
+      ],
+      [
+       "2026-07-10",
+       "s",
+       "33-engine static fire, ~25 s, longest yet"
+      ],
+      [
+       "2026-07-22",
+       "p",
+       "Spin prime after an engine swap"
+      ],
+      [
+       "2026-07-24",
+       "l",
+       "Launch, Flight 13"
+      ],
+      [
+       "2026-07-24",
+       "o",
+       "Landing burn failed; lost in the Gulf",
+       "x"
+      ]
+     ]
+    },
+    {
+     "id": "S40",
+     "m": [
+      [
+       "2026-01-31",
+       "a",
+       "Stacking began in Mega Bay 2"
+      ],
+      [
+       "2026-03-02",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-05-04",
+       "c",
+       "Cryo proof tests (May 3–5)"
+      ],
+      [
+       "2026-06-25",
+       "s",
+       "1-engine static fire"
+      ],
+      [
+       "2026-07-01",
+       "s",
+       "6-engine static fire, 60 s"
+      ],
+      [
+       "2026-07-24",
+       "l",
+       "Launch, Flight 13"
+      ],
+      [
+       "2026-07-24",
+       "o",
+       "Intact splashdown; recovered and shipped home",
+       "s"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 12",
+   "when": "May 22, 2026",
+   "st": "First V3 flight",
+   "sc": "s",
+   "launch": "2026-05-22",
+   "note": "First V3 flight and first launch from Pad 2. Booster’s boostback failed and it was lost; ship lost one engine but splashed down in the Indian Ocean.",
+   "L": [
+    {
+     "id": "B19",
+     "m": [
+      [
+       "2025-11-27",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2025-12-24",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-02-01",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2026-02-03",
+       "c",
+       "Cryo proof tests begin (Feb 3–7)"
+      ],
+      [
+       "2026-02-07",
+       "c",
+       "Cryo proof tests 3 and 4"
+      ],
+      [
+       "2026-03-08",
+       "p",
+       "Rolled to Pad 2"
+      ],
+      [
+       "2026-03-16",
+       "s",
+       "10-engine static fire, cut short by a pad issue"
+      ],
+      [
+       "2026-04-15",
+       "s",
+       "33-engine static fire, cut short"
+      ],
+      [
+       "2026-05-07",
+       "s",
+       "33-engine static fire, full duration"
+      ],
+      [
+       "2026-05-11",
+       "p",
+       "Wet dress rehearsal"
+      ],
+      [
+       "2026-05-22",
+       "l",
+       "Launch, Flight 12"
+      ],
+      [
+       "2026-05-22",
+       "o",
+       "Boostback failed; lost in the Gulf",
+       "x"
+      ]
+     ]
+    },
+    {
+     "id": "S39",
+     "m": [
+      [
+       "2025-10-12",
+       "a",
+       "Stacking began in Mega Bay 2"
+      ],
+      [
+       "2025-11-15",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2026-02-28",
+       "c",
+       "Cryo proof tests (Feb 28–Mar 4)"
+      ],
+      [
+       "2026-04-14",
+       "s",
+       "6-engine static fire, 60 s"
+      ],
+      [
+       "2026-05-09",
+       "p",
+       "Stacked on B19"
+      ],
+      [
+       "2026-05-11",
+       "p",
+       "Wet dress rehearsal"
+      ],
+      [
+       "2026-05-22",
+       "l",
+       "Launch, Flight 12"
+      ],
+      [
+       "2026-05-22",
+       "o",
+       "Splashdown in the Indian Ocean",
+       "s"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Booster 18",
+   "when": "Nov 2025",
+   "st": "Lost in testing",
+   "sc": "x",
+   "launch": null,
+   "note": "The first V3 booster. Destroyed a day into ground testing when a gas-system pressure test failed; no engines or propellant aboard. It was meant to fly Flight 12.",
+   "L": [
+    {
+     "id": "B18",
+     "m": [
+      [
+       "2025-05-19",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2025-11-05",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2025-11-20",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2025-11-21",
+       "o",
+       "Destroyed in a gas-system pressure test",
+       "x"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
