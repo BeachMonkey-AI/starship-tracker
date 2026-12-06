@@ -13,7 +13,7 @@
    PICTURE one card per booster and ship pairing, each lane a line drawn to scale in days with milestone dots
    COLOUR night ground; steel assembly, frost cryo, flame static fire; gold caught, sea splash, red lost
    TYPE Barlow Condensed for serials and titles + Inter for text
-   LAYOUT brand line, finding as headline, cadence tiles, then assembly-to-launch: key, day ruler, V3 and V2 cards newest first; phone keeps the same lanes */
+   LAYOUT title and update time; Cadence: build-time finding and tiles; Assembly to launch: next flight, key, day ruler, cards newest first */
 :root{color-scheme:dark;--bg:#0a0d12;--panel:#121821;--line:#2a3444;--ink:#eef2f6;--mute:#9aa7b6;--steel:#cfd7e1;--asm:#8e9aab;--out:#3b4658;--cry:#bfe3ff;--fir:#ff6b1f;--catch:#ffc940;--splash:#1fa8cc;--lost:#ff5a5a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -24,10 +24,12 @@ h1,.fn,.vid,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter
 h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance;max-width:22ch}
 .lead{max-width:66ch;color:var(--mute);margin:0 0 14px}
 .lead b{color:var(--ink);font-weight:600}
-.brand{font-size:14px;color:var(--mute);margin:0 0 6px}.brand b{color:var(--fir);font-weight:600}
+.stamp{color:var(--mute);font-size:14px;margin:-4px 0 14px}
 .sec{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
-.chart{padding-bottom:10px;padding-top:6px;border-top:0}.chart .sh{border-top:1px solid var(--line);padding-top:14px}
-.sh{font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 2px}
+.chart{padding-bottom:10px;padding-top:6px;border-top:0}.chart .kick{border-top:1px solid var(--line);padding-top:14px}
+.kick{font-size:14px;font-weight:600;color:var(--fir);margin:0 0 2px}
+.sh{font:700 clamp(24px,3.2vw,32px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 10px;text-wrap:balance;max-width:40ch}
+.sub{color:var(--mute);margin:-6px 0 12px;max-width:70ch}
 .how{font-size:14px;color:var(--mute);margin:0 0 10px;max-width:80ch}
 .keyp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 28px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 6px;margin:8px 0 0;align-items:start}
 .kh{font:600 14px Inter,sans-serif;margin:0 0 2px}.keyp .how{margin:0 0 6px}
@@ -112,17 +114,18 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 </head>
 <body>
 <header class="band">
-<p class="brand"><b>Starship Tracker</b> · Updated <span id="rf"></span></p>
-<h1 id="hl">Starship fleet tracker</h1>
-<p class="lead"><b id="lb"></b> <span id="ld"></span></p>
+<h1>Starship Tracker</h1>
+<p class="stamp">Updated <span id="rf"></span></p>
 <section class="sec" aria-labelledby="h-cad">
-<h2 class="sh" id="h-cad">Cadence</h2>
-<p class="how">How long each vehicle takes from first stacking to launch, and how often Starship flies.</p>
+<p class="kick" id="h-cad">Cadence</p>
+<h2 class="sh" id="hl"></h2>
 <div class="kpis" id="kp"></div>
 </section>
 </header>
 <section class="band sec chart" aria-labelledby="h-asm">
-<h2 class="sh" id="h-asm">Assembly to launch</h2>
+<p class="kick" id="h-asm">Assembly to launch</p>
+<h2 class="sh" id="lb"></h2>
+<p class="sub" id="ld"></p>
 <div class="keyp"><div><h3 class="kh">How to read it</h3><p class="how">Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot or bar for the milestone or the duration.</p></div><div class="legend" id="lg"></div></div>
 </section>
 <div class="list">
