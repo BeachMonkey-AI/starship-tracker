@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Starship V3 fleet tracker</title>
+<title>Starship fleet tracker</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +13,7 @@
    PICTURE one card per booster and ship pairing, each lane a line drawn to scale in days with milestone dots
    COLOUR night ground; steel assembly, frost cryo, flame static fire; gold caught, sea splash, red lost
    TYPE Barlow Condensed for serials and titles + Inter for text
-   LAYOUT title, finding and legend, a day ruler, then cards newest first; phone keeps the same lanes, narrower */
+   LAYOUT title, finding and legend, a day ruler, then V3 and V2 groups, cards newest first; phone keeps the same lanes, narrower */
 :root{color-scheme:dark;--bg:#0a0d12;--panel:#121821;--line:#2a3444;--ink:#eef2f6;--mute:#9aa7b6;--steel:#cfd7e1;--asm:#8e9aab;--out:#3b4658;--cry:#bfe3ff;--fir:#ff6b1f;--catch:#ffc940;--splash:#1fa8cc;--lost:#ff5a5a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -27,7 +28,12 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sw{width:22px;height:6px;border-radius:3px;display:inline-block}
 .kd{width:12px;height:12px;border-radius:50%;display:inline-block}
-.row{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center}
+.row{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}
+.vid{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.vi{width:26px;height:9px;flex:none;color:var(--steel);opacity:.75}
+.era{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.era:first-child{margin-top:0}
+.era small{font:14px Inter,sans-serif;color:var(--mute)}
 .ruler{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 14px 4px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .ruler .vid{font:13px Inter,sans-serif;color:var(--mute)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;margin-bottom:10px}
@@ -68,7 +74,9 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .src{font-size:13px;color:var(--mute);max-width:90ch;padding:0 max(4vw,16px) 32px;margin:0 auto;max-width:1240px}
 .src p{margin:0 0 6px;max-width:90ch}
 @media(max-width:600px){
-.row{grid-template-columns:38px minmax(0,1fr)}
+.row{grid-template-columns:66px minmax(0,1fr)}
+.vi{width:18px;height:7px}
+.vid{gap:3px}
 .card{padding:10px 10px 8px}
 .ruler{padding:8px 10px 4px}
 .vid{font-size:17px}
@@ -79,7 +87,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 </head>
 <body>
 <header class="band">
-<h1 id="hl">Starship V3 fleet tracker</h1>
+<h1 id="hl">Starship fleet tracker</h1>
 <p class="lead"><b id="lb"></b> <span id="ld"></span> Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot for the milestone.</p>
 <div class="legend" id="lg"></div>
 </header>
@@ -88,7 +96,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <div id="cards"></div>
 </div>
 <footer class="src">
-<p>Data as of <span id="asof">Dec 5, 2026</span>, from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay.</p>
+<p>Data as of <span id="asof">Dec 5, 2026</span>, from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
 <p id="cav"></p>
 </footer>
 <div id="tip" role="tooltip"></div>
@@ -104,11 +112,15 @@ const diff=(a,b)=>Math.round((dd(b)-dd(a))/864e5);
 const fmt=s=>{const d=dd(s);return MN[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()};
 const IC={c:'<path d="M3 1v10M9 1v10M3 4h6" stroke="currentColor" stroke-width="2" fill="none"/>',s:'<path d="M1 7c1.7-2.5 3.3 2.5 5 0s3.3 2.5 5 0" stroke="currentColor" stroke-width="2" fill="none"/>',x:'<path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="2.2"/>'};
 const PR={a:0,p:1,c:2,s:3,n:4,l:5,o:6};
+const VI={B:'<svg class="vi" viewBox="0 0 44 14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 4h3v6H1zM4 2.5h33v9H4zM37.6 2.5H41v9h-3.4zM38.2 4.4h2.2v1.3h-2.2zM38.2 8.3h2.2v1.3h-2.2zM33 .3h3v2.2h-3zM33 11.5h3v2.2h-3z"/></svg>',
+ S:'<svg class="vi" viewBox="0 0 44 14" aria-hidden="true"><path fill="currentColor" d="M1 4.5h2.6v5H1zM3.5 2.5h27v9h-27zM30.5 2.5C36 2.5 40 4.8 42.6 7 40 9.2 36 11.5 30.5 11.5zM4 2.5h8l-1.6-2.3H4zM4 11.5h8l-1.6 2.3H4zM29.5 2.5h5.2l-1.8-1.9h-3.4zM29.5 11.5h5.2l-1.8 1.9h-3.4z"/></svg>'};
+const ERA=Object.fromEntries((D.eras||[]).map(e=>[e.v,e]));
 
 for(const c of C){
  c.start=c.L.map(l=>l.m[0][0]).sort()[0];
  const done=c.L.some(l=>l.m.some(m=>m[1]==='l'));
- c.daysTxt=c.launch&&done?`${diff(c.start,c.launch)} days stacking to launch`:c.net?`${diff(c.start,TODAY)} days so far, ${diff(c.start,c.launch)} if it flies Dec 16`:c.t==='Booster 18'?`${diff(c.start,'2025-11-21')} days, stacking to loss`:`${diff(c.start,TODAY)} days so far`;
+ const gone=!c.launch&&c.L.flatMap(l=>l.m).find(m=>m[1]==='o');
+ c.daysTxt=c.launch&&done?`${diff(c.start,c.launch)} days stacking to launch`:c.net?`${diff(c.start,TODAY)} days so far, ${diff(c.start,c.launch)} if it flies ${fmt(c.launch).replace(/, \d+$/,'')}`:gone?`${diff(c.start,gone[0])} days, stacking to ${c.endTxt||'loss'}`:`${diff(c.start,TODAY)} days so far`;
 }
 
 document.getElementById('lg').innerHTML=
@@ -116,7 +128,7 @@ document.getElementById('lg').innerHTML=
  [['background:var(--steel)','Stacking'],['background:var(--cry)','Cryo test'],['background:var(--fir)','Static fire'],['border:2px solid var(--ink)','Pad or move'],['background:var(--fir);border:2px solid var(--ink)','Launch'],['background:var(--catch)','Caught'],['background:var(--splash)','Splashdown'],['background:var(--lost)','Lost'],['border:2px dashed var(--fir)','Planned']].map(([s,t])=>`<span><i class="kd" style="${s}"></i>${t}</span>`).join('')+
  `<span><i style="display:inline-block;height:14px;border-left:2px solid var(--ink)"></i>Today</span>`;
 
-document.getElementById('cards').innerHTML=C.map((c,ci)=>`<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${c.L.map((l,li)=>`<div class="row"><span class="vid">${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>`).join('');
+document.getElementById('cards').innerHTML=C.map((c,ci)=>`${c.v&&(ci===0||C[ci-1].v!==c.v)?`<h2 class="era">${(ERA[c.v]||{}).t||c.v}<small>${(ERA[c.v]||{}).sub||''}</small></h2>`:''}<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${c.L.map((l,li)=>`<div class="row"><span class="vid">${VI[l.id[0]]||''}${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>`).join('');
 
 const tips=[];
 function lane(el){
@@ -125,6 +137,7 @@ function lane(el){
  const x=s=>Math.min(W-2,diff(c.start,s)*W/SPAN);
  const m=l.m,ends=m.find(e=>e[1]==='o'),launched=m.find(e=>e[1]==='l');
  const endD=ends?ends[0]:TODAY;
+ const pre=ends&&!launched?m.filter(e=>e[1]!=='o').pop()[0]:null,stop=pre||endD;
  let h='';
  for(let d=30;d<SPAN;d+=30)h+=`<i class="gt" style="left:${(d*W/SPAN).toFixed(1)}px"></i>`;
  const idx=t=>m.findIndex(e=>e[1]===t);
@@ -135,13 +148,15 @@ function lane(el){
  else{
   if(lastA>0)sp.push(['asm',m[0][0],m[lastA][0]]);
   const aEnd=m[lastA][0];
-  if(fC<0)sp.push(['out',aEnd,endD]);
+  if(fC<0&&fS>=0){sp.push(['out',aEnd,m[fS][0]]);sp.push(['fir',m[fS][0],fL||stop])}
+  else if(fC<0)sp.push(['out',aEnd,stop]);
   else{
    sp.push(['out',aEnd,m[fC][0]]);
-   const cEnd=fS>=0?m[fS][0]:(fL||TODAY);
+   const cEnd=fS>=0?m[fS][0]:(fL||stop);
    sp.push(['cry',m[fC][0],cEnd]);
-   if(fS>=0)sp.push(['fir',m[fS][0],fL||TODAY]);
+   if(fS>=0)sp.push(['fir',m[fS][0],fL||(stop>m[fS][0]?stop:endD)]);
   }
+  if(pre&&pre<endD&&sp[sp.length-1][2]<endD)sp.push(['out',pre,endD]);
  }
  for(const[k,a,b]of sp){const x1=x(a),x2=x(b),w=x2-x1;if(w<=0)continue;h+=`<i class="sg ${k}" style="left:${x1.toFixed(1)}px;width:${w.toFixed(1)}px"></i>`;
   if(w>=38)h+=`<span class="dl" style="left:${(x1+w/2).toFixed(1)}px">${diff(a,b)} d</span>`}

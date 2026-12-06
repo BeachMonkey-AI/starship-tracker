@@ -1,10 +1,10 @@
 {
  "asOf": "2026-12-05",
- "headline": "Starship V3: stacking to launch fell from 222 days to 137",
+ "headline": "Starship V2 and V3: stacking to launch fell from 336 days to 137",
  "leadBold": "Flight 16 (Booster 23 + Ship 43) is next, no earlier than Dec 16.",
  "lead": "Booster 24 is being readied to ship to Florida for Flight 17.",
- "caveats": "Not confirmed by SpaceX: Flight 16's Dec 16 date comes from tracking documents, and one tracker estimates Dec 21. Flight 17's pairing (B24 + S44) and its Florida pad are reported, not announced. B24's cryo test is dated Nov 22 by one source and Nov 23 by another; S41's static fires are Aug 19–20 or Aug 20–21 depending on source. NASASpaceflight reported a six-engine fire for S43 on Dec 5 that no other source shows yet, so it isn't plotted.",
- "note": "Milestone dates per vehicle. Types: a=assembly/stacking, c=cryo test, s=static fire, p=pad/move/other, l=launch, o=outcome (4th field: c caught, s splashdown, x lost). Card 'launch' is the flight date or NET; 'net':1 marks a planned date; 'pend':1 marks not yet flown; 'stk':1 on a lane marks still stacking. headline, leadBold, lead and caveats are the page's top text and footer; update them with the data.",
+ "caveats": "Not confirmed by SpaceX: Flight 16's Dec 16 date comes from tracking documents, and one tracker estimates Dec 21. Flight 17's pairing (B24 + S44) and its Florida pad are reported, not announced. B24's cryo test is dated Nov 22 by one source and Nov 23 by another; S41's static fires are Aug 19–20 or Aug 20–21 depending on source. NASASpaceflight reported a six-engine fire for S43 on Dec 5 that no other source shows yet, so it isn't plotted. V2 build dates come mainly from Starship Desk’s ledger of community tracking, not SpaceX. For reflown boosters (B14-2, B15-2) the line starts when the booster went back into the Mega Bay after its first flight, so Flights 9 and 11 count from there.",
+ "note": "Milestone dates per vehicle. Types: a=assembly/stacking, c=cryo test, s=static fire, p=pad/move/other, l=launch, o=outcome (4th field: c caught, s splashdown, x lost). Card 'launch' is the flight date or NET; 'net':1 marks a planned date; 'pend':1 marks not yet flown; 'stk':1 on a lane marks still stacking. headline, leadBold, lead and caveats are the page's top text and footer; update them with the data. 'v' groups cards by version under the 'eras' headings. 'endTxt' words the day count for a vehicle lost or scrapped before flying (default 'loss').",
  "cards": [
   {
    "t": "In the factory",
@@ -51,7 +51,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "v": "V3"
   },
   {
    "t": "Flight 17",
@@ -127,7 +128,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "v": "V3"
   },
   {
    "t": "Flight 16",
@@ -209,7 +211,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "v": "V3"
   },
   {
    "t": "Flight 15",
@@ -331,7 +334,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "v": "V3"
   },
   {
    "t": "Flight 14",
@@ -443,7 +447,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "v": "V3"
   },
   {
    "t": "Flight 13",
@@ -540,7 +545,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "v": "V3"
   },
   {
    "t": "Flight 12",
@@ -662,7 +668,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "v": "V3"
   },
   {
    "t": "Booster 18",
@@ -698,7 +705,675 @@
       ]
      ]
     }
+   ],
+   "v": "V3"
+  },
+  {
+   "t": "Flight 11",
+   "v": "V2",
+   "when": "Oct 13, 2025 · Starbase",
+   "st": "Both splashed down",
+   "sc": "s",
+   "launch": "2025-10-13",
+   "note": "The last V2 flight. The reflown Booster 15 splashed down in the Gulf, and Ship 38 deployed eight Starlink simulators and made a controlled splashdown in the Indian Ocean.",
+   "L": [
+    {
+     "id": "B15-2",
+     "m": [
+      [
+       "2025-03-08",
+       "a",
+       "Back in Mega Bay 1 for refurbishment after Flight 8"
+      ],
+      [
+       "2025-09-06",
+       "p",
+       "On the launch mount at Pad 1"
+      ],
+      [
+       "2025-09-07",
+       "s",
+       "33-engine static fire, ~9 s"
+      ],
+      [
+       "2025-10-08",
+       "p",
+       "Back on the launch mount"
+      ],
+      [
+       "2025-10-13",
+       "l",
+       "Launch, Flight 11"
+      ],
+      [
+       "2025-10-13",
+       "o",
+       "Controlled splashdown in the Gulf",
+       "s"
+      ]
+     ]
+    },
+    {
+     "id": "S38",
+     "m": [
+      [
+       "2025-03-28",
+       "a",
+       "Stacking began (nose and payload bay)"
+      ],
+      [
+       "2025-05-28",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2025-07-27",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2025-07-30",
+       "c",
+       "Three cryo proof tests"
+      ],
+      [
+       "2025-09-17",
+       "p",
+       "Rolled to Pad 1 for static fire"
+      ],
+      [
+       "2025-09-22",
+       "s",
+       "6-engine static fire, ~8 s, after two aborted tries"
+      ],
+      [
+       "2025-10-11",
+       "p",
+       "Stacked on B15"
+      ],
+      [
+       "2025-10-13",
+       "l",
+       "Launch, Flight 11"
+      ],
+      [
+       "2025-10-13",
+       "o",
+       "Controlled splashdown in the Indian Ocean",
+       "s"
+      ]
+     ]
+    }
    ]
+  },
+  {
+   "t": "Flight 10",
+   "v": "V2",
+   "when": "Aug 26, 2025 · Starbase",
+   "st": "Both splashed down",
+   "sc": "s",
+   "launch": "2025-08-26",
+   "note": "V2’s first clean flight after three ship losses. Booster 16 flew a landing-burn test and splashed down in the Gulf; Ship 37 deployed eight Starlink simulators and splashed down in the Indian Ocean.",
+   "L": [
+    {
+     "id": "B16",
+     "m": [
+      [
+       "2024-10-16",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2024-12-26",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2025-02-28",
+       "c",
+       "Cryo proof test at Massey’s"
+      ],
+      [
+       "2025-03-04",
+       "c",
+       "Second cryo proof test"
+      ],
+      [
+       "2025-06-04",
+       "p",
+       "Rolled to Pad 1"
+      ],
+      [
+       "2025-06-06",
+       "s",
+       "33-engine static fire"
+      ],
+      [
+       "2025-08-21",
+       "p",
+       "On the launch mount"
+      ],
+      [
+       "2025-08-26",
+       "l",
+       "Launch, Flight 10"
+      ],
+      [
+       "2025-08-26",
+       "o",
+       "Landing-burn test, splashdown in the Gulf",
+       "s"
+      ]
+     ]
+    },
+    {
+     "id": "S37",
+     "m": [
+      [
+       "2025-02-26",
+       "a",
+       "Stacking began (nose and payload bay)"
+      ],
+      [
+       "2025-04-16",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2025-05-29",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2025-05-30",
+       "c",
+       "Three cryo proof tests"
+      ],
+      [
+       "2025-07-28",
+       "p",
+       "Rolled to Pad 1 (Massey’s was damaged)"
+      ],
+      [
+       "2025-07-31",
+       "s",
+       "1-engine static fire"
+      ],
+      [
+       "2025-08-01",
+       "s",
+       "6-engine static fire"
+      ],
+      [
+       "2025-08-13",
+       "p",
+       "Spin prime at Pad 1"
+      ],
+      [
+       "2025-08-23",
+       "p",
+       "Stacked on B16"
+      ],
+      [
+       "2025-08-26",
+       "l",
+       "Launch, Flight 10"
+      ],
+      [
+       "2025-08-26",
+       "o",
+       "Splashdown in the Indian Ocean",
+       "s"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 9",
+   "v": "V2",
+   "when": "May 27, 2025 · Starbase",
+   "st": "Both lost",
+   "sc": "x",
+   "launch": "2025-05-27",
+   "note": "The first reflown Super Heavy. Booster 14 broke up during a landing-burn test over the Gulf. Ship 35’s payload door stuck, then leaks cost it attitude control and it broke up on reentry.",
+   "L": [
+    {
+     "id": "B14-2",
+     "m": [
+      [
+       "2025-01-17",
+       "a",
+       "Back in Mega Bay 1 for refurbishment after Flight 7"
+      ],
+      [
+       "2025-04-01",
+       "p",
+       "Rolled to Pad 1"
+      ],
+      [
+       "2025-04-03",
+       "s",
+       "Static fire, the first for a flight-proven booster"
+      ],
+      [
+       "2025-05-12",
+       "p",
+       "On the launch mount, May 12–17"
+      ],
+      [
+       "2025-05-25",
+       "p",
+       "Stacked with S35"
+      ],
+      [
+       "2025-05-27",
+       "l",
+       "Launch, Flight 9"
+      ],
+      [
+       "2025-05-27",
+       "o",
+       "Lost during a landing-burn test over the Gulf",
+       "x"
+      ]
+     ]
+    },
+    {
+     "id": "S35",
+     "m": [
+      [
+       "2024-12-10",
+       "a",
+       "Stacking began (nose and payload bay)"
+      ],
+      [
+       "2025-02-03",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2025-03-11",
+       "c",
+       "Three cryo proof tests, Mar 11–12"
+      ],
+      [
+       "2025-04-30",
+       "s",
+       "1-engine static fire"
+      ],
+      [
+       "2025-05-01",
+       "s",
+       "6-engine static fire, cut short at ~36 s"
+      ],
+      [
+       "2025-05-12",
+       "s",
+       "6-engine static fire, ~64 s"
+      ],
+      [
+       "2025-05-22",
+       "p",
+       "Spin prime at Massey’s"
+      ],
+      [
+       "2025-05-25",
+       "p",
+       "Stacked on B14"
+      ],
+      [
+       "2025-05-27",
+       "l",
+       "Launch, Flight 9"
+      ],
+      [
+       "2025-05-27",
+       "o",
+       "Lost attitude control, broke up on reentry",
+       "x"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 8",
+   "v": "V2",
+   "when": "Mar 6, 2025 · Starbase",
+   "st": "Booster caught, ship lost",
+   "sc": "c",
+   "launch": "2025-03-06",
+   "note": "Booster 15 was caught by the tower. Ship 34 lost four engines near the end of its burn and broke up over the Caribbean, as Ship 33 had on Flight 7.",
+   "L": [
+    {
+     "id": "B15",
+     "m": [
+      [
+       "2024-06-06",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2024-09-24",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2024-12-20",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2024-12-27",
+       "c",
+       "Cryo proof tests, Dec 27–28"
+      ],
+      [
+       "2025-02-09",
+       "s",
+       "Static fire at Pad 1"
+      ],
+      [
+       "2025-02-25",
+       "p",
+       "On the launch mount"
+      ],
+      [
+       "2025-03-02",
+       "p",
+       "Stacked with S34"
+      ],
+      [
+       "2025-03-06",
+       "l",
+       "Launch, Flight 8"
+      ],
+      [
+       "2025-03-06",
+       "o",
+       "Caught by the tower",
+       "c"
+      ]
+     ]
+    },
+    {
+     "id": "S34",
+     "m": [
+      [
+       "2024-09-19",
+       "a",
+       "Stacking began (nose and payload bay)"
+      ],
+      [
+       "2024-11-18",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2025-01-15",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2025-01-17",
+       "c",
+       "Cryo proof tests, Jan 17–18"
+      ],
+      [
+       "2025-02-11",
+       "s",
+       "6-engine static fire, ~60 s"
+      ],
+      [
+       "2025-03-02",
+       "p",
+       "Stacked on B15"
+      ],
+      [
+       "2025-03-03",
+       "p",
+       "Launch scrubbed at T−40 s"
+      ],
+      [
+       "2025-03-06",
+       "l",
+       "Launch, Flight 8"
+      ],
+      [
+       "2025-03-06",
+       "o",
+       "Lost engines, broke up over the Caribbean",
+       "x"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Flight 7",
+   "v": "V2",
+   "when": "Jan 16, 2025 · Starbase",
+   "st": "Booster caught, ship lost",
+   "sc": "c",
+   "launch": "2025-01-16",
+   "note": "The first V2 flight and the second booster catch. Ship 33 had a fire in its aft section and broke up over the Caribbean about 8½ minutes in.",
+   "L": [
+    {
+     "id": "B14",
+     "m": [
+      [
+       "2024-02-15",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2024-04-26",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2024-10-03",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2024-10-04",
+       "c",
+       "Cryo proof tests, Oct 4–5"
+      ],
+      [
+       "2024-12-07",
+       "p",
+       "Spin prime at Pad 1"
+      ],
+      [
+       "2024-12-09",
+       "s",
+       "Static fire at Pad 1"
+      ],
+      [
+       "2024-12-31",
+       "p",
+       "On the launch mount"
+      ],
+      [
+       "2025-01-16",
+       "l",
+       "Launch, Flight 7"
+      ],
+      [
+       "2025-01-16",
+       "o",
+       "Caught by the tower",
+       "c"
+      ]
+     ]
+    },
+    {
+     "id": "S33",
+     "m": [
+      [
+       "2024-07-14",
+       "a",
+       "Stacking began (nose and payload bay)"
+      ],
+      [
+       "2024-08-23",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2024-10-26",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2024-10-29",
+       "c",
+       "Cryo proof tests, Oct 29–31"
+      ],
+      [
+       "2024-12-12",
+       "p",
+       "Spin prime at Massey’s"
+      ],
+      [
+       "2024-12-15",
+       "s",
+       "6-engine static fire, after a Dec 14 abort"
+      ],
+      [
+       "2024-12-16",
+       "s",
+       "1-engine static fire"
+      ],
+      [
+       "2025-01-09",
+       "p",
+       "Stacked on B14"
+      ],
+      [
+       "2025-01-16",
+       "l",
+       "Launch, Flight 7"
+      ],
+      [
+       "2025-01-16",
+       "o",
+       "Aft fire, broke up over the Caribbean",
+       "x"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Ship 36",
+   "v": "V2",
+   "when": "Jun 2025 · Massey’s",
+   "st": "Lost in testing",
+   "sc": "x",
+   "launch": null,
+   "note": "Meant for Flight 10. Exploded while being fueled for a static fire, badly damaging the Massey’s test site; Ship 37 did its static fires on the launch pad instead.",
+   "L": [
+    {
+     "id": "S36",
+     "m": [
+      [
+       "2025-01-29",
+       "a",
+       "Stacking began (nose and payload bay)"
+      ],
+      [
+       "2025-03-12",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2025-04-26",
+       "p",
+       "Rolled to Massey’s"
+      ],
+      [
+       "2025-04-27",
+       "c",
+       "Two cryo proof tests"
+      ],
+      [
+       "2025-06-15",
+       "p",
+       "Back to Massey’s"
+      ],
+      [
+       "2025-06-16",
+       "s",
+       "1-engine static fire"
+      ],
+      [
+       "2025-06-18",
+       "o",
+       "Exploded during fueling for a 6-engine static fire",
+       "x"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Booster 17",
+   "v": "V2",
+   "when": "2025 · never flew",
+   "st": "Scrapped",
+   "sc": "x",
+   "launch": null,
+   "endTxt": "scrapping",
+   "note": "The last V2 booster. Stacked and cryo tested, but never assigned a flight; Booster 15 was reflown for Flight 11 instead. Scrapped in November 2025.",
+   "L": [
+    {
+     "id": "B17",
+     "m": [
+      [
+       "2025-01-04",
+       "a",
+       "Stacking began in Mega Bay 1"
+      ],
+      [
+       "2025-03-05",
+       "a",
+       "Stacking complete, outfitting"
+      ],
+      [
+       "2025-04-08",
+       "c",
+       "Cryo proof tests, Apr 8–9"
+      ],
+      [
+       "2025-04-15",
+       "p",
+       "Back to Mega Bay 1, then the rocket garden"
+      ],
+      [
+       "2025-11-20",
+       "o",
+       "Scrapped",
+       "x"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "eras": [
+  {
+   "v": "V3",
+   "t": "V3",
+   "sub": "Flight 12 onward, 2026"
+  },
+  {
+   "v": "V2",
+   "t": "V2",
+   "sub": "Flights 7 to 11, Jan to Oct 2025"
   }
  ]
 }

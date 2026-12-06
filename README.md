@@ -1,4 +1,4 @@
-# Starship V3 fleet tracker
+# Starship fleet tracker
 
 A one-page infographic of every SpaceX Starship V3 (Block 3) Super Heavy booster and Ship: one card per booster + ship pairing, newest first, each vehicle's line drawn to scale in days from first stacking through cryo tests, static fires, launch and recovery. Hover or tap a dot for the milestone.
 
