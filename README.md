@@ -27,7 +27,7 @@ What it does on its own:
 - When a pending flight has flown, adds an `l` launch milestone to each vehicle, marks the card flown (`st` "Flown, outcome to add") and opens an issue to add the outcomes.
 - Opens an issue when Launch Library 2 lists a numbered flight that has no card yet.
 
-It never replaces a sourced date with a vaguer one, and never touches build milestones.
+It never replaces a sourced date with a vaguer one, and never touches build milestones. The issues it opens carry the `auto` label.
 
 Still done by hand or by an agent: build milestones (stacking, cryo tests, static fires, rollouts), flight outcomes, new cards and pairings, and the `headline`, `lead` and `caveats` text. Bump `asOf` when you update build milestones. The issues the workflow opens are the to-do list.
 
@@ -39,6 +39,16 @@ The page fetches `data.json`, so open it through a local server rather than as a
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
+## Corrections and ideas
+
+Spot a wrong date or a missing vehicle? [Report a correction](https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=correction.yml) with a source link, or [suggest an idea](https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=idea.yml). Questions and general Starship talk go in [Discussions](https://github.com/BeachMonkey-AI/starship-tracker/discussions), so issues stay a fix list.
+
+Labels: `data-correction` for reader reports, `idea` for suggestions, `auto` for issues the daily workflow opens.
+
 ## Sources
 
 Build data as of Dec 5, 2026, from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay.
+
+## License
+
+Code: [MIT](LICENSE). Data (`data.json`): [CC BY 4.0](LICENSE-DATA.md), reuse it with credit to Starship Tracker by Beach Monkey AI. Not affiliated with SpaceX.

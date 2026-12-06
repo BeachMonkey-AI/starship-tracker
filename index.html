@@ -99,7 +99,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .gk span{position:absolute;top:4px;white-space:nowrap}
 .gk b{color:var(--ink);font-weight:600}
 .src{font-size:13px;color:var(--mute);max-width:90ch;padding:0 max(4vw,16px) 32px;margin:0 auto;max-width:1240px}
-.src p{margin:0 0 6px;max-width:90ch}
+.src p{margin:0 0 6px;max-width:90ch}.src a{color:inherit;text-decoration:underline;text-underline-offset:2px}.src .fix{color:var(--ink);font-size:15px;margin:0 0 12px}
 @media(max-width:600px){
 .row{grid-template-columns:92px minmax(0,1fr)}
 .vi{width:36px;height:10.5px}
@@ -133,8 +133,10 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <div id="cards"></div>
 </div>
 <footer class="src">
-<p>Launch dates are refreshed daily from Launch Library 2; build milestones were last checked <span id="asof">Dec 5, 2026</span>. Sources: Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
+<p class="fix">Spot a wrong date or a missing vehicle? <a href="https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=correction.yml">Report a correction</a>, <a href="https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=idea.yml">suggest an idea</a> or <a href="https://github.com/BeachMonkey-AI/starship-tracker/discussions">join the discussion</a>.</p>
+<p><b>Where the data comes from.</b> Launch dates are refreshed daily from <a href="https://thespacedevs.com/llapi">Launch Library 2</a>. Build milestones are compiled by hand from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia, last checked <span id="asof">Dec 5, 2026</span>. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
 <p id="cav"></p>
+<p>Code under the <a href="https://github.com/BeachMonkey-AI/starship-tracker/blob/main/LICENSE">MIT License</a>; data under <a href="https://github.com/BeachMonkey-AI/starship-tracker/blob/main/LICENSE-DATA.md">CC BY 4.0</a>. Not affiliated with SpaceX.</p>
 </footer>
 <div id="tip" role="tooltip"></div>
 

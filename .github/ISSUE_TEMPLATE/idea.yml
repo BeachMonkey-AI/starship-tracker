@@ -1,0 +1,12 @@
+name: Idea
+description: A suggestion for something the tracker could show or do
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What you'd like to see, and why it would help
+    validations:
+      required: true

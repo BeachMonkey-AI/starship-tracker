@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and chat
+    url: https://github.com/BeachMonkey-AI/starship-tracker/discussions
+    about: For questions, Starship talk and anything that isn't a fix

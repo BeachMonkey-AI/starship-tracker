@@ -1,0 +1,29 @@
+name: Data correction
+description: A wrong date, a missing milestone or a missing vehicle
+title: "Correction: "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping keep the tracker accurate. A source link lets us fix it quickly.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle or flight
+      description: For example Booster 23, Ship 43 or Flight 16
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong or missing
+      description: What the tracker shows, and what it should show
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: An article, post or photo that shows the right date or milestone
+    validations:
+      required: true

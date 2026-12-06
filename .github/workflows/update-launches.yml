@@ -52,6 +52,6 @@ jobs:
                                      capture_output=True, text=True, check=True).stdout.splitlines()
               if i["title"] in found:
                   print("exists:", i["title"]); continue
-              subprocess.run(["gh", "issue", "create", "--title", i["title"], "--body", i["body"]], check=True)
+              subprocess.run(["gh", "issue", "create", "--title", i["title"], "--body", i["body"], "--label", "auto"], check=True)
               print("opened:", i["title"])
           PY
