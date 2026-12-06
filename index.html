@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Starship fleet tracker</title>
+<title>Starship Tracker</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
    PICTURE one card per booster and ship pairing, each lane a line drawn to scale in days with milestone dots
    COLOUR night ground; steel assembly, frost cryo, flame static fire; gold caught, sea splash, red lost
    TYPE Barlow Condensed for serials and titles + Inter for text
-   LAYOUT title, finding and legend, a day ruler, then V3 and V2 groups, cards newest first; phone keeps the same lanes, narrower */
+   LAYOUT brand line, finding as headline, cadence tiles, then assembly-to-launch: key, day ruler, V3 and V2 cards newest first; phone keeps the same lanes */
 :root{color-scheme:dark;--bg:#0a0d12;--panel:#121821;--line:#2a3444;--ink:#eef2f6;--mute:#9aa7b6;--steel:#cfd7e1;--asm:#8e9aab;--out:#3b4658;--cry:#bfe3ff;--fir:#ff6b1f;--catch:#ffc940;--splash:#1fa8cc;--lost:#ff5a5a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -24,7 +24,14 @@ h1,.fn,.vid,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter
 h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance;max-width:22ch}
 .lead{max-width:66ch;color:var(--mute);margin:0 0 14px}
 .lead b{color:var(--ink);font-weight:600}
-.stamp{color:var(--mute);font-size:13px;margin:-4px 0 10px}
+.brand{font-size:14px;color:var(--mute);margin:0 0 6px}.brand b{color:var(--fir);font-weight:600}
+.sec{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.chart{padding-bottom:10px;padding-top:14px}
+.sh{font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 2px}
+.how{font-size:14px;color:var(--mute);margin:0 0 10px;max-width:80ch}
+.keyp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 28px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 6px;margin:8px 0 0;align-items:start}
+.kh{font:600 14px Inter,sans-serif;margin:0 0 2px}.keyp .how{margin:0 0 6px}
+@media(max-width:700px){.keyp{grid-template-columns:minmax(0,1fr)}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sw{width:22px;height:6px;border-radius:3px;display:inline-block}
@@ -55,6 +62,8 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .sg{position:absolute;top:13px;height:6px;border-radius:3px}
 .sg.asm{background:var(--asm)}.sg.out{background:var(--out);height:3px;top:14.5px}.sg.cry{background:var(--cry)}.sg.fir{background:var(--fir)}
 .pj{position:absolute;top:15px;height:0;border-top:2px dashed var(--fir)}
+.sg,.pj,.dl{cursor:pointer}.sg::after,.pj::after{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+.sg.on,.pj.on{filter:brightness(1.35);outline:1px solid var(--ink);outline-offset:1px}
 .nw{position:absolute;top:6px;height:20px;border-left:2px solid var(--ink);transform:translateX(-1px)}
 .dl{position:absolute;top:26px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap;line-height:1.3}
 .dt{position:absolute;top:16px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--panel);padding:0;cursor:pointer;display:grid;place-items:center;color:#0a0d12;z-index:1}
@@ -103,12 +112,19 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 </head>
 <body>
 <header class="band">
+<p class="brand"><b>Starship Tracker</b> · Updated <span id="rf"></span></p>
 <h1 id="hl">Starship fleet tracker</h1>
-<p class="stamp">As of <span id="rf"></span></p>
-<p class="lead"><b id="lb"></b> <span id="ld"></span> Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot for the milestone.</p>
+<p class="lead"><b id="lb"></b> <span id="ld"></span></p>
+<section class="sec" aria-labelledby="h-cad">
+<h2 class="sh" id="h-cad">Cadence</h2>
+<p class="how">How long each vehicle takes from first stacking to launch, and how often Starship flies.</p>
 <div class="kpis" id="kp"></div>
-<div class="legend" id="lg"></div>
+</section>
 </header>
+<section class="band sec chart" aria-labelledby="h-asm">
+<h2 class="sh" id="h-asm">Assembly to launch</h2>
+<div class="keyp"><div><h3 class="kh">How to read it</h3><p class="how">Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot or bar for the milestone or the duration.</p></div><div class="legend" id="lg"></div></div>
+</section>
 <div class="list">
 <div class="ruler row"><span class="vid">Days</span><div class="trk" id="rul"></div></div>
 <div id="cards"></div>
@@ -178,7 +194,7 @@ document.getElementById('lg').innerHTML=
 
 document.getElementById('cards').innerHTML=C.map((c,ci)=>`${c.v&&(ci===0||C[ci-1].v!==c.v)?`<h2 class="era">${(ERA[c.v]||{}).t||c.v}<small>${(ERA[c.v]||{}).sub||''}</small></h2>`:''}<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${c.L.map((l,li)=>`<div class="row"><span class="vid">${VI[l.id[0]]||''}${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>`).join('');
 
-const tips=[];
+const tips=[],PH={asm:'Assembly',out:'Outfitting',cry:'Cryo tests and engines',fir:'Static fires and pad'};
 function lane(el){
  const c=C[+el.dataset.c],l=c.L[+el.dataset.l],W=el.clientWidth;
  if(!W)return;
@@ -206,12 +222,14 @@ function lane(el){
   }
   if(pre&&pre<endD&&sp[sp.length-1][2]<endD)sp.push(['out',pre,endD]);
  }
- for(const[k,a,b]of sp){const x1=x(a),x2=x(b),w=x2-x1;if(w<=0)continue;h+=`<i class="sg ${k}" style="left:${x1.toFixed(1)}px;width:${w.toFixed(1)}px"></i>`;
-  if(w>=38)h+=`<span class="dl" style="left:${(x1+w/2).toFixed(1)}px">${diff(a,b)} d</span>`}
+ for(const[k,a,b]of sp){const x1=x(a),x2=x(b),w=x2-x1;if(w<=0)continue;const t=tips.length,n=diff(a,b),now=b===TODAY&&!ends;
+  tips.push(`<p><b>${l.id} · ${PH[k]}</b> · ${n} day${n===1?'':'s'}${now?' so far':''}</p><p><i>${fmt(a)} to ${now?'today':fmt(b)}</i></p>`);
+  h+=`<i class="sg ${k}" data-k="${t}" style="left:${x1.toFixed(1)}px;width:${w.toFixed(1)}px"></i>`;
+  if(w>=38)h+=`<span class="dl" data-k="${t}" style="left:${(x1+w/2).toFixed(1)}px">${n} d</span>`}
  const items=m.slice();
  if(!ends){
   const xt=x(TODAY);
-  if(c.launch){h+=`<i class="pj" style="left:${xt}px;width:${(x(c.launch)-xt).toFixed(1)}px"></i>`;items.push([c.launch,'n','Planned launch, no earlier than this date (tracking documents, not SpaceX)'])}
+  if(c.launch){const t=tips.length,n=diff(TODAY,c.launch);tips.push(`<p><b>${l.id} · To planned launch</b> · ${n} day${n===1?'':'s'}</p><p><i>Today to ${fmt(c.launch)}, no earlier than</i></p>`);h+=`<i class="pj" data-k="${t}" style="left:${xt}px;width:${(x(c.launch)-xt).toFixed(1)}px"></i>`;items.push([c.launch,'n','Planned launch, no earlier than this date (tracking documents, not SpaceX)'])}
   else if(c.t!=='In the factory'){const w=Math.min(28,W-2-xt);if(w>4)h+=`<i class="pj" style="left:${xt}px;width:${w}px"></i>`}
   h+=`<i class="nw" style="left:${xt.toFixed(1)}px"></i>`;
  }
@@ -235,22 +253,26 @@ function ruler(){
 }
 function draw(){tips.length=0;ruler();document.querySelectorAll('#cards .trk').forEach(lane);hide()}
 
-const tip=document.getElementById('tip');let cur=null;
+const tip=document.getElementById('tip');let cur=null,lit=null;
+const T='.dt,.sg,.pj,.dl';
 function show(b){
+ if(lit)lit.classList.remove('on');
  cur=b;tip.innerHTML=tips[+b.dataset.k];tip.style.display='block';
- const r=b.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,vw=document.documentElement.clientWidth;
+ lit=b.matches('.dl')?b.parentNode.querySelector(`.sg[data-k="${b.dataset.k}"]`):b.matches('.sg,.pj')?b:null;
+ if(lit)lit.classList.add('on');
+ const r=(lit||b).getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,vw=document.documentElement.clientWidth;
  let left=r.left+r.width/2-tw/2;left=Math.max(8,Math.min(vw-tw-8,left));
  let top=r.top-th-10;if(top<8)top=r.bottom+10;
  tip.style.left=left+'px';tip.style.top=top+'px';
 }
-function hide(){cur=null;tip.style.display='none'}
+function hide(){cur=null;tip.style.display='none';if(lit){lit.classList.remove('on');lit=null}}
 const box=document.getElementById('cards');
-box.addEventListener('pointerover',e=>{const b=e.target.closest('.dt');if(b&&e.pointerType==='mouse')show(b)});
-box.addEventListener('pointerout',e=>{const b=e.target.closest('.dt');if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hide()});
-box.addEventListener('click',e=>{const b=e.target.closest('.dt');if(!b)return;e.stopPropagation();show(b)});
+box.addEventListener('pointerover',e=>{const b=e.target.closest(T);if(b&&e.pointerType==='mouse')show(b)});
+box.addEventListener('pointerout',e=>{const b=e.target.closest(T);if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hide()});
+box.addEventListener('click',e=>{const b=e.target.closest(T);if(!b)return;e.stopPropagation();show(b)});
 box.addEventListener('focusin',e=>{const b=e.target.closest('.dt');if(b)show(b)});
 box.addEventListener('focusout',hide);
-document.addEventListener('click',e=>{if(!e.target.closest('.dt'))hide()});
+document.addEventListener('click',e=>{if(!e.target.closest(T))hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 window.addEventListener('scroll',hide,{passive:true});
 
