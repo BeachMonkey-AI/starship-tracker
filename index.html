@@ -24,6 +24,7 @@ h1,.fn,.vid,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter
 h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance;max-width:22ch}
 .lead{max-width:66ch;color:var(--mute);margin:0 0 14px}
 .lead b{color:var(--ink);font-weight:600}
+.stamp{color:var(--mute);font-size:13px;margin:-4px 0 10px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sw{width:22px;height:6px;border-radius:3px;display:inline-block}
@@ -103,6 +104,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <body>
 <header class="band">
 <h1 id="hl">Starship fleet tracker</h1>
+<p class="stamp">As of <span id="rf"></span></p>
 <p class="lead"><b id="lb"></b> <span id="ld"></span> Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot for the milestone.</p>
 <div class="kpis" id="kp"></div>
 <div class="legend" id="lg"></div>
@@ -112,7 +114,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <div id="cards"></div>
 </div>
 <footer class="src">
-<p>Build milestones as of <span id="asof">Dec 5, 2026</span>; launch dates are checked daily against Launch Library 2. Sources: Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
+<p>Launch dates are refreshed daily from Launch Library 2; build milestones were last checked <span id="asof">Dec 5, 2026</span>. Sources: Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
 <p id="cav"></p>
 </footer>
 <div id="tip" role="tooltip"></div>
@@ -253,6 +255,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 window.addEventListener('scroll',hide,{passive:true});
 
 document.getElementById('asof').textContent=fmt(D.asOf);
+document.getElementById('rf').textContent=D.refreshed?new Date(D.refreshed.replace('Z',':00Z')).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):fmt(D.asOf);
 for(const[i,k]of[['hl','headline'],['lb','leadBold'],['ld','lead'],['cav','caveats']])if(D[k])document.getElementById(i).textContent=D[k];
 const ro=new ResizeObserver(draw);ro.observe(box);
 draw();

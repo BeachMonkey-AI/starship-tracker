@@ -17,6 +17,9 @@ API call (free tier: 15 calls an hour). Only touches cards titled "Flight N":
 Build milestones (stacking, cryo tests, static fires) are not in Launch
 Library and are still updated by hand.
 
+Every successful run also stamps "refreshed" (UTC) so the page can show when
+the data was last checked.
+
 Env: LL2_FILE reads a saved API response instead of calling the API (tests).
 """
 import json, os, re, sys, urllib.request
@@ -122,8 +125,12 @@ def main():
         if nxt and d.get("leadBold", "").startswith("Flight "):
             c = nxt[0]
             d["leadBold"] = f"{c['t']} ({pair(c)}) is next, no earlier than {nice(c['launch'], False)}."
-        json.dump(d, open(DATA, "w"), ensure_ascii=False, indent=1)
-        open(DATA, "a").write("\n")
+    # Stamp every successful check, changed or not, so the page shows when it was last refreshed.
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    d = {k: v for k, v in d.items() if k != "refreshed"}
+    d = dict(list(d.items())[:1] + [("refreshed", stamp)] + list(d.items())[1:])
+    json.dump(d, open(DATA, "w"), ensure_ascii=False, indent=1)
+    open(DATA, "a").write("\n")
     json.dump(issues, open(ISSUES, "w"), indent=1)
     print("\n".join(changes) or "No launch changes")
     print(f"{len(issues)} issue(s) to open")

@@ -2,7 +2,10 @@ name: Update launch data
 
 on:
   schedule:
-    - cron: "17 14 * * *"   # daily, 6:17 AM Pacific (7:17 AM in summer)
+    # GitHub runs schedules late or skips them when busy, so there are two tries.
+    # 13:47 UTC is 5:47 AM Pacific (6:47 AM in summer); 15:47 UTC is the backup.
+    - cron: "47 13 * * *"
+    - cron: "47 15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +27,7 @@ jobs:
         env:
           ISSUES_OUT: ${{ runner.temp }}/issues.json
 
-      - name: Commit data.json if it changed
+      - name: Commit data.json (refresh stamp and any launch changes)
         run: |
           if git diff --quiet -- data.json; then
             echo "data.json unchanged"
@@ -33,7 +36,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git commit -m "data: launch updates from Launch Library 2"
+          git commit -m "data: refresh from Launch Library 2"
           git push
 
       - name: Open issues for flights that need a human

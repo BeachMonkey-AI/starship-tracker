@@ -10,6 +10,7 @@ A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Su
 
 ## data.json format
 
+- `refreshed` – UTC time of the last automatic check (`YYYY-MM-DDTHH:MMZ`), shown at the top of the page. Set by the workflow.
 - `asOf` – the date the build milestones were last checked (`YYYY-MM-DD`), shown in the footer. The page uses the viewer's own date as "today".
 - `headline`, `leadBold`, `lead`, `caveats` – top-of-page and footer text.
 - `eras[]` – group headings: `v` (e.g. `V3`), `t` heading, `sub` subheading.
@@ -19,7 +20,7 @@ A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Su
 
 ## Automatic updates
 
-`.github/workflows/update-launches.yml` runs `scripts/update_launches.py` every day at 14:17 UTC, and on demand from the Actions tab (Run workflow). It makes one call to the free [Launch Library 2](https://thespacedevs.com/llapi) API (no key) and commits `data.json` only when something changed, which redeploys the page.
+`.github/workflows/update-launches.yml` runs `scripts/update_launches.py` every day at 13:47 UTC (5:47 AM Pacific, 6:47 AM in summer) with a backup try at 15:47 UTC, and on demand from the Actions tab (Run workflow). It makes one call to the free [Launch Library 2](https://thespacedevs.com/llapi) API (no key), stamps `refreshed` with the time of the check, and commits `data.json`, which redeploys the page. The page shows that stamp at the top as "As of".
 
 What it does on its own:
 - Sets the date of a pending numbered flight once Launch Library 2 gives one to the day (`launch`, `net`, `when`), and rewrites `leadBold` for the next flight.
