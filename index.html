@@ -28,9 +28,9 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sw{width:22px;height:6px;border-radius:3px;display:inline-block}
 .kd{width:12px;height:12px;border-radius:50%;display:inline-block}
-.row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}
+.row{display:grid;grid-template-columns:126px minmax(0,1fr);align-items:center}
 .vid{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.vi{width:34px;height:11px;flex:none;color:var(--steel);opacity:.9}
+.vi{width:55px;height:16px;flex:none;color:var(--steel);opacity:.9}
 .era{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 .era:first-child{margin-top:0}
 .era small{font:14px Inter,sans-serif;color:var(--mute)}
@@ -74,8 +74,8 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .src{font-size:13px;color:var(--mute);max-width:90ch;padding:0 max(4vw,16px) 32px;margin:0 auto;max-width:1240px}
 .src p{margin:0 0 6px;max-width:90ch}
 @media(max-width:600px){
-.row{grid-template-columns:70px minmax(0,1fr)}
-.vi{width:22px;height:7px}
+.row{grid-template-columns:92px minmax(0,1fr)}
+.vi{width:36px;height:10.5px}
 .vid{gap:3px}
 .card{padding:10px 10px 8px}
 .ruler{padding:8px 10px 4px}
@@ -112,8 +112,8 @@ const diff=(a,b)=>Math.round((dd(b)-dd(a))/864e5);
 const fmt=s=>{const d=dd(s);return MN[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()};
 const IC={c:'<path d="M3 1v10M9 1v10M3 4h6" stroke="currentColor" stroke-width="2" fill="none"/>',s:'<path d="M1 7c1.7-2.5 3.3 2.5 5 0s3.3 2.5 5 0" stroke="currentColor" stroke-width="2" fill="none"/>',x:'<path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="2.2"/>'};
 const PR={a:0,p:1,c:2,s:3,n:4,l:5,o:6};
-const VI={B:'<svg class="vi" viewBox="0 0 44 14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 4h3v6H1zM4 2.5h33v9H4zM37.6 2.5H41v9h-3.4zM38.2 4.4h2.2v1.3h-2.2zM38.2 8.3h2.2v1.3h-2.2zM33 .3h3v2.2h-3zM33 11.5h3v2.2h-3z"/></svg>',
- S:'<svg class="vi" viewBox="0 0 44 14" aria-hidden="true"><path fill="currentColor" d="M1 4.5h2.6v5H1zM3.5 2.5h27v9h-27zM30.5 2.5C36 2.5 40 4.8 42.6 7 40 9.2 36 11.5 30.5 11.5zM4 2.5h8l-1.6-2.3H4zM4 11.5h8l-1.6 2.3H4zM29.5 2.5h5.2l-1.8-1.9h-3.4zM29.5 11.5h5.2l-1.8 1.9h-3.4z"/></svg>'};
+const VI={B:'<svg class="vi" viewBox="-8 0 48.5 14" aria-hidden="true"><path fill="var(--fir)" d="M.2 4C-3 4.6-6 5.8-8 7c2 1.2 5 2.4 8.2 3z"/><path fill="#ffd8a8" d="M.2 5.2C-1.6 5.6-3.2 6.3-4.6 7c1.4.7 3 1.4 4.8 1.8z"/><path fill="currentColor" fill-rule="evenodd" d="M0 3.7h2v6.6H0zM2 4.1h35.4v5.8H2zM34.6 2.2h2.4v1.9h-2.4zM34.6 9.9h2.4v1.9h-2.4zM37.8 4.1H40v5.8h-2.2zM38.3 5h1.2v.9h-1.2zM38.3 8.1h1.2v.9h-1.2z"/></svg>',
+ S:'<svg class="vi" viewBox="-8 0 48.5 14" aria-hidden="true"><path fill="var(--fir)" d="M.2 4C-3 4.6-6 5.8-8 7c2 1.2 5 2.4 8.2 3z"/><path fill="#ffd8a8" d="M.2 5.2C-1.6 5.6-3.2 6.3-4.6 7c1.4.7 3 1.4 4.8 1.8z"/><path fill="currentColor" d="M0 4.1h33.1c3 0 5.5 1.2 6.9 2.9-1.4 1.7-3.9 2.9-6.9 2.9H0zM0 4.1V1.5h2.5l7.2 2.6zM0 9.9v2.6h2.5l7.2-2.6zM31.4 4.1V2.1h1.2l3.6 2zM31.4 9.9v2h1.2l3.6-2z"/></svg>'};
 const ERA=Object.fromEntries((D.eras||[]).map(e=>[e.v,e]));
 
 for(const c of C){
