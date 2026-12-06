@@ -10,12 +10,25 @@ A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Su
 
 ## data.json format
 
-- `asOf` – the date the data was checked (`YYYY-MM-DD`). The page uses it as "today".
+- `asOf` – the date the build milestones were last checked (`YYYY-MM-DD`), shown in the footer. The page uses the viewer's own date as "today".
 - `headline`, `leadBold`, `lead`, `caveats` – top-of-page and footer text.
 - `eras[]` – group headings: `v` (e.g. `V3`), `t` heading, `sub` subheading.
 - `cards[]` – one per pairing, newest first within each version. `v` version (matches an `eras` entry), `t` title, `when`, `st` status chip text, `sc` chip style (`act`, `c`, `s`, `x`), `note`, `launch` (date or null), `net: 1` for a planned date, `pend: 1` for not yet flown, `endTxt` for how a vehicle that never flew ended (default `loss`).
 - `cards[].L[]` – lanes (vehicles): `id` (e.g. `B23`, or `B14-2` for a reflight; the first letter picks the booster or ship icon), `stk: 1` if still stacking, and `m[]` milestones as `[date, type, label]`, plus a 4th field on outcomes.
 - Milestone types: `a` stacking, `c` cryo test, `s` static fire, `p` pad, move or other, `l` launch, `o` outcome (4th field `c` caught, `s` splashdown, `x` lost).
+
+## Automatic updates
+
+`.github/workflows/update-launches.yml` runs `scripts/update_launches.py` every day at 14:17 UTC, and on demand from the Actions tab (Run workflow). It makes one call to the free [Launch Library 2](https://thespacedevs.com/llapi) API (no key) and commits `data.json` only when something changed, which redeploys the page.
+
+What it does on its own:
+- Sets the date of a pending numbered flight once Launch Library 2 gives one to the day (`launch`, `net`, `when`), and rewrites `leadBold` for the next flight.
+- When a pending flight has flown, adds an `l` launch milestone to each vehicle, marks the card flown (`st` "Flown, outcome to add") and opens an issue to add the outcomes.
+- Opens an issue when Launch Library 2 lists a numbered flight that has no card yet.
+
+It never replaces a sourced date with a vaguer one, and never touches build milestones.
+
+Still done by hand or by an agent: build milestones (stacking, cryo tests, static fires, rollouts), flight outcomes, new cards and pairings, and the `headline`, `lead` and `caveats` text. Bump `asOf` when you update build milestones. The issues the workflow opens are the to-do list.
 
 ## Run locally
 
@@ -27,4 +40,4 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Sources
 
-Data as of Dec 5, 2026, from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay.
+Build data as of Dec 5, 2026, from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay.

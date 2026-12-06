@@ -96,7 +96,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <div id="cards"></div>
 </div>
 <footer class="src">
-<p>Data as of <span id="asof">Dec 5, 2026</span>, from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
+<p>Build milestones as of <span id="asof">Dec 5, 2026</span>; launch dates are checked daily against Launch Library 2. Sources: Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
 <p id="cav"></p>
 </footer>
 <div id="tip" role="tooltip"></div>
@@ -104,8 +104,8 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <script>
 {
 function init(D){
-const TODAY=D.asOf,C=D.cards;
-const SPAN=Math.max(...C.map(c=>{const ends=c.L.flatMap(l=>l.m.map(e=>e[0])).concat(c.launch||[],c.pend?D.asOf:[]).sort();const st=c.L.map(l=>l.m[0][0]).sort()[0];return Math.round((new Date(ends[ends.length-1])-new Date(st))/864e5)}))+10;
+const TODAY=new Date().toLocaleDateString('en-CA'),C=D.cards;
+const SPAN=Math.max(...C.map(c=>{const ends=c.L.flatMap(l=>l.m.map(e=>e[0])).concat(c.launch||[],c.pend?TODAY:[]).sort();const st=c.L.map(l=>l.m[0][0]).sort()[0];return Math.round((new Date(ends[ends.length-1])-new Date(st))/864e5)}))+10;
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const diff=(a,b)=>Math.round((dd(b)-dd(a))/864e5);
@@ -206,7 +206,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.dt'))hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 window.addEventListener('scroll',hide,{passive:true});
 
-document.getElementById('asof').textContent=fmt(TODAY);
+document.getElementById('asof').textContent=fmt(D.asOf);
 for(const[i,k]of[['hl','headline'],['lb','leadBold'],['ld','lead'],['cav','caveats']])if(D[k])document.getElementById(i).textContent=D[k];
 const ro=new ResizeObserver(draw);ro.observe(box);
 draw();

@@ -1,0 +1,54 @@
+name: Update launch data
+
+on:
+  schedule:
+    - cron: "17 14 * * *"   # daily, 6:17 AM Pacific (7:17 AM in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-launches
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh launch dates from Launch Library 2
+        run: python3 scripts/update_launches.py
+        env:
+          ISSUES_OUT: ${{ runner.temp }}/issues.json
+
+      - name: Commit data.json if it changed
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "data.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "data: launch updates from Launch Library 2"
+          git push
+
+      - name: Open issues for flights that need a human
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUES: ${{ runner.temp }}/issues.json
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          for i in json.load(open(os.environ["ISSUES"])):
+              found = subprocess.run(["gh", "issue", "list", "--state", "all", "--search",
+                                      f'in:title "{i["title"]}"', "--json", "title", "-q", ".[].title"],
+                                     capture_output=True, text=True, check=True).stdout.splitlines()
+              if i["title"] in found:
+                  print("exists:", i["title"]); continue
+              subprocess.run(["gh", "issue", "create", "--title", i["title"], "--body", i["body"]], check=True)
+              print("opened:", i["title"])
+          PY
