@@ -6,6 +6,7 @@ on:
     # 13:47 UTC is 5:47 AM Pacific (6:47 AM in summer); 15:47 UTC is the backup.
     - cron: "47 13 * * *"
     - cron: "47 15 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
