@@ -1,0 +1,25 @@
+name: Validate NASASpaceflight feed
+
+# Checks, from GitHub's runners, that the NASASpaceflight RSS feed is
+# reachable, parses as RSS and is fresh, and prints the build-milestone leads
+# the daily update would open as issues. Read-only: commits nothing, opens
+# nothing. Runs on demand, and on pushes that change the feed code.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/nsf_feed.py
+      - .github/workflows/validate-nsf-feed.yml
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and check the NASASpaceflight feed
+        run: python3 scripts/nsf_feed.py --validate
