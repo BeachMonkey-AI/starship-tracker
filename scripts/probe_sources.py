@@ -206,8 +206,42 @@ def probe_desk_data():
         print(f"  - {html.unescape(t)[:160]}")
 
 
+def probe_desk_types():
+    section("5. STARSHIP DESK CLAIM TYPES AND REUSE TERMS")
+    st, ct, b = get(f"{DESK}/data.json", accept="application/json")
+    d = json.loads(b)
+    from collections import Counter
+    eff = Counter((c.get("effect") or {}).get("type") for c in d["claims"])
+    print(f"effect.type counts: {dict(eff.most_common())}")
+    conf = Counter(c.get("confidence") for c in d["claims"])
+    print(f"confidence counts: {dict(conf)}")
+    seen = set()
+    for c in d["claims"]:
+        e = c.get("effect") or {}
+        t = e.get("type")
+        if t in seen:
+            continue
+        seen.add(t)
+        print(f"\n[{t}] {c['date']} {c['confidence']}: {c['summary'][:200]}")
+        print(f"   effect = {json.dumps(e)[:300]}")
+    for v in d["vehicles"]:
+        if v["id"] in ("S43", "B23"):
+            print(f"\n{v['id']} lastTest = {json.dumps(v.get('lastTest'))[:300]}")
+            print(f"{v['id']} claims[0] = {json.dumps(v['claims'][0])[:400] if v['claims'] else None}")
+            print(f"{v['id']} bodyHops[-1] = {json.dumps(v['bodyHops'][-1])[:300] if v['bodyHops'] else None}")
+    st, ct, home = get(f"{DESK}/about/")
+    links = sorted(set(re.findall(r'href="(/[^"#]*(?:data|open|credit|licen)[^"#]*)"', home.decode("utf-8", "replace"))))
+    print(f"\ndata/licence pages linked from /about/: {links}")
+    for h in links[:4]:
+        st, ct, b = get(DESK + h)
+        hits = [l for l in lines_of(b) if re.search(r"licen|CC BY|creative commons|reuse|attribut|copyright|free to|permission|commercial|scrap|automat", l, re.I)]
+        print(f"\n{h}: HTTP {st}; {len(hits)} reuse lines")
+        for l in hits[:10]:
+            print(f"  > {l[:300]}")
+
+
 if __name__ == "__main__":
-    for f in (probe_desk_data,):
+    for f in (probe_desk_types,):
         try:
             f()
         except Exception as e:
