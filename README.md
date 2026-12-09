@@ -26,8 +26,11 @@ What it does on its own:
 - Sets the date of a pending numbered flight once Launch Library 2 gives one to the day (`launch`, `net`, `when`), and rewrites `leadBold` for the next flight.
 - When a pending flight has flown, adds an `l` launch milestone to each vehicle, marks the card flown (`st` "Flown, outcome to add") and opens an issue to add the outcomes.
 - Opens an issue when Launch Library 2 lists a numbered flight that has no card yet.
+- Reads the [NASASpaceflight](https://www.nasaspaceflight.com/) RSS feed (`scripts/nsf_feed.py`) and opens an issue, titled `NSF: <article title>`, for each Starship article since `asOf` (at most 21 days back) that names a pending vehicle or flight, with the sentences that name them. It doesn't edit `data.json`: the issue is a lead for adding build milestones by hand. If the feed is down, the run just skips it.
 
 It never replaces a sourced date with a vaguer one, and never touches build milestones. The issues it opens carry the `auto` label.
+
+`.github/workflows/validate-nsf-feed.yml` checks the feed from GitHub's runners (reachable, valid RSS, fresh) and lists the leads it would open, without opening them. It runs on demand and when the feed code changes.
 
 Still done by hand or by an agent: build milestones (stacking, cryo tests, static fires, rollouts), flight outcomes, new cards and pairings, and the `headline`, `lead` and `caveats` text. Bump `asOf` when you update build milestones. The issues the workflow opens are the to-do list.
 

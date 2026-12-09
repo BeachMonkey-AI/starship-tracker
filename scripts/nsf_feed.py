@@ -121,8 +121,11 @@ def leads(items, d, today=None):
         pats = [tg[h] for h in hits]
         day = it["published"].date().isoformat()
         quotes = "\n".join(f"> {s}" for s in snippets(it["body"], pats))
+        # The workflow finds existing issues with a quoted title search, so a
+        # double quote in the title would break it and reopen the issue daily.
+        title = re.sub(r'["“”]', "'", it["title"])
         found.append({
-            "title": f"NSF: {it['title']}"[:200],
+            "title": f"NSF: {title}"[:200],
             "body": (f"NASASpaceflight published **[{it['title']}]({it['link']})** on {day}. "
                      f"It mentions **{', '.join(hits)}**, which the tracker shows as not yet flown.\n\n"
                      + (quotes + "\n\n" if quotes else "")

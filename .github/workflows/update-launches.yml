@@ -27,6 +27,15 @@ jobs:
         env:
           ISSUES_OUT: ${{ runner.temp }}/issues.json
 
+      # Build milestones aren't in Launch Library. List recent NASASpaceflight
+      # articles about pending vehicles as issues to review. Read-only, and a
+      # feed outage only prints a warning: it never blocks the date refresh.
+      - name: Find NASASpaceflight articles about pending vehicles
+        continue-on-error: true
+        run: python3 scripts/nsf_feed.py
+        env:
+          ISSUES_OUT: ${{ runner.temp }}/issues.json
+
       - name: Commit data.json (refresh stamp and any launch changes)
         run: |
           if git diff --quiet -- data.json; then
