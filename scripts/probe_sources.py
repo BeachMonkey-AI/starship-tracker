@@ -165,8 +165,49 @@ def probe_anthropic():
         print("  " + b[:200].decode("utf-8", "replace"))
 
 
+def probe_desk_data():
+    section("4. STARSHIP DESK /data.json AND /about/")
+    st, ct, b = get(f"{DESK}/data.json", accept="application/json")
+    print(f"/data.json: HTTP {st}, {ct}, {len(b):,} bytes")
+    if st == 200:
+        d = json.loads(b)
+
+        def shape(o, depth=0, key="root"):
+            pad = "  " * depth
+            if isinstance(o, dict):
+                print(f"{pad}{key}: object, {len(o)} keys: {list(o)[:25]}")
+                if depth < 3:
+                    for k, v in list(o.items())[:25]:
+                        if isinstance(v, (dict, list)):
+                            shape(v, depth + 1, k)
+                        else:
+                            print(f"{pad}  {k} = {json.dumps(v)[:140]}")
+            elif isinstance(o, list):
+                print(f"{pad}{key}: list of {len(o)}")
+                if o and depth < 3:
+                    shape(o[0], depth + 1, key + "[0]")
+        shape(d)
+        txt = json.dumps(d)
+        for vid in ("S43", "B23", "B24"):
+            i = txt.find(f'"{vid}"')
+            print(f"\nfirst mention of {vid}: {txt[max(0, i - 200): i + 1200] if i >= 0 else 'none'}")
+        for k in ("license", "licence", "terms", "copyright", "attribution", "updated", "generated"):
+            for m in re.finditer(rf'"[^"]*{k}[^"]*"\s*:\s*("[^"]{{0,200}}"|[^,}}]{{0,60}})', txt, re.I):
+                print(f"  {m.group(0)[:260]}")
+                break
+    st, ct, b = get(f"{DESK}/about/")
+    print(f"\n/about/: HTTP {st}")
+    for l in lines_of(b):
+        if len(l) > 40:
+            print(f"  | {l[:300]}")
+    st, ct, b = get(f"{DESK}/feed.xml", accept="application/atom+xml")
+    print(f"\n/feed.xml: HTTP {st}, {len(b):,} bytes")
+    for t in re.findall(r"<title[^>]*>(.*?)</title>", b.decode("utf-8", "replace"))[:12]:
+        print(f"  - {html.unescape(t)[:160]}")
+
+
 if __name__ == "__main__":
-    for f in (probe_desk, probe_ll2, probe_anthropic):
+    for f in (probe_desk_data,):
         try:
             f()
         except Exception as e:
