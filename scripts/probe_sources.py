@@ -243,48 +243,148 @@ def probe_desk_types():
 AGENT_SOURCES = [
  {
   "i": 0,
-  "url": "https://x.com/NASASpaceflight/status/2129278621407981867",
-  "quote": "STATIC FIRE: Ship 43 conducts six engine static fire test at SpaceX Massey’s."
+  "url": "https://x.com/Blobifie/status/2128743124046676437",
+  "quote": "Ship 43 has left Megabay 2 and is now moving towards masseys ahead of its static fire test!"
  },
  {
   "i": 0,
-  "url": "https://x.com/FelixSchlang/status/2129343980852711430",
-  "quote": "Ship 43 firing all six engines at Massey’s! Single engine deorbit burn last night. Six engine static fire today."
+  "url": "https://x.com/SpaceGeekUpdate/status/2128902704244166699",
+  "quote": "Ship 43 rolled up Highway 4 to Massey's overnight for engine testing ahead of Flight 16."
  },
  {
   "i": 1,
-  "url": "https://x.com/NASASpaceflight/status/2129823209209897348",
-  "quote": "Ship 43 is back at the Production Site after completing its static fire campaign."
+  "url": "https://x.com/NASASpaceflight/status/2129278621407981867",
+  "quote": "STATIC FIRE: Ship 43 conducts six engine static fire test at SpaceX Massey's."
+ },
+ {
+  "i": 1,
+  "url": "https://x.com/SpaceX/status/2129625872361525345",
+  "quote": "Full duration six-engine static fire with Starship 43"
+ },
+ {
+  "i": 1,
+  "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
+  "quote": "Ship 43, the Starship upper stage slated for the vehicle's Flight 16 test mission, completed a full duration static-fire engine test"
  },
  {
   "i": 2,
-  "url": "https://x.com/ENNEPS/status/2130658318616289569",
-  "quote": "Starship Booster 23 got a \"hug\" from the chopsticks and was lifted onto the Orbital Launch Mount."
+  "url": "https://x.com/NASASpaceflight/status/2129703016949219771",
+  "quote": "SpaceX Booster 24 departs Gigabay for trip to KSC"
+ },
+ {
+  "i": 2,
+  "url": "https://x.com/colleenadastra/status/2129730655693029569",
+  "quote": "Booster 24 has completed its breakover and has been moved outside of Gigabay to be horizontally transported to the Port of Brownsville."
  },
  {
   "i": 3,
-  "url": "https://starshipdesk.com/v/B23/",
-  "quote": "Booster 23’s static fire at Starbase Pad 2 did not go ahead on 10 Dec, after the City of Starbase dropped that day’s beach and Highway 4 closure."
+  "url": "https://x.com/RGVaerialphotos/status/2129824987158868380",
+  "quote": "Ship 43 has returned to the production site after completing its pre-flight static fire testing campaign."
+ },
+ {
+  "i": 3,
+  "url": "https://x.com/TrackingTheSB/status/2129826224109437184",
+  "quote": "Ship 43 has returned to the production site."
+ },
+ {
+  "i": 3,
+  "url": "https://x.com/NASASpaceflight/status/2129823209209897348",
+  "quote": "Starship Flight 16: Ship 43 returns from Massey's."
  },
  {
   "i": 4,
-  "url": "https://www.spacex.com/updates#starship-to-florida",
-  "quote": "The Super Heavy booster planned to support the first Starship launch from Florida is preparing to depart the Port of Brownsville… on the You’ll Thank Me Later transport ship."
+  "url": "https://x.com/RGVaerialphotos/status/2129825289563947369",
+  "quote": "Booster 24 is now on its way to the Port of Brownsville for its journey to Florida!"
+ },
+ {
+  "i": 4,
+  "url": "https://x.com/TrackingTheSB/status/2129826376404599269",
+  "quote": "Booster 24 has entered Highway 4 and is on its way to the port!"
  },
  {
   "i": 5,
-  "url": "https://starshipdesk.com/pipeline/",
-  "quote": "B25 Latest recorded stage: stacking complete, 4 Dec 2026"
+  "url": "https://x.com/RGVaerialphotos/status/2129996427694604715",
+  "quote": "Booster 24 is inside You’ll Thank Me Later"
+ },
+ {
+  "i": 5,
+  "url": "https://www.spacex.com/updates",
+  "quote": "The Super Heavy booster planned to support the first Starship launch from Florida is preparing to depart the Port of Brownsville"
  },
  {
   "i": 6,
-  "url": "https://x.com/FelixSchlang/status/2131170878222110736",
-  "quote": "SpaceX has just fully stacked Ship 46 at Starbase… Stacked in Mega Bay 2 on the morning of December 8"
+  "url": "https://x.com/TrackingTheSB/status/2130129548343656536",
+  "quote": "You'll Thank Me Later is departing Brownsville and is now en route to the Cape Canaveral turn basin."
  },
  {
   "i": 7,
+  "url": "https://x.com/VickiCocks15/status/2130309633978085596",
+  "quote": "an aft section, which was tandem lifted over to the stand to complete the stacking of Ship 46."
+ },
+ {
+  "i": 7,
+  "url": "https://starshipdesk.com/v/S46/",
+  "quote": "Ship 46 stacking completed in Mega Bay 2 on 8 Dec, the final stacking date listed in the Starship Program Super Spreadsheet."
+ },
+ {
+  "i": 8,
+  "url": "https://starshipdesk.com/v/B25/",
+  "quote": "Booster 25 stacking completed in Mega Bay 1."
+ },
+ {
+  "i": 9,
   "url": "https://x.com/SpaceNotices/status/2130393966793171120",
   "quote": "The first NOTAM for Starship Flight 16 has been published. It starts on December 16"
+ },
+ {
+  "i": 9,
+  "url": "https://x.com/GFLspace/status/2130669995050824035",
+  "quote": "Les premiers Notam sont tombés hier et indiquent une première possibilité le 16 décembre, et jusqu'au 22 décembre."
+ },
+ {
+  "i": 10,
+  "url": "https://x.com/BMBuildersMARS/status/2130563195924566127",
+  "quote": "Booster 23 arrives at the pad!"
+ },
+ {
+  "i": 10,
+  "url": "https://x.com/TrackingTheSB/status/2130549786864648648",
+  "quote": "Booster 23 is on its way to the Launch Site"
+ },
+ {
+  "i": 10,
+  "url": "https://x.com/ENNEPS/status/2130607054176104603",
+  "quote": "Booster 23 made the overnight roll to Launch Pad 2 from the Production Site for its static fire testing campaign"
+ },
+ {
+  "i": 11,
+  "url": "https://x.com/LabPadre/status/2130651281060417830",
+  "quote": "Following an early morning move to the pad, Booster 23 has been lifted up to the launch mount ahead of upcoming static fire tests."
+ },
+ {
+  "i": 11,
+  "url": "https://x.com/_Testflight_/status/2130648174092279923",
+  "quote": "Teams have lifted Booster 23 onto the Pad-B Orbital Launch Mount!!!"
+ },
+ {
+  "i": 11,
+  "url": "https://x.com/ENNEPS/status/2130653096724590639",
+  "quote": "Booster 23 got a \"hug\" from the chopsticks and was lifted onto the Orbital Launch Mount"
+ },
+ {
+  "i": 12,
+  "url": "https://www.cityofstarbase-texas.com/",
+  "quote": "Boca Chica Beach closures. Dec. 10 12:00 PM to Dec. 10 10:00 PM"
+ },
+ {
+  "i": 12,
+  "url": "https://x.com/FelixSchlang/status/2130740103119008164",
+  "quote": "Highway 4 and Boca Chica Beach closure: December 10, noon to 10 pm local"
+ },
+ {
+  "i": 12,
+  "url": "https://x.com/CeaserG33/status/2130559258102243717",
+  "quote": "Beach closures start tomorrow (primary Thursday noon–10pm, backup Friday)."
  }
 ]
 
@@ -344,7 +444,7 @@ def probe_ledger_scope():
 
 
 if __name__ == "__main__":
-    for f in (probe_agent, probe_ledger_scope):
+    for f in (probe_agent,):
         try:
             f()
         except Exception as e:
