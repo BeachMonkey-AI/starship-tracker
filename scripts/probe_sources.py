@@ -240,8 +240,111 @@ def probe_desk_types():
             print(f"  > {l[:300]}")
 
 
+AGENT_SOURCES = [
+ {
+  "i": 0,
+  "url": "https://x.com/NASASpaceflight/status/2129278621407981867",
+  "quote": "STATIC FIRE: Ship 43 conducts six engine static fire test at SpaceX Massey’s."
+ },
+ {
+  "i": 0,
+  "url": "https://x.com/FelixSchlang/status/2129343980852711430",
+  "quote": "Ship 43 firing all six engines at Massey’s! Single engine deorbit burn last night. Six engine static fire today."
+ },
+ {
+  "i": 1,
+  "url": "https://x.com/NASASpaceflight/status/2129823209209897348",
+  "quote": "Ship 43 is back at the Production Site after completing its static fire campaign."
+ },
+ {
+  "i": 2,
+  "url": "https://x.com/ENNEPS/status/2130658318616289569",
+  "quote": "Starship Booster 23 got a \"hug\" from the chopsticks and was lifted onto the Orbital Launch Mount."
+ },
+ {
+  "i": 3,
+  "url": "https://starshipdesk.com/v/B23/",
+  "quote": "Booster 23’s static fire at Starbase Pad 2 did not go ahead on 10 Dec, after the City of Starbase dropped that day’s beach and Highway 4 closure."
+ },
+ {
+  "i": 4,
+  "url": "https://www.spacex.com/updates#starship-to-florida",
+  "quote": "The Super Heavy booster planned to support the first Starship launch from Florida is preparing to depart the Port of Brownsville… on the You’ll Thank Me Later transport ship."
+ },
+ {
+  "i": 5,
+  "url": "https://starshipdesk.com/pipeline/",
+  "quote": "B25 Latest recorded stage: stacking complete, 4 Dec 2026"
+ },
+ {
+  "i": 6,
+  "url": "https://x.com/FelixSchlang/status/2131170878222110736",
+  "quote": "SpaceX has just fully stacked Ship 46 at Starbase… Stacked in Mega Bay 2 on the morning of December 8"
+ },
+ {
+  "i": 7,
+  "url": "https://x.com/SpaceNotices/status/2130393966793171120",
+  "quote": "The first NOTAM for Starship Flight 16 has been published. It starts on December 16"
+ }
+]
+
+
+def norm(t):
+    t = html.unescape(t).replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
+def probe_agent():
+    section("6. VERIFY GROK AGENT SOURCES")
+    for src in AGENT_SOURCES:
+        url, quote = src["url"], src["quote"]
+        if "x.com/" in url:
+            st, ct, b = get("https://publish.twitter.com/oembed?omit_script=1&url=" + urllib.request.quote(url, safe=""),
+                            accept="application/json")
+            text = json.loads(b).get("html", "") if st == 200 else ""
+            text = re.sub(r"<[^>]+>", " ", text)
+        else:
+            st, ct, b = get(url.split("#")[0])
+            text = " ".join(lines_of(b)) if st == 200 else ""
+        q, t = norm(quote.replace("\u2026", " ")), norm(text)
+        parts = [x.strip() for x in re.split(r"\s{2,}|\.\.\.", q) if len(x.strip()) > 8] or [q]
+        words = q.split()
+        found = sum(1 for w in set(words) if w in t.split()) / max(1, len(set(words)))
+        exact = all(part in t for part in parts)
+        verdict = "QUOTE FOUND" if exact else ("MOSTLY (%.0f%% of words)" % (found * 100) if found >= .7 else "NOT FOUND")
+        print(f"\nevent {src['i']} | HTTP {st} | {verdict}\n  url: {url}\n  claimed: {quote[:160]}")
+        if st == 200 and not exact:
+            print(f"  actual:  {re.sub(r'\\s+', ' ', text)[:400]}")
+
+
+def probe_ledger_scope():
+    section("7. STARSHIP DESK CLAIMS IN SCOPE SINCE 2026-11-20")
+    st, ct, b = get(f"{DESK}/data.json", accept="application/json")
+    d = json.loads(b)
+    print(f"ledger updated {d['updated']}")
+    scope_v = {"B23", "S43", "B24", "S44", "B25", "S45", "S46"}
+    scope_f = {"F16", "F17"}
+    rows = []
+    for c in d["claims"]:
+        if c["date"] < "2026-11-20":
+            continue
+        e = c.get("effect") or {}
+        blob = json.dumps(e)
+        if not (any(f'"{v}"' in blob for v in scope_v) or any(f'"{f}"' in blob for f in scope_f)):
+            continue
+        rows.append((c["date"], c["confidence"], e.get("type"), json.dumps({k: v for k, v in e.items() if k not in ("about",)})[:110], c["summary"][:150]))
+    for r in sorted(rows):
+        if r[2] == "note":
+            continue
+        print(f"  {r[0]} {r[1][:5]} {r[2]:9} {r[3]}\n             {r[4]}")
+    print(f"\n  ({sum(1 for r in rows if r[2]=='note')} 'note' claims omitted; {len(rows)} in scope total)")
+    for r in sorted(rows):
+        if r[2] == "note" and r[0] >= "2026-12-09":
+            print(f"  note {r[0]} {r[1][:5]}: {r[4]}")
+
+
 if __name__ == "__main__":
-    for f in (probe_desk_types,):
+    for f in (probe_agent, probe_ledger_scope):
         try:
             f()
         except Exception as e:
