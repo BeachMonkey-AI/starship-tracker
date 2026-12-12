@@ -64,6 +64,8 @@ class Run(unittest.TestCase):
         e = dict(os.environ, DESK_FILE=os.path.join(FIX, "desk.json"), INCOMING=self.inc, TODAY="2026-12-12",
                  NO_VERIFY="1", DATA_FILE=os.path.join(self.tmp, "data.json"),
                  STATE_FILE=os.path.join(self.tmp, "state.json"))
+        for k in ("DRY_RUN", "INCOMING_DIR", "CHANGES_OUT", "DESK_STALE_CHECK"):
+            e.pop(k, None)
         e.update(env)
         r = subprocess.run([sys.executable, "-I", SCRIPT], env=e, capture_output=True, text=True)
         return r, json.load(open(os.path.join(self.tmp, "data.json")))
