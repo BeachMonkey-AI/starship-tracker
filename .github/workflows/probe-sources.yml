@@ -1,24 +1,29 @@
 name: Probe data sources
 
-# One-off, read-only probe of Starship Desk, Launch Library 2 events and the
-# Anthropic API key. Prints a report; commits and opens nothing.
+# One-off: snapshot Starship Desk's data.json onto this probe branch so the
+# ingestion code can be built against real data. Probe branch only.
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - scripts/probe_sources.py
       - .github/workflows/probe-sources.yml
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  probe:
+  snapshot:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Probe sources
-        run: python3 scripts/probe_sources.py
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Snapshot Starship Desk data.json
+        run: |
+          mkdir -p snapshot
+          curl -fsS -A "starship-tracker-probe (+https://github.com/BeachMonkey-AI/starship-tracker)" https://starshipdesk.com/data.json -o snapshot/desk.json
+          python3 -c "import json;d=json.load(open('snapshot/desk.json'));print(d['updated'],len(d['claims']))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshot/desk.json
+          git commit -m "Probe: Starship Desk data.json snapshot"
+          git push
