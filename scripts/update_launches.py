@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh launch dates in data.json from Launch Library 2 (thespacedevs.com).
 
-Run daily by .github/workflows/update-launches.yml. Uses one unauthenticated
+Run twice a day by .github/workflows/update-launches.yml, before ingest.py. Uses one unauthenticated
 API call (free tier: 15 calls an hour). Only touches cards titled "Flight N":
 
 - A pending flight whose Launch Library date is precise to the day or better
@@ -14,8 +14,8 @@ API call (free tier: 15 calls an hour). Only touches cards titled "Flight N":
   booster and ship outcomes, which Launch Library doesn't track.
 - A numbered flight in Launch Library with no card is listed in issues.json.
 
-Build milestones (stacking, cryo tests, static fires) are not in Launch
-Library and are still updated by hand.
+Build milestones, pairings, outcomes and Starship Desk's confirmed dates
+(which win over these) are added afterwards by scripts/ingest.py.
 
 Every successful run also stamps "refreshed" (UTC) so the page can show when
 the data was last checked.

@@ -2,11 +2,24 @@ name: Update launch data
 
 on:
   schedule:
-    # GitHub runs schedules late or skips them when busy, so there are two tries.
-    # 13:47 UTC is 5:47 AM Pacific (6:47 AM in summer); 15:47 UTC is the backup.
-    - cron: "47 13 * * *"
-    - cron: "47 15 * * *"
+    # Twice a day, with a backup try an hour after each (GitHub runs schedules late
+    # or skips them when busy; a run with nothing new commits nothing).
+    # 06:17 and 18:17 UTC are 12:17 AM and 12:17 PM in Texas (1:17 in summer).
+    - cron: "17 6,7,18,19 * * *"
+  push:
+    # Flux, the scanning agent, writes incoming/flux-*.json; process it right away.
+    branches: [main]
+    paths: ["incoming/*.json"]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: show what would change, commit nothing"
+        type: boolean
+        default: false
+      incoming:
+        description: "Folder of Flux files to read (e.g. tests/fixtures/incoming for a test)"
+        type: string
+        default: incoming
 
 permissions:
   contents: write
@@ -19,27 +32,65 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+
       - name: Refresh launch dates from Launch Library 2
+        id: ll2
+        continue-on-error: true
         run: python3 scripts/update_launches.py
         env:
           ISSUES_OUT: ${{ runner.temp }}/issues.json
 
-      - name: Commit data.json (refresh stamp and any launch changes)
+      - name: Add milestones from Starship Desk and Flux
+        id: ingest
+        continue-on-error: true
+        run: python3 scripts/ingest.py
+        env:
+          INCOMING: ${{ inputs.incoming || 'incoming' }}
+          CHANGES_OUT: ${{ runner.temp }}/changes.txt
+
+      - name: Show the changes
+        if: always()
         run: |
-          if git diff --quiet -- data.json; then
-            echo "data.json unchanged"
+          {
+            echo "### Changes"
+            echo '```'
+            cat "${{ runner.temp }}/changes.txt" 2>/dev/null || echo "(none)"
+            echo '```'
+            echo '```diff'
+            git diff -U0 -- data.json | head -300
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          git diff --stat
+
+      - name: Commit data.json, state and processed Flux files
+        if: env.DRY_RUN != '1' && github.ref == 'refs/heads/main'
+        run: |
+          git add -A data.json state incoming
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git commit -m "data: refresh from Launch Library 2"
-          git push
+          n=$(grep -c . "${{ runner.temp }}/changes.txt" 2>/dev/null || true)
+          if [ "${n:-0}" -gt 0 ]; then msg="data: $n update(s) from Starship Desk, Flux and Launch Library 2"; else msg="data: refresh from Launch Library 2"; fi
+          { echo "$msg"; echo; cat "${{ runner.temp }}/changes.txt" 2>/dev/null; } > "${{ runner.temp }}/msg.txt"
+          git commit -q -F "${{ runner.temp }}/msg.txt"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
 
       - name: Open issues for flights that need a human
+        if: env.DRY_RUN != '1' && github.ref == 'refs/heads/main' && steps.ll2.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUES: ${{ runner.temp }}/issues.json
@@ -55,3 +106,9 @@ jobs:
               subprocess.run(["gh", "issue", "create", "--title", i["title"], "--body", i["body"], "--label", "auto"], check=True)
               print("opened:", i["title"])
           PY
+
+      - name: Fail the run if a source failed
+        if: steps.ll2.outcome == 'failure' || steps.ingest.outcome == 'failure'
+        run: |
+          echo "::error::Launch Library 2: ${{ steps.ll2.outcome }}; Starship Desk/Flux ingest: ${{ steps.ingest.outcome }}. Anything that did work was still committed."
+          exit 1

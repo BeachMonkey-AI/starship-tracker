@@ -1,0 +1,227 @@
+"""Tests for scripts/ingest.py. Run: python3 -m unittest discover tests"""
+import json, os, shutil, subprocess, sys, tempfile, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SCRIPT = os.path.join(ROOT, "scripts", "ingest.py")
+FIX = os.path.join(HERE, "fixtures")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import ingest  # noqa: E402
+
+
+class Helpers(unittest.TestCase):
+    def test_uk_time_becomes_local_date(self):
+        c = {"date": "2026-12-05", "summary": "fired at about 00:09 GMT on 5 Dec"}
+        self.assertEqual(ingest.local_day(c, ingest.CT), "2026-12-04")
+        self.assertEqual(ingest.local_day(dict(c, summary="at 18:14 GMT"), ingest.CT), "2026-12-05")
+        self.assertEqual(ingest.local_day(dict(c, summary="no time given"), ingest.CT), "2026-12-05")
+
+    def test_fire_labels(self):
+        self.assertEqual(ingest.fire_label("all six engines fired for about 60 seconds, six-engine test", "nominal"), "6-engine static fire, ~60 s")
+        self.assertEqual(ingest.fire_label("fired all 33 engines in a full duration static fire", None), "33-engine static fire, full duration")
+        self.assertEqual(ingest.fire_label("completed a single-engine static fire", None), "1-engine static fire")
+
+    def test_clean_strips_markup(self):
+        self.assertEqual(ingest.clean("a <b>x</b> & y."), "a bx/b and y")
+
+    def test_quote_check(self):
+        page = {"https://x.com/NASASpaceflight/status/1": json.dumps({"html": "<p>Ship 43 has left Megabay&nbsp;2 — now rolling</p>"})}
+        fetch = lambda u: page[next(k for k in page if k in __import__("urllib.parse").parse.unquote(u))]
+        ok = {"url": "https://x.com/NASASpaceflight/status/1", "quote": "Ship 43 has left Megabay 2 - now rolling"}
+        bad = dict(ok, quote="Ship 43 has left Megabay 2 and is at Massey's")
+        self.assertTrue(ingest.verified(ok, {}, fetch))
+        self.assertFalse(ingest.verified(bad, {}, fetch))
+
+    def test_publishers_and_official(self):
+        self.assertEqual(ingest.publisher({"url": "https://x.com/SpaceX/status/9", "publisher": "@SpaceX"}), "spacex")
+        self.assertTrue(ingest.official({"url": "https://x.com/SpaceX/status/9"}))
+        self.assertTrue(ingest.official({"url": "https://www.starbase.texas.gov/beach-road-access"}))
+        self.assertFalse(ingest.official({"url": "https://x.com/NASASpaceflight/status/9"}))
+
+    def test_flux_file_check(self):
+        self.assertIsNone(ingest.check_flux_file(json.load(open(os.path.join(FIX, "incoming", "flux-20261209T1911Z.json")))))
+        self.assertIn("unknown type", ingest.check_flux_file({"events": [{"type": "rumour", "date": "2026-12-01", "sources": []}]}))
+        self.assertIn("https", ingest.check_flux_file({"events": [{"type": "move", "date": "2026-12-01", "sources": [{"url": "javascript:x"}]}]}))
+
+    def test_schema(self):
+        d = json.load(open(os.path.join(ROOT, "data.json")))
+        self.assertEqual(ingest.check_schema(d), [])
+        d["cards"][0]["L"][0]["m"].append(["2026-13-01", "s", "x"])
+        self.assertTrue(ingest.check_schema(d))
+
+
+class Run(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        shutil.copy(os.path.join(ROOT, "data.json"), os.path.join(self.tmp, "data.json"))
+        self.inc = os.path.join(self.tmp, "incoming")
+        os.makedirs(self.inc)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def run_ingest(self, **env):
+        e = dict(os.environ, DESK_FILE=os.path.join(FIX, "desk.json"), INCOMING=self.inc, TODAY="2026-12-12",
+                 NO_VERIFY="1", DATA_FILE=os.path.join(self.tmp, "data.json"),
+                 STATE_FILE=os.path.join(self.tmp, "state.json"))
+        e.update(env)
+        r = subprocess.run([sys.executable, "-I", SCRIPT], env=e, capture_output=True, text=True)
+        return r, json.load(open(os.path.join(self.tmp, "data.json")))
+
+    def lane(self, d, vid):
+        return next(l for c in d["cards"] for l in c["L"] if l["id"] == vid)
+
+    def card(self, d, t):
+        return next(c for c in d["cards"] if c["t"] == t)
+
+    def test_desk_milestones(self):
+        r, d = self.run_ingest()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        s43 = self.lane(d, "S43")["m"]
+        self.assertIn(["2026-12-05", "s", "6-engine static fire, ~60 s"], s43)
+        self.assertEqual(sum(1 for x in s43 if x[0] == "2026-12-04" and x[1] == "s"), 1, "1-engine fire must not duplicate the hand entry")
+        b23 = self.lane(d, "B23")["m"]
+        self.assertIn(["2026-12-11", "s", "33-engine static fire, full duration"], b23)
+        self.assertIn(["2026-12-09", "p", "Lifted onto the launch mount at Starbase Pad 2"], b23)
+        self.assertFalse(any("ring" in x[2].lower() for x in b23), "ring yard moves are skipped")
+        b24 = self.lane(d, "B24")["m"]
+        self.assertIn(["2026-12-07", "p", "Left port by barge"], b24, "01:15 UK on 8 Dec is Dec 7 in Texas")
+        self.assertIn(["2026-12-12", "p", "Arrived at Port Canaveral"], b24)
+        self.assertFalse(any(x[0] == "2026-11-01" for x in b24), "claims older than the lane are not back-filled")
+        self.assertFalse(any("<" in x[2] for c in d["cards"] for l in c["L"] for x in l["m"]))
+        s46 = self.lane(d, "S46")
+        self.assertNotIn("stk", s46)
+        self.assertEqual(s46["m"][-1], ["2026-12-08", "a", "Stacking complete"])
+        b26 = self.lane(d, "B26")
+        self.assertEqual(b26, {"id": "B26", "stk": 1, "m": [["2026-12-05", "a", "Stacking began in Mega Bay 1"]]})
+        self.assertIn(b26, self.card(d, "In the factory")["L"])
+        self.assertNotIn("S47", json.dumps(d), "vehicles with no stack claim are not added")
+        f16 = self.card(d, "Flight 16")
+        self.assertEqual((f16["launch"], f16["when"], f16["st"]), ("2026-12-20", "NET Dec 20, 2026 · Starbase", "Static fires done"))
+        self.assertTrue(f16["note"].startswith("Latest: "))
+        self.assertEqual(self.card(d, "Flight 17")["st"], "Booster 24 in Florida")
+        self.assertIn("no earlier than Dec 20", d["leadBold"])
+        self.assertEqual(d["asOf"], "2026-12-12")
+        self.assertEqual(ingest.check_schema(d), [])
+
+    def test_second_run_changes_nothing(self):
+        self.run_ingest()
+        before = open(os.path.join(self.tmp, "data.json")).read()
+        r, _ = self.run_ingest()
+        self.assertIn("No milestone changes", r.stdout)
+        self.assertEqual(before, open(os.path.join(self.tmp, "data.json")).read())
+
+    def test_deleted_milestone_stays_deleted(self):
+        self.run_ingest()
+        p = os.path.join(self.tmp, "data.json")
+        d = json.load(open(p))
+        lane = self.lane(d, "B24")
+        lane["m"] = [x for x in lane["m"] if "Port Canaveral" not in x[2]]
+        json.dump(d, open(p, "w"))
+        _, d = self.run_ingest()
+        self.assertFalse(any("Port Canaveral" in x[2] for x in self.lane(d, "B24")["m"]))
+
+    def test_dry_run_writes_nothing(self):
+        before = open(os.path.join(self.tmp, "data.json")).read()
+        r, _ = self.run_ingest(DRY_RUN="1")
+        self.assertIn("DRY_RUN", r.stdout)
+        self.assertEqual(before, open(os.path.join(self.tmp, "data.json")).read())
+
+    def test_flux_dec9_file_fills_gaps_desk_lacks(self):
+        # The fixture's Starship Desk data lacks S43's Dec 4 roll and B25's stacking, so Flux's
+        # two-source report of the roll is plotted and its one-source B25 report is held.
+        shutil.copy(os.path.join(FIX, "incoming", "flux-20261209T1911Z.json"), self.inc)
+        r, d = self.run_ingest()
+        rep = json.load(open(os.path.join(self.inc, "processed", "flux-20261209T1911Z.report.json")))
+        by = {(e["vehicle"], e["type"], e["date"]): e["result"] for e in rep["events"]}
+        self.assertEqual(by[("S43", "move", "2026-12-04")], "applied", r.stdout)
+        self.assertEqual(by[("B25", "stack", "2026-12-04")], "held")
+        self.assertEqual(by[("S43", "static_fire", "2026-12-05")], "duplicate")
+        self.assertEqual(by[("B23", "static_fire", "2026-12-10")], "ignored")
+        self.assertIn(["2026-12-04", "p", "Rolled from Mega Bay 2 to Massey's for static fire campaign"], self.lane(d, "S43")["m"])
+        self.assertTrue(os.path.exists(os.path.join(self.inc, "processed", "flux-20261209T1911Z.json")))
+        self.assertFalse(os.path.exists(os.path.join(self.inc, "flux-20261209T1911Z.json")))
+
+    def outcome_desk(self):
+        desk = json.load(open(os.path.join(FIX, "desk.json")))
+        desk["flights"][0]["outcome"] = {"booster": "caught", "ship": "splashdown", "date": "2026-12-20", "confidence": "confirmed"}
+        p = os.path.join(self.tmp, "flown.json")
+        json.dump(desk, open(p, "w"))
+        return p
+
+    def test_outcome_marks_flight_flown(self):
+        _, d = self.run_ingest(DESK_FILE=self.outcome_desk())
+        c = self.card(d, "Flight 16")
+        self.assertNotIn("pend", c)
+        self.assertEqual((c["launch"], c["sc"], c["st"]), ("2026-12-20", "c", "Booster caught, ship splashed down"))
+        self.assertIn(["2026-12-20", "o", "Caught by the tower", "c"], self.lane(d, "B23")["m"])
+        self.assertIn(["2026-12-20", "o", "Splashdown", "s"], self.lane(d, "S43")["m"])
+        self.assertEqual(ingest.check_schema(d), [])
+
+    def test_outcome_after_launch_library_marked_it_flown(self):
+        p = os.path.join(self.tmp, "data.json")
+        d = json.load(open(p))
+        c = self.card(d, "Flight 16")
+        for l in c["L"]:
+            l["m"].append(["2026-12-21", "l", "Launch, Flight 16"])
+        c.pop("pend"); c.pop("net"); c["launch"] = "2026-12-21"; c["st"] = "Flown, outcome to add"
+        json.dump(d, open(p, "w"))
+        _, d = self.run_ingest(DESK_FILE=self.outcome_desk())
+        b23 = self.lane(d, "B23")["m"]
+        self.assertEqual(sum(1 for x in b23 if x[1] == "l"), 1)
+        self.assertEqual(self.card(d, "Flight 16")["launch"], "2026-12-21")
+        self.assertIn("o", [x[1] for x in b23])
+
+    def flux(self, name, events):
+        json.dump({"agent": "flux", "events": events}, open(os.path.join(self.inc, name), "w"))
+
+    def ev(self, url, quote, **kw):
+        e = {"vehicle": "S44", "type": "move", "status": "happened", "date": "2026-12-11",
+             "time_utc": "2026-12-11T15:00Z", "summary": "Rolled to Massey's for static fire",
+             "sources": [{"url": url, "publisher": "x", "quote": quote}]}
+        e.update(kw)
+        return e
+
+    def test_flux_one_source_is_held_then_second_source_applies(self):
+        self.flux("flux-a.json", [self.ev("https://x.com/RGVaerialphotos/status/1", "Ship 44 is rolling to Massey's now")])
+        _, d = self.run_ingest()
+        self.assertFalse(any("Massey's for static" in x[2] for x in self.lane(d, "S44")["m"]))
+        state = json.load(open(os.path.join(self.tmp, "state.json")))
+        self.assertEqual(len(state["held"]), 1)
+        self.flux("flux-b.json", [self.ev("https://x.com/NASASpaceflight/status/2", "Ship 44 rolling out to Massey's this morning")])
+        r, d = self.run_ingest()
+        self.assertIn(["2026-12-11", "p", "Rolled to Massey's for static fire"], self.lane(d, "S44")["m"], r.stdout)
+        self.assertEqual(json.load(open(os.path.join(self.tmp, "state.json")))["held"], [])
+
+    def test_flux_official_source_applies_alone(self):
+        self.flux("flux-c.json", [self.ev("https://x.com/SpaceX/status/3", "Ship 44 is headed to the test site", type="static_fire",
+                                          details={"engines": 6, "duration_s": 60}, summary="6-engine static fire")])
+        _, d = self.run_ingest()
+        self.assertIn(["2026-12-11", "s", "6-engine static fire, ~60 s"], self.lane(d, "S44")["m"])
+
+    def test_flux_planned_and_future_are_not_plotted(self):
+        self.flux("flux-d.json", [self.ev("https://x.com/SpaceX/status/4", "Ship 44 static fire planned", status="planned"),
+                                  self.ev("https://x.com/SpaceX/status/5", "Ship 44 rolled out tomorrow", date="2026-12-20", time_utc=None)])
+        _, d = self.run_ingest()
+        rep = json.load(open(os.path.join(self.inc, "processed", "flux-d.report.json")))
+        self.assertEqual([e["result"] for e in rep["events"]], ["ignored", "rejected"])
+
+    def test_bad_flux_file_gets_a_report(self):
+        open(os.path.join(self.inc, "flux-bad.json"), "w").write("{not json")
+        r, _ = self.run_ingest()
+        rep = json.load(open(os.path.join(self.inc, "processed", "flux-bad.report.json")))
+        self.assertIn("not valid JSON", rep["error"])
+        self.assertIn("::warning::", r.stdout)
+
+    def test_stale_desk_fails_but_writes_other_changes(self):
+        desk = json.load(open(os.path.join(FIX, "desk.json")))
+        desk["updated"] = "2026-01-01T00:00:00+00:00"
+        p = os.path.join(self.tmp, "stale.json")
+        json.dump(desk, open(p, "w"))
+        r, d = self.run_ingest(DESK_FILE=p, DESK_STALE_CHECK="1")
+        self.assertEqual(r.returncode, 3, r.stdout)
+        self.assertEqual(d["asOf"], "2026-12-05", "asOf only moves when Starship Desk was read")
+
+
+if __name__ == "__main__":
+    unittest.main()

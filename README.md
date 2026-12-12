@@ -20,16 +20,28 @@ A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Su
 
 ## Automatic updates
 
-`.github/workflows/update-launches.yml` runs `scripts/update_launches.py` every day at 13:47 UTC (5:47 AM Pacific, 6:47 AM in summer) with a backup try at 15:47 UTC, and on demand from the Actions tab (Run workflow). It makes one call to the free [Launch Library 2](https://thespacedevs.com/llapi) API (no key), stamps `refreshed` with the time of the check, and commits `data.json`, which redeploys the page. The page shows that stamp at the top as "As of".
+`.github/workflows/update-launches.yml` runs twice a day (06:17 and 18:17 UTC, each with a backup try an hour later), whenever Flux commits a file to `incoming/`, and on demand from the Actions tab (Run workflow, with an optional dry run). Each run:
 
-What it does on its own:
-- Sets the date of a pending numbered flight once Launch Library 2 gives one to the day (`launch`, `net`, `when`), and rewrites `leadBold` for the next flight.
-- When a pending flight has flown, adds an `l` launch milestone to each vehicle, marks the card flown (`st` "Flown, outcome to add") and opens an issue to add the outcomes.
-- Opens an issue when Launch Library 2 lists a numbered flight that has no card yet.
+1. Runs the tests.
+2. `scripts/update_launches.py` makes one call to the free [Launch Library 2](https://thespacedevs.com/llapi) API, sets day-precise launch dates, marks flights that have flown, opens issues for new flights, and stamps `refreshed`.
+3. `scripts/ingest.py` reads [Starship Desk](https://starshipdesk.com/)'s open data (`/data.json`), an open ledger of sourced community tracking, and uses only claims it marks confirmed:
+   - static fires and cryo tests, whole-vehicle moves (not ring yard shuffles), stacking complete, lifts onto the launch mount, ship-on-booster stacking and arrivals in Florida, as milestones on unflown cards
+   - new Block 3 vehicles, added to "In the factory" when they begin stacking
+   - confirmed launch dates and pads (these win over Launch Library 2), pairings (lanes move to their Flight card, adding it if needed) and outcomes (launch and outcome milestones; the card is marked flown)
+   - then the Flux files in `incoming/` (see [FLUX.md](FLUX.md)). An event is plotted only if its quotes are found word for word at their URLs and it has one official source or two independent ones. One that falls short is held in `state/ingest.json` and checked again each run for 14 days.
+4. Rewrites the status chip and note of changed flight cards, `leadBold` and `lead`, and sets `asOf`.
+5. Commits `data.json`, `state/` and processed Flux files (moved to `incoming/processed/` with a `.report.json` each), which redeploys the page.
 
-It never replaces a sourced date with a vaguer one, and never touches build milestones. The issues it opens carry the `auto` label.
+Safeguards:
+- `data.json` is checked against its format before it is written.
+- Dates are local: Starbase is Central time, Florida is Eastern. Starship Desk's UK times are converted.
+- A lane never gets a Starship Desk claim older than its last milestone from before the run, so hand-written history isn't back-filled.
+- A claim applied once is never applied again, so a milestone you delete by hand stays deleted.
+- The run fails, after committing whatever did work, if Launch Library 2 or Starship Desk can't be read or Starship Desk's data is more than 48 hours old. It warns when there have been no new milestones for 7 days.
 
-Still done by hand or by an agent: build milestones (stacking, cryo tests, static fires, rollouts), flight outcomes, new cards and pairings, and the `headline`, `lead` and `caveats` text. Bump `asOf` when you update build milestones. The issues the workflow opens are the to-do list.
+Still by hand: the `headline` and `caveats` text, and the outcome wording on flown cards if you want more than the generated sentence.
+
+Run the tests with `python3 -m unittest discover -s tests`. To see what a run would do without writing anything: `DRY_RUN=1 python3 scripts/ingest.py`.
 
 ## Run locally
 
@@ -43,11 +55,11 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 Spot a wrong date or a missing vehicle? [Report a correction](https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=correction.yml) with a source link, or [suggest an idea](https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=idea.yml). Questions and general Starship talk go in [Discussions](https://github.com/BeachMonkey-AI/starship-tracker/discussions), so issues stay a fix list.
 
-Labels: `data-correction` for reader reports, `idea` for suggestions, `auto` for issues the daily workflow opens.
+Labels: `data-correction` for reader reports, `idea` for suggestions, `auto` for issues the update workflow opens.
 
 ## Sources
 
-Build data as of Dec 5, 2026, from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay.
+Build data from Starship Desk (automatically since Dec 12, 2026), Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Day counts run from the first section stacked in a Mega Bay.
 
 ## License
 

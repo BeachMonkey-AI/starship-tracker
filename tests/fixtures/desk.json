@@ -1,0 +1,41 @@
+{
+ "updated": "2026-12-12T17:09:00+00:00",
+ "yard": [
+  {"id": "starbase", "name": "Starbase", "area": "Texas, USA", "sites": [
+   {"id": "mb1", "name": "Mega Bay 1"}, {"id": "mb2", "name": "Mega Bay 2"},
+   {"id": "masseys", "name": "Massey's test site"}, {"id": "pad2", "name": "Starbase Pad 2"},
+   {"id": "ringyard", "name": "Ring yard"}, {"id": "port-bro", "name": "Port of Brownsville"}]},
+  {"id": "florida", "name": "Florida", "area": "Florida, USA", "sites": [
+   {"id": "lc39a", "name": "LC-39A"}, {"id": "roberts-rd", "name": "Roberts Road"}]}
+ ],
+ "vehicles": [
+  {"id": "S43", "block": 3, "identityConfidence": "confirmed", "claims": [
+   {"id": "t-s43-sf1", "date": "2026-12-05", "confidence": "confirmed", "summary": "Test: single-engine static fire just after midnight UK time on 5 Dec (about 00:09 GMT).", "effect": {"type": "test", "vehicle": "S43", "test": "static-fire", "at": "masseys"}},
+   {"id": "t-s43-sf6", "date": "2026-12-05", "confidence": "confirmed", "summary": "Test: six-engine static fire, all six engines fired for about 60 seconds at 18:14 GMT on 5 Dec.", "effect": {"type": "test", "vehicle": "S43", "test": "static-fire", "at": "masseys", "result": "nominal"}},
+   {"id": "t-s43-back", "date": "2026-12-07", "confidence": "confirmed", "summary": "Test: rolled from Massey's to Mega Bay 2.", "effect": {"type": "move", "how": "roll", "pieces": [{"type": "vehicle", "vehicle": "S43"}], "from": "masseys", "to": "mb2"}},
+   {"id": "t-s43-rumour", "date": "2026-12-08", "confidence": "unconfirmed", "summary": "Test: cryo test rumoured.", "effect": {"type": "test", "vehicle": "S43", "test": "cryo", "at": "masseys"}}
+  ]},
+  {"id": "B23", "block": 3, "identityConfidence": "confirmed", "claims": [
+   {"id": "t-b23-ring", "date": "2026-12-08", "confidence": "confirmed", "summary": "Test: parked at the ring yard.", "effect": {"type": "move", "how": "roll", "pieces": [{"type": "vehicle", "vehicle": "B23"}], "from": "mb1", "to": "ringyard"}},
+   {"id": "t-b23-mount", "date": "2026-12-09", "confidence": "confirmed", "summary": "Test: Booster 23 was lifted onto the orbital launch mount at Starbase Pad 2 on 9 Dec.", "effect": {"type": "note", "at": "pad2", "about": {"type": "vehicle", "vehicle": "B23"}}},
+   {"id": "t-b23-sf", "date": "2026-12-11", "confidence": "confirmed", "summary": "Test: fired all 33 engines in a full duration static fire at about 21:25 UK on 11 Dec <script>x</script>.", "effect": {"type": "test", "vehicle": "B23", "test": "static-fire", "at": "pad2"}}
+  ]},
+  {"id": "B24", "block": 3, "identityConfidence": "confirmed", "claims": [
+   {"id": "t-b24-sea", "date": "2026-12-08", "confidence": "confirmed", "summary": "Test: left port at about 01:15 UK on 8 Dec.", "effect": {"type": "move", "how": "transport", "pieces": [{"type": "vehicle", "vehicle": "B24"}], "from": "port-bro", "to": "sea"}},
+   {"id": "t-b24-fl", "date": "2026-12-12", "confidence": "confirmed", "summary": "Test: Booster 24 arrived at Port Canaveral on 12 Dec.", "effect": {"type": "note", "about": {"type": "vehicle", "vehicle": "B24"}}},
+   {"id": "t-b24-old", "date": "2026-11-01", "confidence": "confirmed", "summary": "Test: an old move.", "effect": {"type": "move", "how": "roll", "pieces": [{"type": "vehicle", "vehicle": "B24"}], "to": "masseys"}}
+  ]},
+  {"id": "S46", "block": 3, "identityConfidence": "confirmed", "claims": [
+   {"id": "t-s46-done", "date": "2026-12-08", "confidence": "confirmed", "summary": "Test: Ship 46 stacking completed in Mega Bay 2 on 8 Dec.", "effect": {"type": "note", "at": "mb2", "about": {"type": "vehicle", "vehicle": "S46"}}}
+  ]},
+  {"id": "B26", "block": 3, "identityConfidence": "confirmed", "claims": [
+   {"id": "t-b26-stack", "date": "2026-12-05", "confidence": "confirmed", "summary": "Test: CX:3 stacked.", "effect": {"type": "stack", "vehicle": "B26", "slot": "CX:3", "at": "mb1"}}
+  ]},
+  {"id": "S47", "block": 3, "identityConfidence": "confirmed", "claims": []}
+ ],
+ "flights": [
+  {"id": "F16", "display": {"net": "2026-12-20", "site": "pad2", "siteName": "Starbase Pad 2", "confidence": "confirmed"},
+   "assigned": [{"vehicle": "S43", "role": "ship", "confidence": "confirmed"}, {"vehicle": "B23", "role": "booster", "confidence": "confirmed"}], "outcome": null},
+  {"id": "F17", "display": null, "assigned": [], "outcome": null}
+ ]
+}
