@@ -32,6 +32,10 @@ class Helpers(unittest.TestCase):
         self.assertTrue(ingest.verified(ok, {}, fetch))
         self.assertFalse(ingest.verified(bad, {}, fetch))
 
+    def test_place_names(self):
+        self.assertEqual(ingest.place("Gigabay (Florida)"), "the Gigabay in Florida")
+        self.assertEqual(ingest.place("Gigabay (Starbase)"), "the Gigabay")
+
     def test_publishers_and_official(self):
         self.assertEqual(ingest.publisher({"url": "https://x.com/SpaceX/status/9", "publisher": "@SpaceX"}), "spacex")
         self.assertTrue(ingest.official({"url": "https://x.com/SpaceX/status/9"}))
@@ -44,7 +48,7 @@ class Helpers(unittest.TestCase):
         self.assertIn("https", ingest.check_agent_file({"events": [{"type": "move", "date": "2026-12-01", "sources": [{"url": "javascript:x"}]}]}))
 
     def test_schema(self):
-        d = json.load(open(os.path.join(ROOT, "data.json")))
+        d = json.load(open(os.path.join(FIX, "data.json")))
         self.assertEqual(ingest.check_schema(d), [])
         d["cards"][0]["L"][0]["m"].append(["2026-13-01", "s", "x"])
         self.assertTrue(ingest.check_schema(d))
@@ -53,7 +57,7 @@ class Helpers(unittest.TestCase):
 class Run(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
-        shutil.copy(os.path.join(ROOT, "data.json"), os.path.join(self.tmp, "data.json"))
+        shutil.copy(os.path.join(FIX, "data.json"), os.path.join(self.tmp, "data.json"))
         self.inc = os.path.join(self.tmp, "incoming")
         os.makedirs(self.inc)
 

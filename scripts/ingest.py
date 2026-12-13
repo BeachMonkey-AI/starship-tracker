@@ -62,6 +62,7 @@ MN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 WORDS = {"single": 1, "one": 1, "two": 2, "three": 3, "four": 4, "six": 6, "nine": 9}
 SKIP_TO = {"ringyard"}
 BAYS = {"mb1", "mb2", "high-bay", "gigabay-tx", "gigabay-fl"}
+TEST_SITES = {"masseys", "pad1", "pad2", "lc39a", "slc37", "suborbital-a", "suborbital-b"}
 OFFICIAL_HANDLES = {"spacex", "elonmusk", "starbase", "cityofstarbase", "faanews"}
 OFFICIAL_DOMAINS = ("spacex.com", "starbase.texas.gov", "faa.gov")
 AGENT_TYPES = {"stack", "cryo", "static_fire", "move", "schedule", "launch", "outcome", "assign", "other"}
@@ -121,7 +122,8 @@ def site_info(desk):
 
 
 def place(name):
-    name = re.sub(r"\s*\(.*?\)", "", name or "").strip()
+    name = re.sub(r"\s*\((Florida)\)", r" in \1", name or "")  # keep which Gigabay
+    name = re.sub(r"\s*\(.*?\)", "", name).strip()
     if re.match(r"(Port|Rocket|Gigabay|Sanchez|High|Danger|Starfactory|ring)", name):
         return "the " + name
     return name
@@ -193,7 +195,7 @@ def desk_events(desk, lanes, since):
                 to, frm = e.get("to"), e.get("from")
                 if to == "sea":
                     lab = "Left port by barge" if frm and frm.startswith("port") else "Out at sea"
-                elif to in BAYS and frm and frm not in BAYS:
+                elif to in BAYS and frm in TEST_SITES:
                     lab = f"Rolled back to {place(names.get(to, to))}"
                 else:
                     lab = f"{'Rolled' if e.get('how') == 'roll' else 'Moved'} to {place(names.get(to, to))}"
@@ -385,7 +387,8 @@ def card_status(c):
         return "Static fires done"
     if any(fired):
         return "Static fires under way"
-    fl = [vname(v) for v, x in last.items() if re.search(r"florida|canaveral|kennedy", x[2], re.I)]
+    fl = [vname(l["id"]) for l in c["L"]
+          if any(re.search(r"florida|canaveral|kennedy|KSC|LC-39A|Roberts Road", x[2], re.I) for x in l["m"])]
     if fl:
         return f"{fl[0]} in Florida"
     return None
