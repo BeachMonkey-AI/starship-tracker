@@ -7,7 +7,7 @@ on:
     # 06:17 and 18:17 UTC are 12:17 AM and 12:17 PM in Texas (1:17 in summer).
     - cron: "17 6,7,18,19 * * *"
   push:
-    # Flux, the scanning agent, writes incoming/flux-*.json; process it right away.
+    # A scanning agent writes incoming/<agent>-<time>.json (see SCANNING_AGENT.md); process it right away.
     branches: [main]
     paths: ["incoming/*.json"]
   workflow_dispatch:
@@ -17,7 +17,7 @@ on:
         type: boolean
         default: false
       incoming:
-        description: "Folder of Flux files to read (e.g. tests/fixtures/incoming for a test)"
+        description: "Folder of scanning-agent files to read (e.g. tests/fixtures/incoming for a test)"
         type: string
         default: incoming
 
@@ -47,7 +47,7 @@ jobs:
         env:
           ISSUES_OUT: ${{ runner.temp }}/issues.json
 
-      - name: Add milestones from Starship Desk and Flux
+      - name: Add milestones from Starship Desk and scanning agents
         id: ingest
         continue-on-error: true
         run: python3 scripts/ingest.py
@@ -69,7 +69,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           git diff --stat
 
-      - name: Commit data.json, state and processed Flux files
+      - name: Commit data.json, state and processed agent files
         if: env.DRY_RUN != '1' && github.ref == 'refs/heads/main'
         run: |
           git add -A data.json state incoming
@@ -80,7 +80,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           n=$(grep -c . "${{ runner.temp }}/changes.txt" 2>/dev/null || true)
-          if [ "${n:-0}" -gt 0 ]; then msg="data: $n update(s) from Starship Desk, Flux and Launch Library 2"; else msg="data: refresh from Launch Library 2"; fi
+          if [ "${n:-0}" -gt 0 ]; then msg="data: $n update(s) from Starship Desk, scanning agents and Launch Library 2"; else msg="data: refresh from Launch Library 2"; fi
           { echo "$msg"; echo; cat "${{ runner.temp }}/changes.txt" 2>/dev/null; } > "${{ runner.temp }}/msg.txt"
           git commit -q -F "${{ runner.temp }}/msg.txt"
           for i in 1 2 3; do
@@ -110,5 +110,5 @@ jobs:
       - name: Fail the run if a source failed
         if: steps.ll2.outcome == 'failure' || steps.ingest.outcome == 'failure'
         run: |
-          echo "::error::Launch Library 2: ${{ steps.ll2.outcome }}; Starship Desk/Flux ingest: ${{ steps.ingest.outcome }}. Anything that did work was still committed."
+          echo "::error::Launch Library 2: ${{ steps.ll2.outcome }}; Starship Desk/agent ingest: ${{ steps.ingest.outcome }}. Anything that did work was still committed."
           exit 1

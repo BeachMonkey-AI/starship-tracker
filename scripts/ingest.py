@@ -15,7 +15,8 @@ Library 2). Two sources, in this order:
    - flights[]: confirmed NET date and site, confirmed pairings (moves lanes
      out of the factory card or adds a Flight card), confirmed outcomes
      (adds launch and outcome milestones and marks the card flown)
-2. Flux, an agent that drops scan files in incoming/*.json. Its events are
+2. Scanning agents, which drop files in incoming/*.json following
+   SCANNING_AGENT.md. Their events are
    only used when the quotes it gives are found verbatim at the source URLs
    (X posts via X's public oEmbed endpoint, other pages by fetching them),
    and either a verified source is official (SpaceX, Elon Musk, City of
@@ -36,7 +37,7 @@ so a milestone deleted by hand stays deleted.
 
 Env:
   DESK_FILE     read Starship Desk data from a file instead of the web
-  INCOMING      folder of Flux files (default incoming/)
+  INCOMING      folder of scanning-agent files (default incoming/)
   DRY_RUN=1     print what would change and write nothing
   NO_VERIFY=1   skip quote fetching (tests); every quote counts as verified
   CHANGES_OUT   write the list of changes here (used for the commit message)
@@ -63,7 +64,7 @@ SKIP_TO = {"ringyard"}
 BAYS = {"mb1", "mb2", "high-bay", "gigabay-tx", "gigabay-fl"}
 OFFICIAL_HANDLES = {"spacex", "elonmusk", "starbase", "cityofstarbase", "faanews"}
 OFFICIAL_DOMAINS = ("spacex.com", "starbase.texas.gov", "faa.gov")
-FLUX_TYPES = {"stack", "cryo", "static_fire", "move", "schedule", "launch", "outcome", "assign", "other"}
+AGENT_TYPES = {"stack", "cryo", "static_fire", "move", "schedule", "launch", "outcome", "assign", "other"}
 TYPE_OF = {"stack": "a", "cryo": "c", "static_fire": "s", "move": "p", "other": "p"}
 HOLD_DAYS, LOOKBACK_DAYS, STALE_HOURS = 14, 45, 48
 NAMES = {"B": "Booster", "S": "Ship"}
@@ -217,7 +218,7 @@ def desk_events(desk, lanes, since):
     return out
 
 
-# ------------------------------------------------------------------------ Flux
+# ------------------------------------------------------------- scanning agents
 
 def norm(s):
     s = html.unescape(s or "").lower()
@@ -276,13 +277,13 @@ def official(src):
     return publisher(src) in OFFICIAL_HANDLES or any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
 
 
-def check_flux_file(d):
+def check_agent_file(d):
     if not isinstance(d, dict) or not isinstance(d.get("events"), list):
-        return "not a Flux file: needs an object with an events list"
+        return "not a scanning-agent file: needs an object with an events list"
     for i, e in enumerate(d["events"]):
         if not isinstance(e, dict):
             return f"event {i} is not an object"
-        if e.get("type") not in FLUX_TYPES:
+        if e.get("type") not in AGENT_TYPES:
             return f"event {i}: unknown type {e.get('type')!r}"
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("date", ""))):
             return f"event {i}: date must be YYYY-MM-DD"
@@ -294,7 +295,7 @@ def check_flux_file(d):
     return None
 
 
-def flux_day(e):
+def agent_day(e):
     t = e.get("time_utc")
     if t:
         try:
@@ -308,7 +309,7 @@ def flux_day(e):
     return e["date"]
 
 
-def flux_milestone(e):
+def agent_milestone(e):
     t, s, det = e["type"], e.get("summary") or "", e.get("details") or {}
     if t == "static_fire":
         n, dur = det.get("engines"), det.get("duration_s")
@@ -556,7 +557,7 @@ def main():
                     c["launch"], c["net"], c["when"] = disp["net"], 1, when
                     touched.add(id(c))
 
-    # ---- Flux
+    # ---- scanning agents
     inc = os.environ.get("INCOMING") or os.path.join(ROOT, "incoming")
     files = sorted(p for p in (os.listdir(inc) if os.path.isdir(inc) else []) if p.endswith(".json"))
     cache, fresh, reports = {}, [], []
@@ -567,7 +568,7 @@ def main():
             if os.path.getsize(path) > 1_000_000:
                 raise ValueError("file over 1 MB")
             fx = json.load(open(path, encoding="utf-8"))
-            err = check_flux_file(fx)
+            err = check_agent_file(fx)
         except (ValueError, UnicodeDecodeError) as ex:
             fx, err = None, f"not valid JSON: {ex}"
         if err:
@@ -589,7 +590,7 @@ def main():
         ok = [s for s in srcs if verified(s, cache)]
         res["verified"] = [s["url"] for s in ok]
         res["unverified"] = [s["url"] for s in srcs if s not in ok]
-        day = flux_day(e)
+        day = agent_day(e)
         res["local_date"] = day
         status = e.get("status")
         if typ in ("launch", "outcome", "assign"):
@@ -602,7 +603,7 @@ def main():
                 if c and net and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(net)) and c.get("launch") != net and not desk:
                     c["launch"], c["net"] = net, 1
                     c["when"] = "NET " + nice(net) + (" · " + c["when"].split(" · ", 1)[1] if " · " in c["when"] else "")
-                    changes.append(f"{c['t']} NET -> {net} (Flux, official source)")
+                    changes.append(f"{c['t']} NET -> {net} (scanning agent, official source)")
                     touched.add(id(c))
                     res["result"] = "applied"
                 else:
@@ -616,17 +617,17 @@ def main():
         elif date.fromisoformat(day) > t0 or date.fromisoformat(day) < t0 - timedelta(days=21):
             res["result"], res["why"] = "rejected", "date is in the future or more than 21 days ago"
         else:
-            mt, label = flux_milestone(e)
+            mt, label = agent_milestone(e)
             lane = lanes[vid][1]
             if near(lane["m"], mt, day):
                 res["result"], res["why"] = "duplicate", "already plotted (Starship Desk or by hand) within a day"
             else:
-                # Corroboration: verified sources from all Flux reports of the same event,
+                # Corroboration: verified sources from all agent reports of the same event,
                 # plus any unconfirmed Starship Desk claim of the same type within a day.
                 pubs = set()
                 for o in pool:
                     oe = o["event"]
-                    if oe.get("vehicle") == vid and oe["type"] == typ and abs((date.fromisoformat(flux_day(oe)) - date.fromisoformat(day)).days) <= 1:
+                    if oe.get("vehicle") == vid and oe["type"] == typ and abs((date.fromisoformat(agent_day(oe)) - date.fromisoformat(day)).days) <= 1:
                         pubs.update(publisher(s) for s in (oe.get("sources") or []) if verified(s, cache))
                 if desk:
                     for x, ms, cid in desk_events({**desk, "vehicles": [dict(v, claims=[dict(c, confidence="confirmed") for c in v.get("claims") or [] if c.get("confidence") != "confirmed"])
@@ -634,7 +635,7 @@ def main():
                         if ms[1] == mt and abs((date.fromisoformat(ms[0]) - date.fromisoformat(day)).days) <= 1:
                             pubs.add("starshipdesk:" + cid)
                 if any(official(s) for s in ok) or len(pubs) >= 2:
-                    r = add(vid, [day, mt, label], f"Flux {item['file']}#{item['i']}", gate_old=False)
+                    r = add(vid, [day, mt, label], f"agent file {item['file']}#{item['i']}", gate_old=False)
                     res["result"] = "applied" if r == "applied" else "duplicate"
                     res["why"] = "official source" if any(official(s) for s in ok) else f"{len(pubs)} independent verified sources"
                     if r != "applied":
@@ -649,8 +650,8 @@ def main():
         if item.get("report") is not None:
             item["report"]["events"].append(res)
         elif res["result"] in ("expired", "rejected"):
-            print(f"  held Flux event {item['file']}#{item['i']} dropped: {res.get('why')}")
-        print(f"  flux {item['file']}#{item['i']} {vid} {typ} {day}: {res['result']} ({res.get('why', '')})")
+            print(f"  held agent event {item['file']}#{item['i']} dropped: {res.get('why')}")
+        print(f"  agent {item['file']}#{item['i']} {vid} {typ} {day}: {res['result']} ({res.get('why', '')})")
     state["held"] = still_held
 
     # ---- text that follows the data

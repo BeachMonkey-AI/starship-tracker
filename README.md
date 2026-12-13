@@ -20,7 +20,7 @@ A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Su
 
 ## Automatic updates
 
-`.github/workflows/update-launches.yml` runs twice a day (06:17 and 18:17 UTC, each with a backup try an hour later), whenever Flux commits a file to `incoming/`, and on demand from the Actions tab (Run workflow, with an optional dry run). Each run:
+`.github/workflows/update-launches.yml` runs twice a day (06:17 and 18:17 UTC, each with a backup try an hour later), whenever a scanning agent commits a file to `incoming/`, and on demand from the Actions tab (Run workflow, with an optional dry run). Each run:
 
 1. Runs the tests.
 2. `scripts/update_launches.py` makes one call to the free [Launch Library 2](https://thespacedevs.com/llapi) API, sets day-precise launch dates, marks flights that have flown, opens issues for new flights, and stamps `refreshed`.
@@ -28,9 +28,9 @@ A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Su
    - static fires and cryo tests, whole-vehicle moves (not ring yard shuffles), stacking complete, lifts onto the launch mount, ship-on-booster stacking and arrivals in Florida, as milestones on unflown cards
    - new Block 3 vehicles, added to "In the factory" when they begin stacking
    - confirmed launch dates and pads (these win over Launch Library 2), pairings (lanes move to their Flight card, adding it if needed) and outcomes (launch and outcome milestones; the card is marked flown)
-   - then the Flux files in `incoming/` (see [FLUX.md](FLUX.md)). An event is plotted only if its quotes are found word for word at their URLs and it has one official source or two independent ones. One that falls short is held in `state/ingest.json` and checked again each run for 14 days.
+   - then the scanning agents' files in `incoming/` (see [SCANNING_AGENT.md](SCANNING_AGENT.md)). An event is plotted only if its quotes are found word for word at their URLs and it has one official source or two independent ones. One that falls short is held in `state/ingest.json` and checked again each run for 14 days.
 4. Rewrites the status chip and note of changed flight cards, `leadBold` and `lead`, and sets `asOf`.
-5. Commits `data.json`, `state/` and processed Flux files (moved to `incoming/processed/` with a `.report.json` each), which redeploys the page.
+5. Commits `data.json`, `state/` and processed agent files (moved to `incoming/processed/` with a `.report.json` each), which redeploys the page.
 
 Safeguards:
 - `data.json` is checked against its format before it is written.

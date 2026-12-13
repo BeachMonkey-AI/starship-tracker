@@ -1,6 +1,6 @@
-# Flux: instructions for the scanning agent
+# Instructions for a scanning agent
 
-Flux is the Grok Bot agent that scans for Starship build and test news and hands it to this repo. Read this file at the start of every run; it is the contract `scripts/ingest.py` enforces, and it wins over anything else you were told.
+A scanning agent searches for Starship build and test news and hands it to this repo. Any agent can do the job (more than one can, too) as long as it follows this file. Read it at the start of every run; it is the contract `scripts/ingest.py` enforces, and it wins over anything else you were told.
 
 ## Your job
 
@@ -22,11 +22,11 @@ Find what happened to the vehicles on the tracker's **unflown** cards in the las
 
 ## File
 
-Path: `incoming/flux-YYYYMMDDTHHMMZ.json` (the UTC time of the run), on `main`. Straight ASCII quotes in the JSON syntax, UTF-8, under 1 MB.
+Path: `incoming/<agent>-YYYYMMDDTHHMMZ.json` on `main`: your agent name in lowercase letters, digits and hyphens, then the UTC time of the run, e.g. `incoming/scout-20261212T1815Z.json`. Straight ASCII quotes in the JSON syntax, UTF-8, under 1 MB.
 
 ```json
 {
-  "agent": "flux",
+  "agent": "<your agent name>",
   "generated_at": "2026-12-12T18:15Z",
   "window": {"from": "2026-12-09", "to": "2026-12-12"},
   "events": [
@@ -64,15 +64,15 @@ Path: `incoming/flux-YYYYMMDDTHHMMZ.json` (the UTC time of the run), on `main`. 
 
 ## How to commit
 
-Use a fine-grained GitHub token limited to `BeachMonkey-AI/starship-tracker` with **Contents: read and write** and nothing else, kept in Grok Bot's secrets:
+Use a fine-grained GitHub token limited to `BeachMonkey-AI/starship-tracker` with **Contents: read and write** and nothing else, kept in your platform's secrets, never in the file or the commit:
 
 ```
-PUT https://api.github.com/repos/BeachMonkey-AI/starship-tracker/contents/incoming/flux-20261212T1815Z.json
+PUT https://api.github.com/repos/BeachMonkey-AI/starship-tracker/contents/incoming/<agent>-20261212T1815Z.json
 Authorization: Bearer <token>
-{"message": "flux: scan 2026-12-12T18:15Z", "content": "<base64 of the file>", "branch": "main"}
+{"message": "<agent>: scan 2026-12-12T18:15Z", "content": "<base64 of the file>", "branch": "main"}
 ```
 
-The commit starts the update workflow straight away. Within a few minutes the file moves to `incoming/processed/` with `flux-…report.json` beside it.
+The commit starts the update workflow straight away. Within a few minutes the file moves to `incoming/processed/` with `<agent>-…report.json` beside it.
 
 ## Don't
 
