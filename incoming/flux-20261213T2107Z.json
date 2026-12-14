@@ -1,0 +1,50 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-13T21:07Z",
+  "window": {
+    "from": "2026-12-10",
+    "to": "2026-12-13"
+  },
+  "events": [
+    {
+      "vehicle": "S47",
+      "flight": null,
+      "type": "stack",
+      "status": "happened",
+      "date": "2026-12-13",
+      "summary": "Ship 47 stacking began in Mega Bay 2",
+      "details": {
+        "stage": "began",
+        "site": "Mega Bay 2"
+      },
+      "sources": [
+        {
+          "url": "https://x.com/lewisknaggs42/status/2132190484608999697",
+          "publisher": "@lewisknaggs42",
+          "posted_at": "2026-12-13T19:06Z",
+          "quote": "S47 Nose cone has rolled out to Mega Bay 2."
+        },
+        {
+          "url": "https://x.com/5thv3superheavy/status/2132181037484838999",
+          "publisher": "@5thv3superheavy",
+          "posted_at": "2026-12-13T18:29Z",
+          "quote": "Ship 47's pez dispenser was moved into Mega Bay 2 this morning."
+        }
+      ]
+    }
+  ],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "S45",
+    "S46",
+    "B25",
+    "B26"
+  ],
+  "notes": [
+    "S47 date is the Starbase local date (Dec 13, CST). Both sources are hobbyist X accounts; neither gives an exact event time. Starship Desk already lists the S47 nosecone/payload rollout as a note, so this may be marked duplicate.",
+    "Checked and already in data.json: B23 static fire (Dec 11), B23 rollback (Dec 12), B24 Port Canaveral/Turn Basin/Gigabay (Dec 12-13), S45 roll to Massey's (Dec 13). Flight 16 NET Dec 20 already shown; no official Flight 17 date source found."
+  ]
+}
