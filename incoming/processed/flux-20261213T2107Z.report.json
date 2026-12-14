@@ -1,0 +1,21 @@
+{
+ "file": "flux-20261213T2107Z.json",
+ "checked": "2026-12-14T03:21Z",
+ "events": [
+  {
+   "i": 0,
+   "vehicle": "S47",
+   "type": "stack",
+   "date": "2026-12-13",
+   "summary": "Ship 47 stacking began in Mega Bay 2",
+   "verified": [
+    "https://x.com/lewisknaggs42/status/2132190484608999697",
+    "https://x.com/5thv3superheavy/status/2132181037484838999"
+   ],
+   "unverified": [],
+   "local_date": "2026-12-13",
+   "result": "ignored",
+   "why": "vehicle has no lane on an unflown card"
+  }
+ ]
+}
