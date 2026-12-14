@@ -1,0 +1,8 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-14T05:39Z",
+  "window": {"from": "2026-12-11", "to": "2026-12-13"},
+  "events": [],
+  "nothing_new": ["B23","S43","B24","S44","S45","S46","B25","B26","S47"],
+  "notes": ["Scan found nothing beyond data.json: B23 static fire (Dec 11) and rollback (Dec 12), B24 arrival at the Florida Gigabay (Dec 12-13), S45 roll to Massey's (Dec 13), S47 stacking began (Dec 13), Flight 16 NET Dec 20. S45 cryo not yet reported as happened. No Flight 17 date from an official source."]
+}
