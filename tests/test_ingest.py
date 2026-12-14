@@ -212,6 +212,98 @@ class Run(unittest.TestCase):
         rep = json.load(open(os.path.join(self.inc, "processed", "scout-d.report.json")))
         self.assertEqual([e["result"] for e in rep["events"]], ["ignored", "rejected"])
 
+    # New vehicles from scanning agents: S47 is in the fixture's Starship Desk data (Block 3, no claims), not in data.json.
+    def s47(self, url, quote, stage="began", **kw):
+        e = self.ev(url, quote, vehicle="S47", type="stack", date="2026-12-12", time_utc=None,
+                    summary="Ship 47 stacking began in Mega Bay 2", details={"stage": stage, "site": "Mega Bay 2"})
+        e.update(kw)
+        return e
+
+    def report(self, name):
+        return json.load(open(os.path.join(self.inc, "processed", name[:-5] + ".report.json")))["events"]
+
+    def has(self, d, vid):
+        return any(l["id"] == vid for c in d["cards"] for l in c["L"])
+
+    def test_agent_new_vehicle_two_sources_adds_factory_lane(self):
+        self.scan("flux-a.json", [dict(self.s47("https://x.com/lewisknaggs42/status/1", "S47 Nose cone has rolled out to Mega Bay 2."),
+                                       sources=[{"url": "https://x.com/lewisknaggs42/status/1", "quote": "S47 Nose cone has rolled out to Mega Bay 2."},
+                                                {"url": "https://x.com/5thv3superheavy/status/2", "quote": "Ship 47's pez dispenser was moved into Mega Bay 2."}])])
+        r, d = self.run_ingest()
+        self.assertEqual(self.report("flux-a.json")[0]["result"], "applied", r.stdout)
+        self.assertIn({"id": "S47", "stk": 1, "m": [["2026-12-12", "a", "Stacking began in Mega Bay 2"]]}, self.card(d, "In the factory")["L"])
+        ids = [l["id"] for l in self.card(d, "In the factory")["L"]]
+        self.assertEqual(ids, sorted(ids, key=ingest.num))
+        self.assertIn("S47 added to In the factory (stacking began 2026-12-12)", r.stdout)
+        self.assertEqual(ingest.check_schema(d), [])
+
+    def test_agent_new_vehicle_one_source_is_held_then_second_source_adds_lane(self):
+        self.scan("flux-b.json", [self.s47("https://x.com/lewisknaggs42/status/1", "S47 Nose cone has rolled out to Mega Bay 2.")])
+        _, d = self.run_ingest()
+        self.assertEqual(self.report("flux-b.json")[0]["result"], "held")
+        self.assertFalse(self.has(d, "S47"))
+        self.assertEqual(len(json.load(open(os.path.join(self.tmp, "state.json")))["held"]), 1)
+        self.scan("flux-c.json", [self.s47("https://x.com/5thv3superheavy/status/2", "Ship 47's pez dispenser was moved into Mega Bay 2.")])
+        r, d = self.run_ingest()
+        self.assertEqual(self.report("flux-c.json")[0]["result"], "applied", r.stdout)
+        self.assertEqual(self.lane(d, "S47"), {"id": "S47", "stk": 1, "m": [["2026-12-12", "a", "Stacking began in Mega Bay 2"]]})
+        self.assertEqual(json.load(open(os.path.join(self.tmp, "state.json")))["held"], [])
+
+    def test_agent_new_vehicle_held_then_expires(self):
+        self.scan("flux-h.json", [self.s47("https://x.com/lewisknaggs42/status/1", "S47 Nose cone has rolled out to Mega Bay 2.")])
+        self.run_ingest()
+        r, d = self.run_ingest(TODAY="2026-12-26")
+        self.assertIn("dropped", r.stdout)
+        self.assertFalse(self.has(d, "S47"))
+        self.assertEqual(json.load(open(os.path.join(self.tmp, "state.json")))["held"], [])
+
+    def test_agent_new_vehicle_unverified_is_rejected(self):
+        self.scan("flux-d.json", [self.s47("https://x.com/lewisknaggs42/status/1", "too short")])
+        _, d = self.run_ingest()
+        self.assertEqual(self.report("flux-d.json")[0]["result"], "rejected")
+        self.assertFalse(self.has(d, "S47"))
+
+    def test_agent_new_vehicle_other_events_still_ignored(self):
+        two = [{"url": "https://x.com/SpaceX/status/7", "quote": "Ship 47 is on the move tonight"},
+               {"url": "https://x.com/NASASpaceflight/status/8", "quote": "Ship 47 is on the move tonight"}]
+        self.scan("flux-e.json", [self.ev("u", "q", vehicle="S47", sources=two),
+                                  self.s47("u", "q", stage="complete", sources=two),
+                                  self.s47("u", "q", vehicle=None, sources=two)])
+        _, d = self.run_ingest()
+        rep = self.report("flux-e.json")
+        self.assertEqual([e["result"] for e in rep], ["ignored"] * 3)
+        self.assertTrue(all(e["why"] == "vehicle has no lane on an unflown card" for e in rep), rep)
+        self.assertFalse(self.has(d, "S47"))
+
+    def test_agent_new_vehicle_flown_card_ignored(self):
+        _, d0 = self.run_ingest()
+        flown = next(l["id"] for c in d0["cards"] if not c.get("pend") for l in c["L"])
+        self.scan("flux-f.json", [self.s47("https://x.com/SpaceX/status/9", "Ship stacking began today in the bay", vehicle=flown)])
+        _, d = self.run_ingest()
+        self.assertEqual(self.report("flux-f.json")[0]["result"], "ignored")
+
+    def test_agent_new_vehicle_not_block_3_or_no_factory_card(self):
+        desk = json.load(open(os.path.join(FIX, "desk.json")))
+        next(v for v in desk["vehicles"] if v["id"] == "S47")["block"] = 2
+        p = os.path.join(self.tmp, "b2.json")
+        json.dump(desk, open(p, "w"))
+        self.scan("flux-g.json", [self.s47("https://x.com/SpaceX/status/9", "Ship 47 stacking began today in Mega Bay 2")])
+        _, d = self.run_ingest(DESK_FILE=p)
+        rep = self.report("flux-g.json")[0]
+        self.assertEqual(rep["result"], "ignored")
+        self.assertIn("Block 2", rep["why"])
+        self.assertFalse(self.has(d, "S47"))
+        # No factory card: ignored, no crash. Desk down too, so the new-vehicle path is the only one.
+        p = os.path.join(self.tmp, "data.json")
+        d = json.load(open(p))
+        d["cards"] = [c for c in d["cards"] if c["t"] != "In the factory"]
+        json.dump(d, open(p, "w"))
+        self.scan("flux-i.json", [self.s47("https://x.com/SpaceX/status/9", "Ship 47 stacking began today in Mega Bay 2")])
+        r, d = self.run_ingest(DESK_FILE=os.path.join(self.tmp, "missing.json"))
+        rep = self.report("flux-i.json")[0]
+        self.assertEqual((rep["result"], "In the factory" in rep["why"]), ("ignored", True), r.stdout + r.stderr)
+        self.assertFalse(self.has(d, "S47"))
+
     def test_bad_agent_file_gets_a_report(self):
         open(os.path.join(self.inc, "scout-bad.json"), "w").write("{not json")
         r, _ = self.run_ingest()
