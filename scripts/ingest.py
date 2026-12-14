@@ -24,6 +24,8 @@ Library 2). Two sources, in this order:
    Starship Desk or the existing data already have (same vehicle and type,
    within a day) are skipped, so Starship Desk wins. Events short of the bar
    are held in state/ingest.json and checked again each run for up to 14 days.
+   A "stack began" event for a vehicle with no lane (and not a non-Block 3
+   vehicle on Starship Desk) adds a lane to "In the factory" by the same rules.
    Processed files move to incoming/processed/ with a .report.json beside them.
 
 Dates are local: Starbase is Central time, Florida is Eastern. Starship Desk
@@ -596,6 +598,11 @@ def main():
         day = agent_day(e)
         res["local_date"] = day
         status = e.get("status")
+        det = e.get("details") if isinstance(e.get("details"), dict) else {}
+        # A vehicle with no lane anywhere that has begun stacking: a new "In the factory" lane.
+        new = bool(vid) and vid not in lanes and typ == "stack" and det.get("stage") == "began" \
+            and agent_milestone(e)[1] == "Stacking began"
+        desk_v = next((v for v in (desk or {}).get("vehicles") or [] if v.get("id") == vid), None) if new else None
         if typ in ("launch", "outcome", "assign"):
             res["result"], res["why"] = "ignored", "launches, outcomes and pairings come from Starship Desk and Launch Library 2"
         elif typ == "schedule":
@@ -615,14 +622,20 @@ def main():
                 res["result"], res["why"] = "ignored", "a schedule needs a verified official source"
         elif status != "happened":
             res["result"], res["why"] = "ignored", "only events that have happened are plotted"
-        elif not vid or vid not in lanes or not lanes[vid][0].get("pend"):
+        elif not new and (not vid or vid not in lanes or not lanes[vid][0].get("pend")):
             res["result"], res["why"] = "ignored", "vehicle has no lane on an unflown card"
+        elif new and not factory:
+            res["result"], res["why"] = "ignored", 'new vehicle, but there is no "In the factory" card to add it to'
+        elif new and desk_v and desk_v.get("block") is not None and desk_v.get("block") != 3:
+            res["result"], res["why"] = "ignored", f"Starship Desk lists {vid} as Block {clean(desk_v.get('block'), 10)}; only new Block 3 vehicles get a lane"
         elif date.fromisoformat(day) > t0 or date.fromisoformat(day) < t0 - timedelta(days=21):
             res["result"], res["why"] = "rejected", "date is in the future or more than 21 days ago"
         else:
             mt, label = agent_milestone(e)
-            lane = lanes[vid][1]
-            if near(lane["m"], mt, day):
+            if new:
+                site = clean(det.get("site"), 40)
+                label = clean(f"Stacking began in {site}" if site else "Stacking began")
+            if not new and near(lanes[vid][1]["m"], mt, day):
                 res["result"], res["why"] = "duplicate", "already plotted (Starship Desk or by hand) within a day"
             else:
                 # Corroboration: verified sources from all agent reports of the same event,
@@ -637,7 +650,15 @@ def main():
                                                                       for v in desk.get("vehicles") or [] if v["id"] == vid]}, lanes, since):
                         if ms[1] == mt and abs((date.fromisoformat(ms[0]) - date.fromisoformat(day)).days) <= 1:
                             pubs.add("starshipdesk:" + cid)
-                if any(official(s) for s in ok) or len(pubs) >= 2:
+                if (any(official(s) for s in ok) or len(pubs) >= 2) and new:
+                    factory["L"].append({"id": vid, "stk": 1, "m": [[day, "a", label]]})
+                    factory["L"].sort(key=lambda l: num(l["id"]))
+                    lanes = all_lanes(d)
+                    touched.add(id(factory))
+                    changes.append(f"{vid} added to In the factory (stacking began {day})")
+                    res["result"] = "applied"
+                    res["why"] = "official source" if any(official(s) for s in ok) else f"{len(pubs)} independent verified sources"
+                elif any(official(s) for s in ok) or len(pubs) >= 2:
                     r = add(vid, [day, mt, label], f"agent file {item['file']}#{item['i']}", gate_old=False)
                     res["result"] = "applied" if r == "applied" else "duplicate"
                     res["why"] = "official source" if any(official(s) for s in ok) else f"{len(pubs)} independent verified sources"
