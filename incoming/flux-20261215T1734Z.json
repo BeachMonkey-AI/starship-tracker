@@ -1,0 +1,23 @@
+{
+ "agent": "flux",
+ "generated_at": "2026-12-15T17:34Z",
+ "window": {
+  "from": "2026-12-12",
+  "to": "2026-12-15"
+ },
+ "events": [],
+ "nothing_new": [
+  "B23",
+  "S43",
+  "B24",
+  "S44",
+  "B25",
+  "B26",
+  "S45",
+  "S46",
+  "S47"
+ ],
+ "notes": [
+  "No new whole-vehicle events found beyond data.json; B24 Florida arrival and S45 cryo already plotted. Starbase closures page: beach open, no road delays, latest order Dec 13."
+ ]
+}
