@@ -1,0 +1,48 @@
+{
+ "agent": "flux",
+ "generated_at": "2026-12-15T05:40Z",
+ "window": {
+  "from": "2026-12-12",
+  "to": "2026-12-15"
+ },
+ "events": [
+  {
+   "vehicle": "S45",
+   "flight": null,
+   "type": "cryo",
+   "status": "happened",
+   "date": "2026-12-14",
+   "time_utc": null,
+   "summary": "First cryo proof test at Massey's",
+   "details": {
+    "site": "Massey's test site"
+   },
+   "sources": [
+    {
+     "url": "https://x.com/colleenadastra/status/2132601338508853262",
+     "publisher": "@colleenadastra",
+     "posted_at": "2026-12-14T22:19Z",
+     "quote": "S45 is currently undergoing cryogenic testing at Masseys!"
+    },
+    {
+     "url": "https://x.com/VickiCocks15/status/2132650056482443513",
+     "publisher": "@VickiCocks15",
+     "posted_at": "2026-12-15T01:32Z",
+     "quote": "Ship 45 has undergone a first Cryo test at Massey's today."
+    }
+   ]
+  }
+ ],
+ "nothing_new": [
+  "B23",
+  "S43",
+  "B24",
+  "S44",
+  "B25",
+  "B26",
+  "S46"
+ ],
+ "notes": [
+  "S47 stacking began (Dec 13) and B24 Gigabay arrival are already in data.json; not re-reported. Prior flux scans had empty events."
+ ]
+}
