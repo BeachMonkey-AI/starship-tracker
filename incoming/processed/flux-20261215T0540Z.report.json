@@ -1,0 +1,21 @@
+{
+ "file": "flux-20261215T0540Z.json",
+ "checked": "2026-12-15T05:37Z",
+ "events": [
+  {
+   "i": 0,
+   "vehicle": "S45",
+   "type": "cryo",
+   "date": "2026-12-14",
+   "summary": "First cryo proof test at Massey's",
+   "verified": [
+    "https://x.com/colleenadastra/status/2132601338508853262",
+    "https://x.com/VickiCocks15/status/2132650056482443513"
+   ],
+   "unverified": [],
+   "local_date": "2026-12-14",
+   "result": "duplicate",
+   "why": "already plotted (Starship Desk or by hand) within a day"
+  }
+ ]
+}
