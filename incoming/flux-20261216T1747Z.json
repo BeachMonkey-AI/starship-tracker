@@ -1,0 +1,45 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-16T17:47Z",
+  "window": {
+    "from": "2026-12-13",
+    "to": "2026-12-16"
+  },
+  "events": [
+    {
+      "vehicle": "B24",
+      "flight": null,
+      "type": "other",
+      "status": "happened",
+      "date": "2026-12-16",
+      "time_utc": null,
+      "summary": "Raised vertical in the Gigabay in Florida",
+      "details": {
+        "site": "Gigabay, Florida"
+      },
+      "sources": [
+        {
+          "url": "https://x.com/SpaceX/status/2133251222199275728",
+          "publisher": "@SpaceX",
+          "posted_at": "2026-12-16T17:21Z",
+          "quote": "Super Heavy Booster 24 is vertical and undergoing pre-test processing inside the Gigabay in Florida."
+        }
+      ]
+    }
+  ],
+  "nothing_new": [
+    "S43",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B24: SpaceX posted on Dec 16 that Booster 24 is vertical inside the Gigabay in Florida (official source). data.json's latest B24 milestone is the Dec 13 roll to the Gigabay; Starship Desk's B24 page shows nothing after Dec 13.",
+    "B23 left Mega Bay 1 and was staging in the ring yard on Dec 16 (SERobinsonJr 14:33Z, Flight2Starship 14:54Z, VickiCocks15 16:27Z, lewisknaggs42 17:12Z). Starship Desk already records this Dec 16 move to the ring yard, so it is not reported here. The Dec 17 Production to Pad road delay (10:00 AM to 2:00 PM) is a planned rollout, not a happened event.",
+    "S45: posts about a further cryo test on the evening of Dec 15 remain unconfirmed as a completed test; Desk lists a possible third cryo on Dec 15 as aborted due to the Massey's fire, marked unconfirmed. The Dec 14 cryo proof test is already plotted.",
+    "No new Block 3 booster or ship began stacking (B27 page 404; S48 has no stacking record). Starbase closures page: Boca Chica Beach open; road delay Dec 17 10:00 AM to 2:00 PM, Production to Pad."
+  ]
+}
