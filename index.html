@@ -170,9 +170,10 @@ const VB='M0 3.7h2v6.6H0zM2 4.1h35.4v5.8H2zM34.6 2.2h2.4v1.9h-2.4zM34.6 9.9h2.4v
  VS='M0 4.1h33.1c3 0 5.5 1.2 6.9 2.9-1.4 1.7-3.9 2.9-6.9 2.9H0zM0 4.1V1.5h2.5l7.2 2.6zM0 9.9v2.6h2.5l7.2-2.6zM31.4 4.1V2.1h1.2l3.6 2zM31.4 9.9v2h1.2l3.6-2z';
 const VP={B:[['M0 3.7h2v6.6H0zM2 4.1h4.36v5.8H2zM7.76 4.1h6.36v5.8H7.76zM15.52 4.1h6.36v5.8h-6.36zM23.28 4.1h6.36v5.8h-6.36zM31.04 4.1h6.36v5.8h-6.36z'],['M-.5 3.7h2v6.6h-2zM1.5 4.1h35.4v5.8H1.5zM34.1.8h2.4v1.9h-2.4zM34.1 11.3h2.4v1.9h-2.4zM38.3 4.1h2.2v5.8h-2.2zM38.8 5H40v.9h-1.2zM38.8 8.1H40V9h-1.2z',1],[VB,1],[VB,1]],
  S:[['M0 4.1h6.875v5.8H0zM8.275 4.1h6.875v5.8h-6.875zM16.55 4.1h6.875v5.8h-6.875zM24.825 4.1h6.875v5.8h-6.875zM33.1 4.1c3 0 5.5 1.2 6.9 2.9-1.4 1.7-3.9 2.9-6.9 2.9z'],['M0 4.1h33.1c3 0 5.5 1.2 6.9 2.9-1.4 1.7-3.9 2.9-6.9 2.9H0zM0 2.7V.1h2.5l7.2 2.6zM0 11.3v2.6h2.5l7.2-2.6zM31.4 2.7V.7h1.2l3.6 2zM31.4 11.3v2h1.2l3.6-2z'],[VS],[VS]]};
-// Launch count per vehicle: one per lane with a launch row, so a reflight lane (B14-2) adds to B14.
-const NL={};for(const c of C)for(const l of c.L)if(l.m.some(e=>e[1]==='l')){const k=l.id.replace(/-\d+$/,'');NL[k]=(NL[k]||0)+1}
-const VI=l=>{const p=VP[l.id[0]];if(!p)return '';const n=stage(l),[d,eo]=p[n-1],k=NL[l.id.replace(/-\d+$/,'')];
+// Launch number per lane: which launch of its vehicle that lane's flight was, counting it and the earlier ones
+// in launch-date order. Only lanes with a launch row get one, and a reflight lane (B14-2) continues B14's count.
+const NL=new Map(),NV={};C.flatMap(c=>c.L).map(l=>[l,(l.m.find(e=>e[1]==='l')||[])[0]]).filter(x=>x[1]).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0).forEach(([l])=>{const k=l.id.replace(/-\d+$/,'');NL.set(l,NV[k]=(NV[k]||0)+1)});
+const VI=l=>{const p=VP[l.id[0]];if(!p)return '';const n=stage(l),[d,eo]=p[n-1],k=NL.get(l);
  const svg=`<svg class="vi" viewBox="-8 0 48.5 14" aria-hidden="true" data-stage="${STG[n]}">${n===4?FL:''}<path fill="currentColor"${eo?' fill-rule="evenodd"':''} d="${d}"/></svg>`;
  return k?`<span class="vw" title="Flown ${k} time${k>1?'s':''}">${svg}<b class="lc${k>1?' re':''}" aria-hidden="true">${k}</b></span>`:svg};
 const ERA=Object.fromEntries((D.eras||[]).map(e=>[e.v,e]));
