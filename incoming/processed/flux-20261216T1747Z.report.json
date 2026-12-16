@@ -1,0 +1,20 @@
+{
+ "file": "flux-20261216T1747Z.json",
+ "checked": "2026-12-16T17:47Z",
+ "events": [
+  {
+   "i": 0,
+   "vehicle": "B24",
+   "type": "other",
+   "date": "2026-12-16",
+   "summary": "Raised vertical in the Gigabay in Florida",
+   "verified": [
+    "https://x.com/SpaceX/status/2133251222199275728"
+   ],
+   "unverified": [],
+   "local_date": "2026-12-16",
+   "result": "applied",
+   "why": "official source"
+  }
+ ]
+}
