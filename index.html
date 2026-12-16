@@ -41,6 +41,9 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .row{display:grid;grid-template-columns:126px minmax(0,1fr);align-items:center}
 .vid{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .vi{width:55px;height:16px;flex:none;color:var(--steel);opacity:.9}
+.vw{position:relative;display:inline-flex;flex:none}
+.lc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--bg);min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:999px;background:var(--panel);border:1.5px solid var(--steel);color:var(--ink);font:700 10px/12px Inter,sans-serif;text-align:center;letter-spacing:0}
+.lc.re{background:var(--fir);border-color:var(--ink);color:#0a0d12}
 .era{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 .era:first-child{margin-top:0}
 .era small{font:14px Inter,sans-serif;color:var(--mute)}
@@ -103,6 +106,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 @media(max-width:600px){
 .row{grid-template-columns:92px minmax(0,1fr)}
 .vi{width:36px;height:10.5px}
+.lc{min-width:13px;height:13px;font-size:9px;line-height:10px;padding:0 2px}
 .vid{gap:3px}
 .card{padding:10px 10px 8px}
 .ruler{padding:8px 10px 4px}
@@ -166,11 +170,16 @@ const VB='M0 3.7h2v6.6H0zM2 4.1h35.4v5.8H2zM34.6 2.2h2.4v1.9h-2.4zM34.6 9.9h2.4v
  VS='M0 4.1h33.1c3 0 5.5 1.2 6.9 2.9-1.4 1.7-3.9 2.9-6.9 2.9H0zM0 4.1V1.5h2.5l7.2 2.6zM0 9.9v2.6h2.5l7.2-2.6zM31.4 4.1V2.1h1.2l3.6 2zM31.4 9.9v2h1.2l3.6-2z';
 const VP={B:[['M0 3.7h2v6.6H0zM2 4.1h4.36v5.8H2zM7.76 4.1h6.36v5.8H7.76zM15.52 4.1h6.36v5.8h-6.36zM23.28 4.1h6.36v5.8h-6.36zM31.04 4.1h6.36v5.8h-6.36z'],['M-.5 3.7h2v6.6h-2zM1.5 4.1h35.4v5.8H1.5zM34.1.8h2.4v1.9h-2.4zM34.1 11.3h2.4v1.9h-2.4zM38.3 4.1h2.2v5.8h-2.2zM38.8 5H40v.9h-1.2zM38.8 8.1H40V9h-1.2z',1],[VB,1],[VB,1]],
  S:[['M0 4.1h6.875v5.8H0zM8.275 4.1h6.875v5.8h-6.875zM16.55 4.1h6.875v5.8h-6.875zM24.825 4.1h6.875v5.8h-6.875zM33.1 4.1c3 0 5.5 1.2 6.9 2.9-1.4 1.7-3.9 2.9-6.9 2.9z'],['M0 4.1h33.1c3 0 5.5 1.2 6.9 2.9-1.4 1.7-3.9 2.9-6.9 2.9H0zM0 2.7V.1h2.5l7.2 2.6zM0 11.3v2.6h2.5l7.2-2.6zM31.4 2.7V.7h1.2l3.6 2zM31.4 11.3v2h1.2l3.6-2z'],[VS],[VS]]};
-const VI=l=>{const p=VP[l.id[0]];if(!p)return '';const n=stage(l),[d,eo]=p[n-1];
- return `<svg class="vi" viewBox="-8 0 48.5 14" aria-hidden="true" data-stage="${STG[n]}">${n===4?FL:''}<path fill="currentColor"${eo?' fill-rule="evenodd"':''} d="${d}"/></svg>`};
+// Launch count per vehicle: one per lane with a launch row, so a reflight lane (B14-2) adds to B14.
+const NL={};for(const c of C)for(const l of c.L)if(l.m.some(e=>e[1]==='l')){const k=l.id.replace(/-\d+$/,'');NL[k]=(NL[k]||0)+1}
+const VI=l=>{const p=VP[l.id[0]];if(!p)return '';const n=stage(l),[d,eo]=p[n-1],k=NL[l.id.replace(/-\d+$/,'')];
+ const svg=`<svg class="vi" viewBox="-8 0 48.5 14" aria-hidden="true" data-stage="${STG[n]}">${n===4?FL:''}<path fill="currentColor"${eo?' fill-rule="evenodd"':''} d="${d}"/></svg>`;
+ return k?`<span class="vw" title="Flown ${k} time${k>1?'s':''}">${svg}<b class="lc${k>1?' re':''}" aria-hidden="true">${k}</b></span>`:svg};
 const ERA=Object.fromEntries((D.eras||[]).map(e=>[e.v,e]));
 
 for(const c of C){
+ // Factory lineup reads newest-started first.
+ if(c.t==='In the factory')c.L.sort((a,b)=>a.m[0][0]<b.m[0][0]?1:a.m[0][0]>b.m[0][0]?-1:0);
  c.start=c.L.map(l=>l.m[0][0]).sort()[0];
  const done=c.L.some(l=>l.m.some(m=>m[1]==='l'));
  const gone=!c.launch&&c.L.flatMap(l=>l.m).find(m=>m[1]==='o');
