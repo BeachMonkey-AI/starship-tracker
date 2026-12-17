@@ -1,0 +1,28 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-17T05:35Z",
+  "window": {
+    "from": "2026-12-14",
+    "to": "2026-12-17"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B23 left Mega Bay 1 and staged in the ring yard on Dec 16, then went back into Mega Bay 1 the same evening. Starship Desk records both moves (return confirmed, last recorded location Mega Bay 1 on 16 Dec). data.json still ends B23 at the Dec 12 rollback to Mega Bay 1. Not reported because Desk already has them.",
+    "The Dec 17 Production to Pad road delay was cancelled. The City of Starbase lists a Masseys to Production road delay from Dec 16 11:59 PM to Dec 17 4:00 AM. A road delay is not a completed move.",
+    "S45: Desk marks a Dec 16 evening cryo attempt at Massey's as unconfirmed and underway, not a completed test. No second source confirms a completed cryo. The Dec 14 cryo proof test is already plotted.",
+    "B24 remains in the Florida Gigabay on Desk. Posts through 05:31Z Dec 17 describe a planned overnight rollout to LC-39A (Gigabay door open, rollout soon), not a completed move. The Dec 16 vertical milestone is already plotted.",
+    "No new Block 3 booster or ship began stacking. B27 and B28 pages return 404; S48 and S49 have no stacking record.",
+    "No held events in prior flux reports needed a second source. S47 stacking was ignored on Dec 13, then applied on the next scan."
+  ]
+}
