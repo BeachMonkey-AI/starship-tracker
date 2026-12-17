@@ -1,0 +1,22 @@
+{
+ "file": "flux-20261217T1737Z.json",
+ "checked": "2026-12-17T17:40Z",
+ "events": [
+  {
+   "i": 0,
+   "vehicle": "B24",
+   "type": "move",
+   "date": "2026-12-17",
+   "summary": "Lifted onto the launch mount at LC-39A",
+   "verified": [
+    "https://x.com/NASASpaceflight/status/2133592187376136210",
+    "https://x.com/FelixSchlang/status/2133613229414785353",
+    "https://x.com/VickiCocks15/status/2133611615090000320"
+   ],
+   "unverified": [],
+   "local_date": "2026-12-17",
+   "result": "duplicate",
+   "why": "already plotted (Starship Desk or by hand) within a day"
+  }
+ ]
+}
