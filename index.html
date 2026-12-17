@@ -24,16 +24,36 @@ h1,.fn,.vid,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter
 h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance;max-width:22ch}
 .lead{max-width:66ch;color:var(--mute);margin:0 0 14px}
 .lead b{color:var(--ink);font-weight:600}
-.stamp{color:var(--mute);font-size:14px;margin:-4px 0 14px}
+.stamp{color:var(--mute);font-size:14px;margin:-4px 0 10px}
+.top{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hb{flex:none;width:40px;height:40px;margin-top:2px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--steel);display:grid;place-items:center;cursor:pointer;padding:0}
+.hb svg{width:22px;height:22px;display:block}
+.hb:hover,.hb[aria-expanded="true"]{border-color:var(--fir);color:var(--ink)}
+.hb:focus-visible,.spx:focus-visible,.sp a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sp{position:absolute;right:0;top:50px;z-index:8;width:min(340px,calc(100vw - 32px));background:#1b2431;border:1px solid #3a475b;border-radius:12px;padding:10px 14px 12px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.sp[hidden]{display:none}.sp:focus{outline:none}
+.sph{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px}
+.sph p{font:600 14px Inter,sans-serif;margin:0}
+.spx{flex:none;width:32px;height:32px;margin:-4px -8px 0 0;border:0;border-radius:6px;background:none;color:var(--mute);font:22px/1 Inter,sans-serif;cursor:pointer}
+.spx:hover{color:var(--ink);background:var(--panel)}
+.sp .fix{color:var(--ink);font-size:15px;margin:0}.sp a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ms{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--mute)}
+.ms p{font-weight:600;font-size:13px;color:var(--ink);margin:0 0 2px}
+.ms ul{margin:0;padding:0;list-style:none}
+.ms li{position:relative;padding-left:14px;max-width:80ch}
+.ms li::before{content:"";position:absolute;left:1px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--fir)}
+.ms b{color:var(--ink);font-weight:600}
 .sec{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
 .chart{padding-bottom:10px;padding-top:6px;border-top:0}.chart .kick{border-top:1px solid var(--line);padding-top:14px}
 .kick{font-size:14px;font-weight:600;color:var(--fir);margin:0 0 2px}
 .sh{font:700 clamp(24px,3.2vw,32px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 10px;text-wrap:balance;max-width:40ch}
 .sub{color:var(--mute);margin:-6px 0 12px;max-width:70ch}
 .how{font-size:14px;color:var(--mute);margin:0 0 10px;max-width:80ch}
-.keyp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 28px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 6px;margin:8px 0 0;align-items:start}
-.kh{font:600 14px Inter,sans-serif;margin:0 0 2px}.keyp .how{margin:0 0 6px}
-@media(max-width:700px){.keyp{grid-template-columns:minmax(0,1fr)}}
+.keyp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 4px;margin:8px 0 0}
+.howd{margin:14px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.howd summary{font:600 14px Inter,sans-serif;cursor:pointer}
+.howd summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.howd .how{margin:6px 0 2px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sw{width:22px;height:6px;border-radius:3px;display:inline-block}
@@ -87,22 +107,34 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 #tip b{font-weight:600}
 #tip i{font-style:normal;color:var(--mute)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:2px 0 16px}
-.kp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px}
+.kp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px;text-align:center}
 .kl{font-size:13px;color:var(--mute);margin:0}
-.kv{font:700 36px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:2px 0 0}
-.kv small{font:600 16px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.kv{font:700 40px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0}
+.kv small{font:600 14px Inter,sans-serif;color:var(--mute);margin-left:4px}
 .ks{font-size:13px;color:var(--mute);margin:0;min-height:1.5em}
 .ks b{color:var(--ink);font-weight:600}
-.gb{position:relative;height:8px;margin:12px 0 0;border-radius:4px;background:#1b2330}
-.gb .rg{position:absolute;top:0;bottom:0;background:var(--out);border-radius:4px}
-.gb .fl{position:absolute;left:0;top:2px;height:4px;border-radius:2px;background:var(--fir)}
-.gb .pz{position:absolute;top:3px;height:0;border-top:2px dashed var(--fir)}
-.gb .cm{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink);transform:translateX(-1px)}
-.gk{position:relative;height:34px;font-size:12px;line-height:1.3;color:var(--mute)}
-.gk span{position:absolute;top:4px;white-space:nowrap}
+/* Cadence gauges: a 270-degree dial per tile, 0 at lower left, clockwise */
+.gw{position:relative;max-width:250px;margin:0 auto}
+.gw svg{display:block;width:100%;height:auto;overflow:visible}
+.gw .kv{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.gz path{fill:none}
+.gz .tr{stroke:#1b2330;stroke-width:14}
+.gz .rg{stroke:var(--out);stroke-width:14}
+.gz .fl{stroke:var(--fir);stroke-width:8}
+.gz .pz{stroke:var(--fir);stroke-width:3;stroke-dasharray:5 4}
+.gz .tk{stroke:var(--line);stroke-width:1.5}
+.gz .mk{stroke:var(--steel);stroke-width:2}
+.gz .nd{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.gz .pm{fill:var(--panel);stroke:var(--fir);stroke-width:2;stroke-dasharray:3 2}
+.gz text{font:600 12px Inter,sans-serif;fill:var(--steel)}
+.gz text.p{fill:var(--fir)}
+.gz .gm{fill:transparent;pointer-events:all;cursor:pointer}
+.gz .gm:hover,.gz .gm.on{fill:rgba(238,242,246,.1)}
+.gk{display:flex;justify-content:space-between;gap:10px;margin:6px 0 0;font-size:12px;line-height:1.3;color:var(--mute);text-align:left}
+.gk span:last-child{text-align:right}
 .gk b{color:var(--ink);font-weight:600}
 .src{font-size:13px;color:var(--mute);max-width:90ch;padding:0 max(4vw,16px) 32px;margin:0 auto;max-width:1240px}
-.src p{margin:0 0 6px;max-width:90ch}.src a{color:inherit;text-decoration:underline;text-underline-offset:2px}.src .fix{color:var(--ink);font-size:15px;margin:0 0 12px}
+.src p{margin:0 0 6px;max-width:90ch}.src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:600px){
 .row{grid-template-columns:92px minmax(0,1fr)}
 .vi{width:36px;height:10.5px}
@@ -113,13 +145,22 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .vid{font-size:17px}
 .fn{font-size:23px}
 .days{margin-left:0}
+.gw{max-width:214px}
 }
 </style>
 </head>
 <body>
 <header class="band">
+<div class="top">
 <h1>Starship Tracker</h1>
+<button type="button" class="hb" id="hb" aria-label="Corrections and ideas" aria-expanded="false" aria-controls="sp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg></button>
+<div class="sp" id="sp" role="dialog" aria-labelledby="sp-h" tabindex="-1" hidden>
+<div class="sph"><p id="sp-h">Corrections and ideas</p><button type="button" class="spx" id="spx" aria-label="Close">&times;</button></div>
+<p class="fix">Spot a wrong date or a missing vehicle? <a href="https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=correction.yml">Report a correction</a>, <a href="https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=idea.yml">suggest an idea</a> or <a href="https://github.com/BeachMonkey-AI/starship-tracker/discussions">join the discussion</a>.</p>
+</div>
+</div>
 <p class="stamp">Updated <span id="rf"></span></p>
+<div class="ms" id="ms" hidden><p>Latest</p><ul id="msl"></ul></div>
 <section class="sec" aria-labelledby="h-cad">
 <p class="kick" id="h-cad">Cadence</p>
 <h2 class="sh" id="hl"></h2>
@@ -130,14 +171,14 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <p class="kick" id="h-asm">Assembly to launch</p>
 <h2 class="sh" id="lb"></h2>
 <p class="sub" id="ld"></p>
-<div class="keyp"><div><h3 class="kh">How to read it</h3><p class="how">Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot or bar for the milestone or the duration.</p></div><div class="legend" id="lg"></div></div>
+<div class="keyp"><div class="legend" id="lg"></div></div>
 </section>
 <div class="list">
 <div class="ruler row"><span class="vid">Days</span><div class="trk" id="rul"></div></div>
 <div id="cards"></div>
+<details class="howd"><summary>How to read it</summary><p class="how">Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot or bar for the milestone or the duration.</p></details>
 </div>
 <footer class="src">
-<p class="fix">Spot a wrong date or a missing vehicle? <a href="https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=correction.yml">Report a correction</a>, <a href="https://github.com/BeachMonkey-AI/starship-tracker/issues/new?template=idea.yml">suggest an idea</a> or <a href="https://github.com/BeachMonkey-AI/starship-tracker/discussions">join the discussion</a>.</p>
 <p><b>Where the data comes from.</b> Twice a day an automatic update adds build milestones, launch dates, pairings and outcomes from <a href="https://starshipdesk.com/">Starship Desk</a>, an open ledger of sourced community tracking (only claims it marks confirmed), and launch dates from <a href="https://thespacedevs.com/llapi">Launch Library 2</a>. A scanning agent adds events Starship Desk doesn’t have yet, but only when its quotes are found word for word at two independent sources or one official one. Earlier history was compiled by hand from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Milestones last checked <span id="asof">Dec 5, 2026</span>. Dates are local: Central time at Starbase, Eastern in Florida. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
 <p id="cav"></p>
 <p>Code under the <a href="https://github.com/BeachMonkey-AI/starship-tracker/blob/main/LICENSE">MIT License</a>; data under <a href="https://github.com/BeachMonkey-AI/starship-tracker/blob/main/LICENSE-DATA.md">CC BY 4.0</a>. Not affiliated with SpaceX.</p>
@@ -189,6 +230,7 @@ for(const c of C){
 
 // KPI tiles: where the next flight's vehicles, and the wait since the last launch,
 // sit against the fastest and slowest on record. All derived from the cards.
+const GT=[];
 {
  const next=C.filter(c=>c.pend&&c.launch).sort((a,b)=>a.launch<b.launch?-1:1)[0];
  // First-flight builds only: a reflown booster (B14-2) counts from its return to the bay, not a build.
@@ -199,12 +241,32 @@ for(const c of C){
  const tile=(label,rec,cur,proj,curTxt,projTxt,unit)=>{
   if(!rec.length||cur==null)return '';
   const lo=rec.reduce((a,b)=>b.d<a.d?b:a),hi=rec.reduce((a,b)=>b.d>a.d?b:a);
-  const S=Math.max(hi.d,cur,proj||0)*1.04,p=v=>(v/S*100).toFixed(2)+'%';
-  const loX=lo.d/S*100,hiX=hi.d/S*100;
+  const S=Math.max(hi.d,cur,proj||0)*1.04;
   const sum=`${label}: ${curTxt.replace(/<[^>]+>/g,'')}. Fastest ${lo.d} days (${lo.id}), slowest ${hi.d} days (${hi.id}).`;
-  return `<section class="kp"><p class="kl">${label}</p><p class="kv">${cur}<small>${unit}</small></p><p class="ks">${curTxt}${projTxt?` · ${projTxt}`:''}</p>`+
-   `<div class="gb" role="img" aria-label="${sum.replace(/"/g,'&quot;')}"><i class="rg" style="left:${p(lo.d)};width:${p(hi.d-lo.d)}"></i><i class="fl" style="width:${p(cur)}"></i>${proj>cur?`<i class="pz" style="left:${p(cur)};width:${p(proj-cur)}"></i>`:''}<i class="cm" style="left:${p(cur)}"></i></div>`+
-   `<div class="gk" aria-hidden="true"><span style="left:${loX<12?0:p(lo.d)};${loX<12?'':'transform:translateX(-50%)'}">Fastest<br><b>${lo.d}</b> ${lo.id}</span><span style="right:${(100-hiX).toFixed(2)}%;text-align:right">Slowest<br><b>${hi.d}</b> ${hi.id}</span></div></section>`;
+  // Dial: 270 degrees from lower left (0 days) clockwise to lower right (S days).
+  const X=120,Y=106,R=78,deg=v=>270*Math.min(v,S)/S,pt=(d,r)=>{const a=(135+d)*Math.PI/180;return[X+r*Math.cos(a),Y+r*Math.sin(a)]};
+  const f=p=>p.map(n=>n.toFixed(1)).join(' ');
+  const arc=(a,b,cls)=>b<=a?'':`<path class="${cls}" d="M${f(pt(deg(a),R))}A${R} ${R} 0 ${deg(b)-deg(a)>180?1:0} 1 ${f(pt(deg(b),R))}"/>`;
+  const ln=(v,r1,r2,cls)=>{const[a,b]=pt(deg(v),r1),[c,d]=pt(deg(v),r2);return `<line class="${cls}" x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}"/>`};
+  const step=[5,10,20,25,50,100,200].find(s=>S/s<=12)||500;
+  let g=arc(0,S,'tr')+arc(lo.d,hi.d,'rg');
+  for(let v=0;v<S;v+=step)g+=ln(v,R-18,R-12,'tk');
+  g+=arc(0,cur,'fl')+(proj>cur?arc(cur,proj,'pz'):'')+ln(lo.d,R-9,R+11,'mk')+ln(hi.d,R-9,R+11,'mk');
+  if(proj>cur){const[a,b]=pt(deg(proj),R);g+=`<circle class="pm" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5.5"/>`}
+  g+=ln(cur,R-17,R+10,'nd');
+  // Number labels outside the dial for fastest, slowest and projected, nudged apart when close.
+  const lb=[{v:lo.d,c:''},...(hi.d!==lo.d?[{v:hi.d,c:''}]:[]),...(proj>cur?[{v:proj,c:'p'}]:[])].sort((a,b)=>a.v-b.v);
+  lb.forEach((l,i)=>{l.a=deg(l.v);if(i&&l.a-lb[i-1].a<14)l.a=lb[i-1].a+14});
+  for(const l of lb){const[a,b]=pt(l.a,R+22),c=Math.cos((135+l.a)*Math.PI/180);
+   g+=`<text${l.c?` class="${l.c}"`:''} x="${a.toFixed(1)}" y="${b.toFixed(1)}" dy=".35em" text-anchor="${c>.35?'start':c<-.35?'end':'middle'}">${l.v}</text>`}
+  // Hover and tap targets, read by the shared #tip.
+  const hit=(v,html)=>{const[a,b]=pt(deg(v),R);return `<circle class="gm" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="13" data-g="${GT.push(html)-1}"/>`};
+  g+=hit(lo.d,`<p><b>Fastest · ${lo.d} days</b></p><p><i>${lo.id}</i></p>`)+(hi.d!==lo.d?hit(hi.d,`<p><b>Slowest · ${hi.d} days</b></p><p><i>${hi.id}</i></p>`):'')+
+   (proj>cur?hit(proj,`<p><b>${proj} days</b> · ${projTxt}</p><p><i>Projected, planned dates are no earlier than</i></p>`):'')+
+   hit(cur,`<p><b>${cur} days</b> · ${curTxt}</p>`);
+  return `<section class="kp"><p class="kl">${label}</p><div class="gw"><svg class="gz" viewBox="0 0 240 186" role="img" aria-label="${sum.replace(/"/g,'&quot;')}">${g}</svg><p class="kv">${cur}<small>${unit}</small></p></div>`+
+   `<p class="ks">${curTxt}${projTxt?` · ${projTxt}`:''}</p>`+
+   `<div class="gk" aria-hidden="true"><span>Fastest <b>${lo.d}</b> ${lo.id}</span><span>Slowest <b>${hi.d}</b> ${hi.id}</span></div></section>`;
  };
  const veh=(k,name)=>{
   const l=next&&next.L.find(l=>l.id[0]===k);if(!l)return '';
@@ -287,8 +349,8 @@ const tip=document.getElementById('tip');let cur=null,lit=null;
 const T='.dt,.sg,.pj,.dl';
 function show(b){
  if(lit)lit.classList.remove('on');
- cur=b;tip.innerHTML=tips[+b.dataset.k];tip.style.display='block';
- lit=b.matches('.dl')?b.parentNode.querySelector(`.sg[data-k="${b.dataset.k}"]`):b.matches('.sg,.pj')?b:null;
+ cur=b;tip.innerHTML=b.dataset.g!=null?GT[+b.dataset.g]:tips[+b.dataset.k];tip.style.display='block';
+ lit=b.matches('.dl')?b.parentNode.querySelector(`.sg[data-k="${b.dataset.k}"]`):b.matches('.sg,.pj,.gm')?b:null;
  if(lit)lit.classList.add('on');
  const r=(lit||b).getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,vw=document.documentElement.clientWidth;
  let left=r.left+r.width/2-tw/2;left=Math.max(8,Math.min(vw-tw-8,left));
@@ -302,15 +364,36 @@ box.addEventListener('pointerout',e=>{const b=e.target.closest(T);if(b&&e.pointe
 box.addEventListener('click',e=>{const b=e.target.closest(T);if(!b)return;e.stopPropagation();show(b)});
 box.addEventListener('focusin',e=>{const b=e.target.closest('.dt');if(b)show(b)});
 box.addEventListener('focusout',hide);
-document.addEventListener('click',e=>{if(!e.target.closest(T))hide()});
+// Cadence gauges share the tip: hover a marker, or tap it on touch.
+const kp=document.getElementById('kp');
+kp.addEventListener('pointerover',e=>{const b=e.target.closest('.gm');if(b&&e.pointerType==='mouse')show(b)});
+kp.addEventListener('pointerout',e=>{const b=e.target.closest('.gm');if(b&&e.pointerType==='mouse')hide()});
+kp.addEventListener('click',e=>{const b=e.target.closest('.gm');if(!b)return;e.stopPropagation();show(b)});
+document.addEventListener('click',e=>{if(!e.target.closest(T+',.gm'))hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 window.addEventListener('scroll',hide,{passive:true});
 
 document.getElementById('asof').textContent=fmt(D.asOf);
 document.getElementById('rf').textContent=D.refreshed?new Date(D.refreshed.replace('Z',':00Z')).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):fmt(D.asOf);
 for(const[i,k]of[['hl','headline'],['lb','leadBold'],['ld','lead'],['cav','caveats']])if(D[k])document.getElementById(i).textContent=D[k];
+// Latest milestones above Cadence: the first two items of the lead, which the update writes as
+// "Latest: <vehicle>, <event> (<date>); ..." from each in-work vehicle's newest milestone, newest first.
+{const m=/^Latest:\s*(.+?)\.?$/.exec(D.lead||''),ul=document.getElementById('msl');
+ if(m){for(const it of m[1].split('; ').slice(0,2)){const li=document.createElement('li'),p=/^([^,]+)(,.*)$/.exec(it);
+  if(p){const b=document.createElement('b');b.textContent=p[1];li.append(b,p[2])}else li.textContent=it;ul.append(li)}
+  document.getElementById('ms').hidden=false}}
 const ro=new ResizeObserver(draw);ro.observe(box);
 draw();
+}
+// Support popover: corrections, ideas and discussion links behind the lifebuoy button.
+{const hb=document.getElementById('hb'),sp=document.getElementById('sp');
+ const open=()=>{sp.hidden=false;hb.setAttribute('aria-expanded','true');sp.focus()};
+ const close=back=>{if(sp.hidden)return;sp.hidden=true;hb.setAttribute('aria-expanded','false');if(back)hb.focus()};
+ hb.addEventListener('click',()=>sp.hidden?open():close(true));
+ document.getElementById('spx').addEventListener('click',()=>close(true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sp.hidden)close(true)});
+ document.addEventListener('click',e=>{if(!sp.hidden&&!e.target.closest('#sp,#hb'))close(document.activeElement===document.body||sp.contains(document.activeElement))});
+ sp.addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('#sp,#hb'))close(false)});
 }
 fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{document.getElementById('cards').textContent='Could not load data.json ('+e.message+').'});
 }
