@@ -205,6 +205,11 @@ const stage=l=>{const m=l.m.filter(e=>e[1]!=='o');
  if(m.some(e=>e[1]==='s'||e[1]==='l'||e[1]==='p'&&PADX.test(e[2])))return 4;
  if(m.some(e=>e[1]==='c'||ENGX.test(e[2])))return 3;
  return l.stk||m.every(e=>e[1]==='a'&&!/complete/i.test(e[2]))?1:2};
+// Cryo complete: any cryo row ('c') other than one marking only that testing began (S44 "Cryo testing began").
+// Static fires and launches don't imply it: reflown lanes (B14-2, B15-2) carry no cryo row of their own.
+// The light-blue snowflake sits aft where the flame goes; once a flame shows (stage 4) it takes that spot.
+const CRB=/\bbeg[ai]n|\bstart/i,cryo=l=>l.m.some(e=>e[1]==='c'&&!CRB.test(e[2]));
+const SF='<path stroke="var(--cry)" stroke-width="1.2" stroke-linecap="round" d="M-4 4v6M-6.6 5.5l5.2 3M-6.6 8.5l5.2-3"/>';
 const FL='<g transform="matrix(.7927 0 0 1 -1.6585 0)"><path fill="var(--fir)" d="M.2 4C-3 4.6-6 5.8-8 7c2 1.2 5 2.4 8.2 3z"/><path fill="#ffd8a8" d="M.2 5.2C-1.6 5.6-3.2 6.3-4.6 7c1.4.7 3 1.4 4.8 1.8z"/></g>';
 const VB='M0 3.7h2v6.6H0zM2 4.1h35.4v5.8H2zM34.6 2.2h2.4v1.9h-2.4zM34.6 9.9h2.4v1.9h-2.4zM37.8 4.1H40v5.8h-2.2zM38.3 5h1.2v.9h-1.2zM38.3 8.1h1.2v.9h-1.2z',
  VS='M0 4.1h33.1c3 0 5.5 1.2 6.9 2.9-1.4 1.7-3.9 2.9-6.9 2.9H0zM0 4.1V1.5h2.5l7.2 2.6zM0 9.9v2.6h2.5l7.2-2.6zM31.4 4.1V2.1h1.2l3.6 2zM31.4 9.9v2h1.2l3.6-2z';
@@ -213,8 +218,8 @@ const VP={B:[['M0 3.7h2v6.6H0zM2 4.1h4.36v5.8H2zM7.76 4.1h6.36v5.8H7.76zM15.52 4
 // Launch number per lane: which launch of its vehicle that lane's flight was, counting it and the earlier ones
 // in launch-date order. Only lanes with a launch row get one, and a reflight lane (B14-2) continues B14's count.
 const NL=new Map(),NV={};C.flatMap(c=>c.L).map(l=>[l,(l.m.find(e=>e[1]==='l')||[])[0]]).filter(x=>x[1]).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0).forEach(([l])=>{const k=l.id.replace(/-\d+$/,'');NL.set(l,NV[k]=(NV[k]||0)+1)});
-const VI=l=>{const p=VP[l.id[0]];if(!p)return '';const n=stage(l),[d,eo]=p[n-1],k=NL.get(l);
- const svg=`<svg class="vi" viewBox="-8 0 48.5 14" aria-hidden="true" data-stage="${STG[n]}">${n===4?FL:''}<path fill="currentColor"${eo?' fill-rule="evenodd"':''} d="${d}"/></svg>`;
+const VI=l=>{const p=VP[l.id[0]];if(!p)return '';const n=stage(l),[d,eo]=p[n-1],k=NL.get(l),cr=cryo(l);
+ const svg=`<svg class="vi" viewBox="-8 0 48.5 14" aria-hidden="true" data-stage="${STG[n]}" data-cryo="${cr?1:0}">${n===4?FL:cr?SF:''}<path fill="currentColor"${eo?' fill-rule="evenodd"':''} d="${d}"/></svg>`;
  return k?`<span class="vw" title="Flown ${k} time${k>1?'s':''}">${svg}<b class="lc${k>1?' re':''}" aria-hidden="true">${k}</b></span>`:svg};
 const ERA=Object.fromEntries((D.eras||[]).map(e=>[e.v,e]));
 
