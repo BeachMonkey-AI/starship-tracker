@@ -1,0 +1,60 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-17T17:37Z",
+  "window": {
+    "from": "2026-12-14",
+    "to": "2026-12-17"
+  },
+  "events": [
+    {
+      "vehicle": "B24",
+      "flight": null,
+      "type": "move",
+      "status": "happened",
+      "date": "2026-12-17",
+      "time_utc": null,
+      "summary": "Lifted onto the launch mount at LC-39A",
+      "details": {
+        "site": "LC-39A, Florida"
+      },
+      "sources": [
+        {
+          "url": "https://x.com/NASASpaceflight/status/2133592187376136210",
+          "publisher": "@NASASpaceflight",
+          "posted_at": "2026-12-17T15:56Z",
+          "quote": "And for the first time, a flight booster is sitting on Starship's 39A pad."
+        },
+        {
+          "url": "https://x.com/FelixSchlang/status/2133613229414785353",
+          "publisher": "@FelixSchlang",
+          "posted_at": "2026-12-17T17:20Z",
+          "quote": "Booster 24 is on the launch mount at Pad 39A for a wet dress rehearsal today!"
+        },
+        {
+          "url": "https://x.com/VickiCocks15/status/2133611615090000320",
+          "publisher": "@VickiCocks15",
+          "posted_at": "2026-12-17T17:13Z",
+          "quote": "Booster 24 has been lifted to the launch mount at 39A and released by the stabiliser pins."
+        }
+      ]
+    }
+  ],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B24: Starship Desk's B24 page (updated 17 Dec 2026, 16:14 GMT) still says the lift onto the LC-39A launch mount 'has not been reported finished'. NASASpaceflight posted at 15:56Z that a flight booster is sitting on Starship's 39A pad, and FelixSchlang and VickiCocks15 later posted that B24 is on the mount. data.json's latest B24 milestone is the Dec 17 roll to LC-39A.",
+    "B24: a wet dress rehearsal at LC-39A was planned for Dec 17, 12:00 to 20:00 EST. No source reports it started or finished as of this scan.",
+    "S45 rolled back from Massey's to Mega Bay 2 on Dec 17. Starship Desk already records it (Felix Schlang, with VickiCocks15 posting the arrival back at MB-2), so it is not reported here.",
+    "B23: Desk still shows it back in Mega Bay 1 after the Dec 16 ring yard trip. The Dec 17 Production to Pad road delay was cancelled. No new B23 or S43 move.",
+    "No new Block 3 booster or ship began stacking. The B27, B28 and B29 Desk pages return 404, and S48, S49 and S50 have no stacking record.",
+    "Starbase closures page: Boca Chica Beach is open, and no road delay is listed. No held events in earlier flux reports needed a second source."
+  ]
+}
