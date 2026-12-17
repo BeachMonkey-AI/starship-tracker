@@ -13,7 +13,7 @@
    PICTURE one card per booster and ship pairing, each lane a line drawn to scale in days with milestone dots
    COLOUR night ground; steel assembly, frost cryo, flame static fire; gold caught, sea splash, red lost
    TYPE Barlow Condensed for serials and titles + Inter for text
-   LAYOUT title and update time; Cadence: build-time finding and tiles; Assembly to launch: next flight, key, day ruler, cards newest first */
+   LAYOUT title and update time; Cadence: build-time finding and tiles; Assembly to launch: next flight, day ruler, cards newest first, key after the last card still to fly */
 :root{color-scheme:dark;--bg:#0a0d12;--panel:#121821;--line:#2a3444;--ink:#eef2f6;--mute:#9aa7b6;--steel:#cfd7e1;--asm:#8e9aab;--out:#3b4658;--cry:#bfe3ff;--fir:#ff6b1f;--catch:#ffc940;--splash:#1fa8cc;--lost:#ff5a5a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -47,9 +47,8 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .chart{padding-bottom:10px;padding-top:6px;border-top:0}.chart .kick{border-top:1px solid var(--line);padding-top:14px}
 .kick{font-size:14px;font-weight:600;color:var(--fir);margin:0 0 2px}
 .sh{font:700 clamp(24px,3.2vw,32px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 10px;text-wrap:balance;max-width:40ch}
-.sub{color:var(--mute);margin:-6px 0 12px;max-width:70ch}
 .how{font-size:14px;color:var(--mute);margin:0 0 10px;max-width:80ch}
-.keyp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 4px;margin:8px 0 0}
+.keyp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 4px;margin:0 0 10px}
 .howd{margin:14px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .howd summary{font:600 14px Inter,sans-serif;cursor:pointer}
 .howd summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -172,8 +171,6 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <section class="band sec chart" aria-labelledby="h-asm">
 <p class="kick" id="h-asm">Assembly to launch</p>
 <h2 class="sh" id="lb"></h2>
-<p class="sub" id="ld"></p>
-<div class="keyp"><div class="legend" id="lg"></div></div>
 </section>
 <div class="list">
 <div class="ruler row"><span class="vid">Days</span><div class="trk" id="rul"></div></div>
@@ -291,12 +288,15 @@ const GT=[];
   (last?tile('Time between launches',gaps,since,next&&next.net?nx:null,`Since <b>${last.t}</b>, ${short(last.d)}`,next&&next.net?`${nx} if ${next.t} flies ${short(next.launch)}`:'','days'):'');
 }
 
-document.getElementById('lg').innerHTML=
+// The key sits right after the last card still to fly (pend), ahead of any era heading that follows;
+// with nothing pending it leads the list.
+const KEY=`<div class="keyp"><div class="legend" id="lg">`+
  [['var(--asm)','Assembly'],['var(--out)','Outfitting'],['var(--cry)','Cryo tests and engines'],['var(--fir)','Static fires and pad']].map(([c,t])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join('')+
  [['background:var(--steel)','Stacking'],['background:var(--cry)','Cryo test'],['background:var(--fir)','Static fire'],['border:2px solid var(--ink)','Pad or move'],['background:var(--fir);border:2px solid var(--ink)','Launch'],['background:var(--catch)','Caught'],['background:var(--splash)','Splashdown'],['background:var(--lost)','Lost'],['border:2px dashed var(--fir)','Planned']].map(([s,t])=>`<span><i class="kd" style="${s}"></i>${t}</span>`).join('')+
- `<span><i style="display:inline-block;height:14px;border-left:2px solid var(--ink)"></i>Today</span>`;
+ `<span><i style="display:inline-block;height:14px;border-left:2px solid var(--ink)"></i>Today</span></div></div>`;
+const lastPend=C.reduce((a,c,i)=>c.pend?i:a,-1);
 
-document.getElementById('cards').innerHTML=C.map((c,ci)=>`${c.v&&(ci===0||C[ci-1].v!==c.v)?`<h2 class="era">${(ERA[c.v]||{}).t||c.v}<small>${(ERA[c.v]||{}).sub||''}</small></h2>`:''}<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${c.L.map((l,li)=>`<div class="row"><span class="vid">${VI(l)}${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>`).join('');
+document.getElementById('cards').innerHTML=(lastPend<0?KEY:'')+C.map((c,ci)=>`${c.v&&(ci===0||C[ci-1].v!==c.v)?`<h2 class="era">${(ERA[c.v]||{}).t||c.v}<small>${(ERA[c.v]||{}).sub||''}</small></h2>`:''}<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${c.L.map((l,li)=>`<div class="row"><span class="vid">${VI(l)}${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>${ci===lastPend?KEY:''}`).join('');
 
 const tips=[],PH={asm:'Assembly',out:'Outfitting',cry:'Cryo tests and engines',fir:'Static fires and pad'};
 function lane(el){
@@ -387,7 +387,7 @@ window.addEventListener('scroll',hide,{passive:true});
 
 document.getElementById('asof').textContent=fmt(D.asOf);
 document.getElementById('rf').textContent=D.refreshed?new Date(D.refreshed.replace('Z',':00Z')).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):fmt(D.asOf);
-for(const[i,k]of[['hl','headline'],['lb','leadBold'],['ld','lead'],['cav','caveats']])if(D[k])document.getElementById(i).textContent=D[k];
+for(const[i,k]of[['hl','headline'],['lb','leadBold'],['cav','caveats']])if(D[k])document.getElementById(i).textContent=D[k];
 // Latest milestones above Cadence: the first two items of the lead, which the update writes as
 // "Latest: <vehicle>, <event> (<date>); ..." from each in-work vehicle's newest milestone, newest first.
 {const m=/^Latest:\s*(.+?)\.?$/.exec(D.lead||''),ul=document.getElementById('msl');
