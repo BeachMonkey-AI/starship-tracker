@@ -128,6 +128,8 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .gz .pm{fill:var(--panel);stroke:var(--fir);stroke-width:2;stroke-dasharray:3 2}
 .gz text{font:600 12px Inter,sans-serif;fill:var(--steel)}
 .gz text.p{fill:var(--fir)}
+.gz .ld{stroke:var(--steel);stroke-width:1;opacity:.8}
+.gz .ld.p{stroke:var(--fir)}
 .gz .gm{fill:transparent;pointer-events:all;cursor:pointer}
 .gz .gm:hover,.gz .gm.on{fill:rgba(238,242,246,.1)}
 .gk{display:flex;justify-content:space-between;gap:10px;margin:6px 0 0;font-size:12px;line-height:1.3;color:var(--mute);text-align:left}
@@ -254,11 +256,21 @@ const GT=[];
   g+=arc(0,cur,'fl')+(proj>cur?arc(cur,proj,'pz'):'')+ln(lo.d,R-9,R+11,'mk')+ln(hi.d,R-9,R+11,'mk');
   if(proj>cur){const[a,b]=pt(deg(proj),R);g+=`<circle class="pm" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5.5"/>`}
   g+=ln(cur,R-17,R+10,'nd');
-  // Number labels outside the dial for fastest, slowest and projected, nudged apart when close.
+  // Number labels outside the dial for fastest, slowest and projected. Each starts at its own marker's
+  // angle; labels whose boxes would overlap are spread apart along the ring until they clear, and a
+  // moved label gets a thin leader line back to its marker.
   const lb=[{v:lo.d,c:''},...(hi.d!==lo.d?[{v:hi.d,c:''}]:[]),...(proj>cur?[{v:proj,c:'p'}]:[])].sort((a,b)=>a.v-b.v);
-  lb.forEach((l,i)=>{l.a=deg(l.v);if(i&&l.a-lb[i-1].a<14)l.a=lb[i-1].a+14});
-  for(const l of lb){const[a,b]=pt(l.a,R+22),c=Math.cos((135+l.a)*Math.PI/180);
-   g+=`<text${l.c?` class="${l.c}"`:''} x="${a.toFixed(1)}" y="${b.toFixed(1)}" dy=".35em" text-anchor="${c>.35?'start':c<-.35?'end':'middle'}">${l.v}</text>`}
+  const LR=R+24,anc=a=>{const c=Math.cos((135+a)*Math.PI/180);return c>.35?'start':c<-.35?'end':'middle'};
+  const box=l=>{const[x,y]=pt(l.a,LR),w=String(l.v).length*7.4+1,t=anc(l.a),x0=t==='start'?x:t==='end'?x-w:x-w/2;return[x0,y-7,x0+w,y+7]};
+  const hits=(p,q)=>{const a=box(p),b=box(q),m=4;return a[0]<b[2]+m&&b[0]<a[2]+m&&a[1]<b[3]+m&&b[1]<a[3]+m};
+  lb.forEach(l=>{l.t=l.a=deg(l.v)});
+  for(let k=0;k<400;k++){let moved=false;
+   for(let i=1;i<lb.length;i++)if(hits(lb[i-1],lb[i])){lb[i-1].a-=.5;lb[i].a+=.5;moved=true}
+   if(!moved)break}
+  for(const l of lb){const[a,b]=pt(l.a,LR);
+   if(Math.abs(l.a-l.t)>1.5){const[x1,y1]=pt(l.t,l.c?R+8:R+12),[x2,y2]=pt(l.a,R+16);
+    g+=`<line class="ld${l.c?' p':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}
+   g+=`<text${l.c?` class="${l.c}"`:''} x="${a.toFixed(1)}" y="${b.toFixed(1)}" dy=".35em" text-anchor="${anc(l.a)}">${l.v}</text>`}
   // Hover and tap targets, read by the shared #tip.
   const hit=(v,html)=>{const[a,b]=pt(deg(v),R);return `<circle class="gm" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="13" data-g="${GT.push(html)-1}"/>`};
   g+=hit(lo.d,`<p><b>Fastest · ${lo.d} days</b></p><p><i>${lo.id}</i></p>`)+(hi.d!==lo.d?hit(hi.d,`<p><b>Slowest · ${hi.d} days</b></p><p><i>${hi.id}</i></p>`):'')+
