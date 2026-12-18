@@ -1,0 +1,22 @@
+{
+ "file": "flux-20261218T1734Z.json",
+ "checked": "2026-12-18T17:37Z",
+ "events": [
+  {
+   "i": 0,
+   "vehicle": "B24",
+   "type": "other",
+   "date": "2026-12-18",
+   "summary": "First tanking test on the LC-39A launch mount",
+   "verified": [
+    "https://x.com/SpaceflightNow/status/2133950665760137635",
+    "https://x.com/Flight2Starship/status/2133949810378240085",
+    "https://x.com/ENNEPS/status/2133954256088473641"
+   ],
+   "unverified": [],
+   "local_date": "2026-12-18",
+   "result": "duplicate",
+   "why": "already plotted (Starship Desk or by hand) within a day"
+  }
+ ]
+}
