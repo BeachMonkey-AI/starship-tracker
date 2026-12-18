@@ -1,0 +1,60 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-18T17:34Z",
+  "window": {
+    "from": "2026-12-15",
+    "to": "2026-12-18"
+  },
+  "events": [
+    {
+      "vehicle": "B24",
+      "flight": null,
+      "type": "other",
+      "status": "happened",
+      "date": "2026-12-18",
+      "time_utc": null,
+      "summary": "First tanking test on the LC-39A launch mount",
+      "details": {
+        "site": "LC-39A, Florida"
+      },
+      "sources": [
+        {
+          "url": "https://x.com/SpaceflightNow/status/2133950665760137635",
+          "publisher": "@SpaceflightNow",
+          "posted_at": "2026-12-18T15:41Z",
+          "quote": "SpaceX is now flowing liquid oxygen and liquid methane onto Booster 24, the first time that cryos are loaded onto a Super Heavy booster in Florida."
+        },
+        {
+          "url": "https://x.com/Flight2Starship/status/2133949810378240085",
+          "publisher": "@Flight2Starship",
+          "posted_at": "2026-12-18T15:37Z",
+          "quote": "Propellant load of Super Heavy Booster 24 is underway at LC-39A for its Wet Dress Rehearsal."
+        },
+        {
+          "url": "https://x.com/ENNEPS/status/2133954256088473641",
+          "publisher": "@ENNEPS",
+          "posted_at": "2026-12-18T15:55Z",
+          "quote": "Starship Booster 24 is showing signs of frost, as SpaceX  performs first time tanking testing on the Starship Pad at Launch Complex 39A in Florida"
+        }
+      ]
+    }
+  ],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B24: the first propellant loading / tanking test at LC-39A began on the morning of Dec 18. Spaceflight Now posted at 15:41Z that SpaceX was flowing liquid oxygen and liquid methane onto Booster 24, and Flight2Starship posted at 15:37Z that the propellant load was underway. Starship Desk's B24 page (updated 18 Dec 2026, 12:05 GMT) and data.json do not show it yet. Flight2Starship posted at 15:42Z: 'Propellant load on Booster 24 has been stopped quite early on.' Whether loading resumed later is not confirmed. Type is 'other' because this is a pad propellant load, not a cryo proof test.",
+    "B23: rolled to Pad 2 overnight and was lifted onto the launch mount on the morning of Dec 18. Starship Desk records both, and data.json plots the Dec 18 roll to Pad 2. VickiCocks15 posted at 13:30Z that the chopsticks had released. Not reported.",
+    "S43: still in Mega Bay 2. VickiCocks15 posted at 17:09Z: 'Ship Move Delay...delayed!' The City of Starbase lists a Production to Pad road delay from Dec 18 11:59 PM to Dec 19 4:00 AM. No S43 move has happened yet.",
+    "B26: VickiCocks15 posted at 13:26Z that the Booster 26 transfer tube was lifted into MB-1 for install. That is a section delivery, not a whole-vehicle event.",
+    "S44, B25, S45, S46, S47: no new whole-vehicle milestone. No new Block 3 booster or ship began stacking. The B27 and B28 Desk pages return 404, and S48 and S49 have no stacking record.",
+    "Starbase closures page: beach closures on Dec 20 and Dec 21 (Flight 16, a launch, so skipped). No held events in earlier flux reports needed a second source."
+  ]
+}
