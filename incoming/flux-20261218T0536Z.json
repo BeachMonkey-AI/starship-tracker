@@ -1,0 +1,29 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-18T05:36Z",
+  "window": {
+    "from": "2026-12-15",
+    "to": "2026-12-18"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B23: @TrackingTheSB posted at 2026-12-18T05:37Z that 'Booster 23 is rolling out of Megabay 1 ahead of tonight's road delay.' The City of Starbase lists Production to Pad road delays on Dec 18 from 1:00 AM to 4:00 AM and from 12:00 PM to 4:00 PM. This is a rollout just starting, seen in one post, not a completed move to the pad, so it is not reported. The next scan should check whether B23 reached Pad 2.",
+    "S43: a ship transport stand was moved into Mega Bay 2 at about 05:23Z Dec 18 (@TrackingTheSB). The Pez loader with Starlink satellites went to Mega Bay 2 for S43 on Dec 17 (on Starship Desk). Neither is a whole-vehicle move. VickiCocks15 said the ship follows the booster to the pad between 12:00 and 16:00 on Dec 18.",
+    "B24: SpaceX posted at 2026-12-18T01:21Z: 'Super Heavy Booster 24 on the launch mount at pad 39A at NASA’s Kennedy Space Center in Florida'. Spaceflight Now (18 Dec, 02:17Z) says crews mounted it around 10:30 a.m. EST (1530 UTC) on Dec 17. The lift was reported in the last scan and marked duplicate. A wet dress rehearsal / first propellant loading is targeted for Friday Dec 18, 07:00 to 19:00 EST (KSC PA announcement quoted by @efraser77). It had not started as of this scan.",
+    "S45 rolled back from Massey's to Mega Bay 2 on Dec 17. Starship Desk already records it, so it is not reported.",
+    "S44: nothing new since the Nov 24 rollback.",
+    "B25, B26, S46, S47: no new whole-vehicle milestone. B26 is still stacking by sections. No new Block 3 booster or ship began stacking. The B27 and B28 Desk pages return 404, and S48 and S49 have no stacking record.",
+    "Starbase closures page: beach closures are posted for Dec 20 and Dec 21 (Flight 16, a launch, so skipped). No held events in earlier flux reports needed a second source."
+  ]
+}
