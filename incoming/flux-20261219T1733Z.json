@@ -1,0 +1,28 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-19T17:33Z",
+  "window": {
+    "from": "2026-12-16",
+    "to": "2026-12-19"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "S43: rolled from the production site to Starbase Pad 2 overnight into Dec 19 (rolling by about 06:46Z, arrived by about 08:18Z) and was lifted onto Booster 23 at Pad 2 on the morning of Dec 19 (about 11:37Z). Starship Desk already records both the arrival at Pad 2 and the lift onto Booster 23, and NSF's Dec 19 article says Ship 43 rolled out and was stacked atop the booster early Saturday morning. Not reported. data.json's latest S43 milestone is still the Dec 7 rollback to Mega Bay 2.",
+    "B23: on the Pad 2 launch mount since Dec 18, now with S43 stacked on it. No new whole-vehicle event of its own.",
+    "B24: still on the LC-39A launch mount after the Dec 18 partial tanking test, which was reported earlier and marked duplicate. NSF says SpaceX has not said whether further tanking tests will follow before the booster leaves the pad. No rollback reported.",
+    "S44: nothing new since the Nov 24 rollback; Desk's latest record (Dec 17) lists engine installation.",
+    "B25, B26, S45, S46, S47: no new whole-vehicle milestone. No new Block 3 booster or ship began stacking. The B27 and B28 Desk pages return 404, and S48 and S49 have no stacking record.",
+    "Starbase closures page: road delays are listed for Masseys to Production and Pad to Production, both Dec 19 11:59 PM to Dec 20 4:00 AM CT; the notices name no vehicle. Beach closures are posted for Dec 20 and Dec 21 (Flight 16, a launch, so skipped). No held, rejected or ignored events in earlier flux reports needed a second source."
+  ]
+}
