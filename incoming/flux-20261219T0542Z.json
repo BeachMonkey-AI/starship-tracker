@@ -1,0 +1,28 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-19T05:42Z",
+  "window": {
+    "from": "2026-12-16",
+    "to": "2026-12-19"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "S43: moved outside Mega Bay 2 on the evening of Dec 18 CT, ahead of its roll to Pad 2. @VickiCocks15 posted at 2026-12-18T23:51Z: 'Ship 43 has been moved outside of MB-2, ahead of a move to the pad later.' @Blobifie posted at 2026-12-19T04:27Z: 'Ship 43 has left MB2 ahead of stuff'. Starship Desk already records it (out of Mega Bay 2 and standing in the production area by about 23:57 UK on 18 Dec, not yet reported rolling toward Pad 2). The City of Starbase lists the Production to Pad road delay from Dec 18 11:59 PM to Dec 19 4:00 AM CT, which had not started at scan time, and no source reported S43 rolling to or arriving at Pad 2. Not reported.",
+    "B23: on the Pad 2 launch mount since the morning of Dec 18. Starship Desk records the lift onto the mount, and data.json plots the Dec 18 roll to Pad 2. No new whole-vehicle event.",
+    "B24: the partial tanking test at LC-39A on Dec 18 was reported in the last scan and marked duplicate. Starship Desk now records that it completed a partial tanking test. @SpaceflightNow posted at 2026-12-18T23:54Z: 'The company partially filled the tanks on Booster 24 before draining the cryos off the vehicle.' Desk says B24 remained on the LC-39A mount in the 19:22 GMT frame on 18 Dec. No rollback reported.",
+    "S44: nothing new since the Nov 24 rollback; Desk's latest record (Dec 17) lists engine installation.",
+    "B25, B26, S45, S46, S47: no new whole-vehicle milestone. A post by @rocketmaker09 at 2026-12-18T19:41Z mentioned S46 nose cone movement inside the mega bay, which is section work, not a whole-vehicle event. No new Block 3 booster or ship began stacking. The B27 and B28 Desk pages return 404, and S48 and S49 have no stacking record.",
+    "Starbase closures page: a Masseys to Production road delay is listed for Dec 19 11:59 PM to Dec 20 4:00 AM CT; the notice names no vehicle. Beach closures are posted for Dec 20 and Dec 21 (Flight 16, a launch, so skipped). No held, rejected or ignored events in earlier flux reports needed a second source."
+  ]
+}
