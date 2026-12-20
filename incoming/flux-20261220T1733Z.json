@@ -1,0 +1,30 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-20T17:33Z",
+  "window": {
+    "from": "2026-12-17",
+    "to": "2026-12-20"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B24: Starship Desk already records that Booster 24 rolled back from LC-39A to the Florida Gigabay on 20 Dec 2026, citing @LabPadre, and lists its last recorded location as Gigabay (Florida) on 20 Dec 2026. @LabPadre posted at 2026-12-20T09:46Z: \"Booster 24 rolled back to the Florida Gigabay\". @VickiCocks15 posted at 2026-12-20T11:52Z: \"Booster 24 has returned to Gigabay out in Florida\". Not reported, because Desk already has the rollback.",
+    "S47: Desk records that Ship 47's payload and nosecone section has been attached to its common dome for stacking in Mega Bay 2, citing @VickiCocks15. @VickiCocks15 posted at 2026-12-20T12:38Z: \"Ship 47's Payload/Nosecone section has been attached to the common dome section for stacking in MB-2 @LabPadre\". This is section stacking already under way since 13 Dec, not a new vehicle beginning stacking and not stacking complete. Not reported.",
+    "B23 and S43: still stacked on Pad 2 ahead of the Flight 16 attempt. @TrackingTheSB posted at 2026-12-20T16:35Z that the chopsticks have released Ship 43 and moved into launch position. Launch preparation, and launches are skipped.",
+    "S44: nothing new since the Nov 24 rollback. Desk still lists engine installation as of 17 Dec.",
+    "S45: Desk still lists the 17 Dec rollback to Mega Bay 2. No newer whole-vehicle milestone.",
+    "B25, B26, S46: no new whole-vehicle milestone. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404, and S48, S49 and S50 have no stacking record.",
+    "Starbase closures page: Boca Chica Beach closed. Beach closures Dec 20 through Dec 23 are for Flight 16 spaceflight activities (Mayor's Orders 2026-29 and 2026-30). Road updates say no road delays. No vehicle move named.",
+    "Earlier flux reports have no held, rejected or ignored event waiting on a second source. The S47 stacking report from Dec 13 was ignored then and applied on Dec 14."
+  ]
+}
