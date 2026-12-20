@@ -1,0 +1,28 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-20T05:41Z",
+  "window": {
+    "from": "2026-12-17",
+    "to": "2026-12-20"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B24: Starship Desk already records that Booster 24 was lifted off the LC-39A mount and began rolling back toward the Florida Gigabay, and that it is back on its transport stand. Desk says arrival at the Gigabay has not been reported. Spaceflight Now posted at 2026-12-20T01:09Z that Booster 24 was lifted off the launch mount at Launch Complex 39A. Not reported, because Desk already has the lift and the start of the rollback, and no source reports arrival at the Gigabay.",
+    "B23 and S43: still stacked on Pad 2. Desk already records Ship 43 lifted onto Booster 23 on Dec 19. data.json shows S43 stacking complete on 2026-12-19, which matches that stack. No wet dress or destack reported.",
+    "S44: nothing new since the Nov 24 rollback. Desk still lists engine installation.",
+    "B25, B26, S45, S46, S47: no new whole-vehicle milestone. A Dec 19 post said a Ship 47 common dome section was sitting just inside Mega Bay 2; that is a section, not a whole-vehicle event. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404, and S48, S49 and S50 have no stacking record.",
+    "Starbase closures page: one road delay, Masseys to Production, Dec 19 11:59 PM to Dec 20 4:00 AM CT, with no vehicle named. Beach closures Dec 20 and Dec 21 are for Flight 16 and were skipped.",
+    "Earlier flux reports have no held, rejected or ignored event waiting on a second source. The S47 stacking report from Dec 13 was ignored then and applied on Dec 14."
+  ]
+}
