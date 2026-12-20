@@ -1,9 +1,9 @@
 {
  "asOf": "2026-12-20",
- "refreshed": "2026-12-20T12:28Z",
+ "refreshed": "2026-12-20T17:33Z",
  "headline": "Starship V2 and V3: stacking to launch fell from 336 days to 137",
  "leadBold": "Flight 16 (Booster 23 + Ship 43) is next, no earlier than Dec 20.",
- "lead": "Latest: Ship 43, stacking complete (Dec 19); Booster 23, rolled to Starbase Pad 2 (Dec 18); Booster 24, rolled to LC-39A (Dec 17).",
+ "lead": "Latest: Booster 24, rolled back to the Gigabay in Florida (Dec 20); Ship 43, stacking complete (Dec 19); Booster 23, rolled to Starbase Pad 2 (Dec 18).",
  "caveats": "Not confirmed by SpaceX: Flight 17's pairing (B24 + S44) and its Florida pad are reported, not announced. B24's cryo test is dated Nov 22 by one source and Nov 23 by another; S41's static fires are Aug 19–20 or Aug 20–21 depending on source. Since Dec 12, 2026, build milestones, launch dates, pairings and outcomes for unflown vehicles are added automatically twice a day from claims Starship Desk marks confirmed, plus events our scanning agent reports with quotes checked at two independent sources or one official one. Earlier V2 and V3 build dates come mainly from Starship Desk’s ledger of community tracking, not SpaceX. For reflown boosters (B14-2, B15-2) the line starts when the booster went back into the Mega Bay after its first flight, so Flights 9 and 11 count from there.",
  "note": "Milestone dates per vehicle. Types: a=assembly/stacking, c=cryo test, s=static fire, p=pad/move/other, l=launch, o=outcome (4th field: c caught, s splashdown, x lost). Card 'launch' is the flight date or NET; 'net':1 marks a planned date; 'pend':1 marks not yet flown; 'stk':1 on a lane marks still stacking. headline, leadBold, lead and caveats are the page's top text and footer; update them with the data. 'v' groups cards by version under the 'eras' headings. 'endTxt' words the day count for a vehicle lost or scrapped before flying (default 'loss').",
  "cards": [
@@ -102,7 +102,7 @@
    "sc": "act",
    "pend": 1,
    "launch": null,
-   "note": "Latest: Booster 24: rolled to LC-39A (Dec 17). Ship 44: rolled back with B24; engines going in (Nov 24).",
+   "note": "Latest: Booster 24: rolled back to the Gigabay in Florida (Dec 20). Ship 44: rolled back with B24; engines going in (Nov 24).",
    "L": [
     {
      "id": "B24",
@@ -171,6 +171,11 @@
        "2026-12-17",
        "p",
        "Rolled to LC-39A"
+      ],
+      [
+       "2026-12-20",
+       "p",
+       "Rolled back to the Gigabay in Florida"
       ]
      ]
     },
