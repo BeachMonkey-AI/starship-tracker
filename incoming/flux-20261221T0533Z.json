@@ -1,0 +1,28 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-21T05:33Z",
+  "window": {
+    "from": "2026-12-18",
+    "to": "2026-12-21"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B23 and S43: Flight 16's 20 Dec attempt was scrubbed during propellant load. @SpaceX posted at 2026-12-20T20:53Z: \"Standing down from today’s launch attempt due to a ground side issue\". @SpaceX posted at 2026-12-20T21:28Z that the leak was in the ground side propellant system and the next attempt is targeted for Monday, Dec. 21. Launch attempts and scrubs are skipped. No destack or rollback of the Pad 2 stack was found. Starship Desk still has the stack on Pad 2.",
+    "B24: already plotted, rolled back to the Gigabay in Florida on 20 Dec. Later posts repeat the first propellant load and the return for engine installation. No newer whole-vehicle move.",
+    "S47: Desk still records the 20 Dec payload and nosecone attachment on the common dome in Mega Bay 2. That is section stacking already under way since 13 Dec, not a new vehicle and not stacking complete.",
+    "S44, S45, S46, B25, B26: no new whole-vehicle milestone since the last scan. No new Block 3 booster or ship began stacking. Desk page for B27 returns 404. S48, S49 and S50 have no stacking record.",
+    "Starbase closures page: beach closures Dec 21, 22 and 23 are for Flight 16 spaceflight activities. A Production to Masseys road delay is listed for December 21 11:59 PM to December 22 4:00 AM. No vehicle move is named, and the delay has not happened yet.",
+    "Earlier flux reports have no held, rejected or ignored event waiting on a second source."
+  ]
+}
