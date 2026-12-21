@@ -1,0 +1,30 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-21T17:41Z",
+  "window": {
+    "from": "2026-12-18",
+    "to": "2026-12-21"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B23 and S43: Starship Desk still lists both at Starbase Pad 2, last location records 18 Dec and 19 Dec. Flight 16 is targeted for 21 Dec after the 20 Dec scrub. Launch attempts, scrubs and livestream titles are skipped. No destack or rollback of the Pad 2 stack was found.",
+    "B24: already plotted, rolled back to the Gigabay in Florida on 20 Dec. Later posts repeat the first propellant load and the return for engine installation. No newer whole-vehicle move.",
+    "S44: Desk still lists Mega Bay 2, last location record 24 Nov, and engine installation as of 17 Dec. No move to Florida reported.",
+    "B25: a 21 Dec post guessed that the overnight Production to Masseys road delay might be for Booster 25 going to cryo and thrust-simulator testing. That is a guess about a move that has not happened. The City of Starbase page lists the delay for December 21 11:59 PM to December 22 4:00 AM and names no vehicle. Desk still lists B25 in Mega Bay 1.",
+    "S47: Desk still records the 20 Dec payload and nosecone attachment on the common dome in Mega Bay 2. That is section stacking already under way since 13 Dec, not a new vehicle and not stacking complete.",
+    "S45, S46, B26: no new whole-vehicle milestone. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404. S48, S49 and S50 have no stacking record.",
+    "Starbase closures page: Boca Chica Beach is closed. Beach closures Dec 21, 22 and 23 are listed. A Production to Masseys road delay is listed for December 21 11:59 PM to December 22 4:00 AM. No vehicle move is named.",
+    "Earlier flux reports have no held or rejected event waiting on a second source. The S47 stacking report from Dec 13 was ignored then and applied on Dec 14."
+  ]
+}
