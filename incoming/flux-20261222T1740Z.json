@@ -1,0 +1,29 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-22T17:40Z",
+  "window": {
+    "from": "2026-12-19",
+    "to": "2026-12-22"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "B23: the post-Flight 16 rollback from Starbase Pad 2 back to Mega Bay 1 on 22 Dec is already plotted. Starship Desk records the arrival at Production in front of Mega Bay 1. No newer whole-vehicle move.",
+    "S43: still in orbit on Flight 16 at scan time, with the ship return and catch attempt still ahead. Launch, return and outcome are left to Starship Desk and Launch Library 2.",
+    "S45: @lewisknaggs42 posted at 2026-12-22T10:32Z: \"A ship (likely S45) has been put on a transport stand in MB2.\" The vehicle is not identified for certain, and this is a stand change inside Mega Bay 2, not a move between sites. Not reported.",
+    "B25: the City of Starbase page lists a Production to Masseys road delay for December 22 11:59 PM to December 23 4:00 AM and names no vehicle. @VickiCocks15 guessed it is likely Booster 25 for cryo testing, or a stand. The window has not started. Desk still lists B25 in Mega Bay 1, last location record 4 Dec.",
+    "B24: already plotted, rolled back to the Gigabay in Florida on 20 Dec. Later posts repeat the tanking test and the return for engine installation. No newer whole-vehicle move. S44: Desk still lists Mega Bay 2, last location record 24 Nov. No move to Florida reported.",
+    "B26, S46, S47: no new whole-vehicle milestone. S47's 20 Dec payload and nosecone attachment is section stacking already under way since 13 Dec. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404. S48, S49, S50 and S51 have no stacking record.",
+    "Earlier flux reports have no held, rejected or ignored event waiting on a second source."
+  ]
+}
