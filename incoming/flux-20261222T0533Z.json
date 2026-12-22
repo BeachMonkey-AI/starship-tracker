@@ -1,0 +1,27 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-22T05:33Z",
+  "window": {
+    "from": "2026-12-19",
+    "to": "2026-12-22"
+  },
+  "events": [],
+  "nothing_new": [
+    "B23",
+    "S43",
+    "B24",
+    "S44",
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47"
+  ],
+  "notes": [
+    "Flight 16 launched from Starbase Pad 2 on 21 Dec; launch, catch and orbit are left to Starship Desk and Launch Library 2.",
+    "B23: after the catch it was lowered to the Pad 2 launch mount and the booster transport stand went to the pad. Starship Desk already records this. No rollback had happened at scan time. The City of Starbase page lists a Pad to Production road delay for December 22 3:00 AM to 8:00 AM.",
+    "B25: the City of Starbase page lists a Production to Masseys road delay for December 22 11:59 PM to December 23 4:00 AM and names no vehicle. @VickiCocks15 guessed it is likely Booster 25 or a stand. No move has happened.",
+    "B24, S44, S45, S46, B26, S47: no new whole-vehicle milestone found. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404; S48 shows no new record and S49 and S50 have no build stage recorded.",
+    "Earlier flux reports have no held or rejected event waiting on a second source."
+  ]
+}
