@@ -230,8 +230,7 @@ for(const c of C){
  const stackFrom=c.L.filter(l=>!l.skipBuild).map(l=>l.m[0][0]).sort()[0];
  const done=c.L.some(l=>l.m.some(m=>m[1]==='l'));
  const gone=!c.launch&&c.L.flatMap(l=>l.m).find(m=>m[1]==='o');
- const toLaunch=stackFrom?`${diff(stackFrom,c.launch)} days stacking to launch`:`${diff(c.start,c.launch)} days from full stack to launch`;
- c.daysTxt=c.launch&&done?toLaunch:c.net?`${diff(c.start,TODAY)} days so far, ${diff(c.start,c.launch)} if it flies ${fmt(c.launch).replace(/, \d+$/,'')}`:gone?`${diff(c.start,gone[0])} days, stacking to ${c.endTxt||'loss'}`:`${diff(c.start,TODAY)} days so far`;
+ c.daysTxt=c.launch&&done?(stackFrom?`${diff(stackFrom,c.launch)} days stacking to launch`:`${diff(c.start,c.launch)} days from full stack to launch`):c.net?`${diff(c.start,TODAY)} days so far, ${diff(c.start,c.launch)} if it flies ${fmt(c.launch).replace(/, \d+$/,'')}`:gone?`${diff(c.start,gone[0])} days, stacking to ${c.endTxt||'loss'}`:`${diff(c.start,TODAY)} days so far`;
 }
 
 // KPI tiles: where the next flight's vehicles, and the wait since the last launch,
