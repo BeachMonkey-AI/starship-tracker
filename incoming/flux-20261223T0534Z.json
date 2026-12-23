@@ -1,0 +1,27 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-23T05:34Z",
+  "window": {
+    "from": "2026-12-20",
+    "to": "2026-12-23"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: Starship Desk already records, as confirmed, that Booster 25 rolled out of Mega Bay 1 into the ring yard next to the Mega Bay 1 door on 23 Dec, ahead of a potential roll to Massey's. Departure toward Massey's was not yet confirmed. The City of Starbase page lists Production to Masseys, December 22 11:59 PM to December 23 4:00 AM, and Pad to Production, December 22 11:59 PM to December 23 6:00 AM, and names no vehicle. Later posts say B25 is ready to head out, not that it reached Massey's. Not reported again.",
+    "S45: the 22 Dec post that a ship (likely S45) was put on a transport stand in Mega Bay 2 remains an uncertain identification and a stand change inside the bay, not a move between sites. No newer whole-vehicle milestone.",
+    "S44: posts speculate about a coming static fire. No static fire or move is reported as having happened. Desk still lists Mega Bay 2, last location record 24 Nov.",
+    "B24: Desk still lists the Florida Gigabay, latest location record 20 Dec. A later post repeats the earlier roll past the VAB toward the Gigabay. No newer whole-vehicle move.",
+    "B26, S46, S47: no new whole-vehicle milestone. S47 stacking is still under way. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404. S48 through S51 have no stacking record.",
+    "Flight 16 is no longer an unflown card. B23 and S43 launch, catch and return are left to Starship Desk and Launch Library 2.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source."
+  ]
+}
