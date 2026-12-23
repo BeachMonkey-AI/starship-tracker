@@ -236,7 +236,14 @@ for(const c of C){
 // sit against the fastest and slowest on record. All derived from the cards.
 const GT=[];
 {
- const next=C.filter(c=>c.pend&&c.launch).sort((a,b)=>a.launch<b.launch?-1:1)[0];
+ // Next flight is the soonest pending flight card. launch:null (date TBD) still counts;
+ // a dated flight stays ahead of a TBD one, and two TBD flights go by flight number.
+ const next=C.filter(c=>c.pend&&'launch' in c).sort((a,b)=>{
+  const x=a.launch||'',y=b.launch||'';
+  if(!x!==!y)return x?-1:1;
+  if(x)return x<y?-1:x>y?1:0;
+  return (parseInt(a.t.slice(7),10)||9e9)-(parseInt(b.t.slice(7),10)||9e9);
+ })[0];
  // First-flight builds only: a reflown booster (B14-2) counts from its return to the bay, not a build.
  const built=k=>C.flatMap(c=>c.L).filter(l=>l.id[0]===k&&!l.id.includes('-')).flatMap(l=>{const L=l.m.find(m=>m[1]==='l');return L?[{id:l.id,d:diff(l.m[0][0],L[0])}]:[]});
  const launches=C.filter(c=>c.launch&&!c.pend).map(c=>({t:c.t,d:c.launch})).sort((a,b)=>a.d<b.d?-1:1);
@@ -284,13 +291,13 @@ const GT=[];
  };
  const veh=(k,name)=>{
   const l=next&&next.L.find(l=>l.id[0]===k);if(!l)return '';
-  const so=diff(l.m[0][0],TODAY),at=diff(l.m[0][0],next.launch);
-  return tile(`${name} build, stacking to launch`,built(k),so,next.net?at:null,`<b>${l.id}</b>, ${next.t}, so far`,next.net?`${at} if it flies ${short(next.launch)}`:'','days');
+  const so=diff(l.m[0][0],TODAY),at=next.launch?diff(l.m[0][0],next.launch):null;
+  return tile(`${name} build, stacking to launch`,built(k),so,next.net?at:null,`<b>${l.id}</b>, ${next.t}, so far`,next.net&&at!=null?`${at} if it flies ${short(next.launch)}`:'','days');
  };
  const last=launches[launches.length-1];
- const since=last?diff(last.d,TODAY):null,nx=next?diff(last.d,next.launch):null;
+ const since=last?diff(last.d,TODAY):null,nx=next&&next.launch&&last?diff(last.d,next.launch):null;
  document.getElementById('kp').innerHTML=veh('B','Booster')+veh('S','Ship')+
-  (last?tile('Time between launches',gaps,since,next&&next.net?nx:null,`Since <b>${last.t}</b>, ${short(last.d)}`,next&&next.net?`${nx} if ${next.t} flies ${short(next.launch)}`:'','days'):'');
+  (last?tile('Time between launches',gaps,since,next&&next.net?nx:null,`Since <b>${last.t}</b>, ${short(last.d)}`,next&&next.net&&nx!=null?`${nx} if ${next.t} flies ${short(next.launch)}`:'','days'):'');
 }
 
 // The key sits right after the last card still to fly (pend), ahead of any era heading that follows;
