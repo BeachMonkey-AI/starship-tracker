@@ -282,6 +282,40 @@ class Run(unittest.TestCase):
         _, d = self.run_ingest()
         self.assertEqual(self.report("flux-f.json")[0]["result"], "ignored")
 
+    def test_flown_v1_card_is_not_rewritten_and_block_1_is_not_added(self):
+        p = os.path.join(self.tmp, "data.json")
+        d = json.load(open(p))
+        d["eras"].append({"v": "V1", "t": "V1", "sub": "Flights 1 to 6"})
+        lane = {"id": "B7", "skipBuild": 1, "m": [
+            ["2022-03-10", "a", "Fully stacked"],
+            ["2023-04-20", "l", "Launch, Flight 1"],
+            ["2023-04-20", "o", "Terminated", "x"]]}
+        d["cards"].append({"t": "Flight 1", "v": "V1", "when": "Apr 20, 2023 · Starbase",
+                           "st": "Both terminated", "sc": "x", "launch": "2023-04-20",
+                           "note": "No stacking-start date.", "L": [lane]})
+        json.dump(d, open(p, "w"))
+        desk = json.load(open(os.path.join(FIX, "desk.json")))
+        desk["vehicles"].append({"id": "B99", "block": 1, "identityConfidence": "confirmed", "claims": [
+            {"id": "c-b99", "confidence": "confirmed", "date": "2026-12-01",
+             "summary": "Stacking of Booster 99 started.",
+             "effect": {"type": "stack", "at": "mb1"}}]})
+        desk["vehicles"].append({"id": "B7", "block": None, "identityConfidence": "confirmed", "claims": [
+            {"id": "c-b7", "confidence": "confirmed", "date": "2026-12-10",
+             "summary": "Booster 7 completed a static fire at Starbase Pad 1.",
+             "effect": {"type": "test", "vehicle": "B7", "test": "static-fire", "at": "pad1"}}]})
+        dp = os.path.join(self.tmp, "desk-v1.json")
+        json.dump(desk, open(dp, "w"))
+        self.scan("flux-v1.json", [self.s47(
+            "https://x.com/SpaceX/status/9", "Booster 99 stacking began today in Mega Bay 1",
+            vehicle="B99", summary="Booster 99 stacking began in Mega Bay 1")])
+        r, out = self.run_ingest(DESK_FILE=dp)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(self.lane(out, "B7"), lane)
+        self.assertFalse(self.has(out, "B99"))
+        self.assertEqual(self.report("flux-v1.json")[0]["result"], "ignored")
+        self.assertIn("Block 1", self.report("flux-v1.json")[0]["why"])
+        self.assertEqual(ingest.check_schema(out), [])
+
     def test_agent_new_vehicle_not_block_3_or_no_factory_card(self):
         desk = json.load(open(os.path.join(FIX, "desk.json")))
         next(v for v in desk["vehicles"] if v["id"] == "S47")["block"] = 2
