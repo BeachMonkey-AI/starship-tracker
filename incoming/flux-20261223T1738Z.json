@@ -1,0 +1,28 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-23T17:38Z",
+  "window": {
+    "from": "2026-12-20",
+    "to": "2026-12-23"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json already plots Moved to Massey's test site on 23 Dec. Later posts say Booster 25 is ready for testing at Massey's, ahead of cryo. No cryo proof test is reported as having happened.",
+    "S45: last whole-vehicle record on Starship Desk is Mega Bay 2 on 17 Dec. No newer whole-vehicle milestone.",
+    "S44: posts speculate about a coming static fire. No static fire or move is reported as having happened. Desk still lists Mega Bay 2, last location record 24 Nov.",
+    "B24: Desk still lists the Florida Gigabay, latest location record 20 Dec. Later posts repeat the earlier rollback and the 18 Dec propellant load. No newer whole-vehicle move.",
+    "B26, S46, S47: no new whole-vehicle milestone. S47 stacking is still under way; the 20 Dec nosecone attachment is a section stack, already on Desk. No new Block 3 booster or ship began stacking. Desk pages for B27, B28 and B29 return 404. S48 through S52 have no stacking record.",
+    "Flight 16 is no longer an unflown card. B23 and S43 launch, catch and return are left to Starship Desk and Launch Library 2.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The 13 Dec S47 stacking report was ignored because the vehicle had no lane; S47 now has a lane dated 13 Dec.",
+    "City of Starbase beach and road page lists Order 2026-30 closures on 22 and 23 Dec and names no vehicle. Those closures cover Flight 16 activity, which is not reported here."
+  ]
+}
