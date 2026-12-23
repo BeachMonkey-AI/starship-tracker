@@ -29,7 +29,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .hb{flex:none;width:40px;height:40px;margin-top:2px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--steel);display:grid;place-items:center;cursor:pointer;padding:0}
 .hb svg{width:22px;height:22px;display:block}
 .hb:hover,.hb[aria-expanded="true"]{border-color:var(--fir);color:var(--ink)}
-.hb:focus-visible,.spx:focus-visible,.sp a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hb:focus-visible,.spx:focus-visible,.sp a:focus-visible,.era-sec>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sp{position:absolute;right:0;top:50px;z-index:8;width:min(340px,calc(100vw - 32px));background:#1b2431;border:1px solid #3a475b;border-radius:12px;padding:10px 14px 12px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
 .sp[hidden]{display:none}.sp:focus{outline:none}
 .sph{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px}
@@ -64,8 +64,14 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .lc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--bg);min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:999px;background:var(--panel);border:1.5px solid var(--steel);color:var(--ink);font:700 10px/12px Inter,sans-serif;text-align:center;letter-spacing:0}
 .lc.re{background:var(--fir);border-color:var(--ink);color:#0a0d12}
 .era{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif}
-.era:first-child{margin-top:0}
+#cards>.era:first-child,#cards>.era-sec:first-child>.era,#cards>.era-sec:first-child>summary>.era{margin-top:0}
 .era small{font:14px Inter,sans-serif;color:var(--mute)}
+.era-sec>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.era-sec>summary::-webkit-details-marker{display:none}
+.era-sec>summary::marker{content:none}
+.era-sec>summary::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:5px 0 5px 7px;border-color:transparent transparent transparent var(--steel)}
+.era-sec[open]>summary::before{border-width:7px 5px 0 5px;border-color:var(--steel) transparent transparent transparent}
+.era-sec>summary>.era{flex:1}
 .ruler{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 14px 4px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .ruler .vid{font:13px Inter,sans-serif;color:var(--mute)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;margin-bottom:10px}
@@ -294,14 +300,28 @@ const GT=[];
 }
 
 // The key sits right after the last card still to fly (pend), ahead of any era heading that follows;
-// with nothing pending it leads the list.
+// with nothing pending it leads the list. Eras follow data.json order: the first era that has cards
+// stays open. Every later era is a closed details element; opening it redraws lanes that had no width.
 const KEY=`<div class="keyp"><div class="legend" id="lg">`+
  [['var(--asm)','Assembly'],['var(--out)','Outfitting'],['var(--cry)','Cryo tests and engines'],['var(--fir)','Static fires and pad']].map(([c,t])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join('')+
  [['background:var(--steel)','Stacking'],['background:var(--cry)','Cryo test'],['background:var(--fir)','Static fire'],['border:2px solid var(--ink)','Pad or move'],['background:var(--fir);border:2px solid var(--ink)','Launch'],['background:var(--catch)','Caught'],['background:var(--splash)','Splashdown'],['background:var(--lost)','Lost'],['border:2px dashed var(--fir)','Planned']].map(([s,t])=>`<span><i class="kd" style="${s}"></i>${t}</span>`).join('')+
  `<span><i style="display:inline-block;height:14px;border-left:2px solid var(--ink)"></i>Today</span></div></div>`;
 const lastPend=C.reduce((a,c,i)=>c.pend?i:a,-1);
-
-document.getElementById('cards').innerHTML=(lastPend<0?KEY:'')+C.map((c,ci)=>`${c.v&&(ci===0||C[ci-1].v!==c.v)?`<h2 class="era">${(ERA[c.v]||{}).t||c.v}<small>${(ERA[c.v]||{}).sub||''}</small></h2>`:''}<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${c.L.map((l,li)=>`<div class="row"><span class="vid">${VI(l)}${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>${ci===lastPend?KEY:''}`).join('');
+const curV=(D.eras||[]).map(e=>e.v).find(v=>C.some(c=>c.v===v));
+const eraH=(v,past)=>{const e=ERA[v]||{},n=C.filter(c=>c.v===v).length;
+ return `<h2 class="era">${e.t||v}<small>${e.sub||''}</small>${past?`<small class="ec">${n} card${n===1?'':'s'}</small>`:''}</h2>`};
+let past=null,cardsHtml=lastPend<0?KEY:'';
+const endEra=()=>{if(past!=null)cardsHtml+=past?'</details>':'</section>'};
+C.forEach((c,ci)=>{
+ if(ci===0||c.v!==C[ci-1].v){
+  endEra();
+  past=!!(c.v&&c.v!==curV);
+  cardsHtml+=past?`<details class="era-sec"><summary>${eraH(c.v,1)}</summary>`:`<section class="era-sec">${c.v?eraH(c.v,0):''}`;
+ }
+ cardsHtml+=`<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${c.L.map((l,li)=>`<div class="row"><span class="vid">${VI(l)}${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>${ci===lastPend?KEY:''}`;
+});
+endEra();
+document.getElementById('cards').innerHTML=cardsHtml;
 
 const tips=[],PH={asm:'Assembly',out:'Outfitting',cry:'Cryo tests and engines',fir:'Static fires and pad'};
 function lane(el){
@@ -376,6 +396,8 @@ function show(b){
 }
 function hide(){cur=null;tip.style.display='none';if(lit){lit.classList.remove('on');lit=null}}
 const box=document.getElementById('cards');
+// Closed sections lay out at width 0, so lane() skips them. Redraw once they are open.
+box.addEventListener('toggle',e=>{if(!e.target.matches||!e.target.matches('details.era-sec'))return;draw();requestAnimationFrame(draw)},true);
 box.addEventListener('pointerover',e=>{const b=e.target.closest(T);if(b&&e.pointerType==='mouse')show(b)});
 box.addEventListener('pointerout',e=>{const b=e.target.closest(T);if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hide()});
 box.addEventListener('click',e=>{const b=e.target.closest(T);if(!b)return;e.stopPropagation();show(b)});
