@@ -97,6 +97,48 @@ def vname(vid):
     return f"{NAMES.get(vid[0], '')} {vid[1:]}".strip()
 
 
+def lead_bold_update(d, allow_dated=True):
+    """Return a replacement leadBold, or None to leave the current one.
+
+    A next pending flight that already has a launch date keeps the existing
+    "no earlier than" sentence (skipped when allow_dated is false, so a run
+    with no launch changes does not rewrite it). When that next flight has
+    no date, and the most recent flown flight is the one leadBold still calls
+    next or a later one, say the next flight is next with its date TBD.
+    That line does not name vehicles: a pairing can be reported rather than
+    announced.
+    """
+    lead = d.get("leadBold") or ""
+    if not lead.startswith("Flight "):
+        return None
+    pend = [c for c in d.get("cards") or [] if c.get("pend")]
+    numbered = []
+    for c in pend:
+        m = re.fullmatch(r"Flight (\d+)", c.get("t") or "")
+        if m:
+            numbered.append((int(m.group(1)), c))
+    if not numbered:
+        return None
+    nxt = min(numbered)[1]
+    if nxt.get("launch"):
+        if not allow_dated:
+            return None
+        c = sorted((c for c in pend if c.get("launch")), key=lambda c: c["launch"])[0]
+        return (f"{c['t']} ({' + '.join(vname(l['id']) for l in c['L'])}) "
+                f"is next, no earlier than {nice(c['launch'], False)}.")
+    described = re.match(r"Flight (\d+)\b", lead)
+    if not described:
+        return None
+    flown = []
+    for c in d.get("cards") or []:
+        m = re.fullmatch(r"Flight (\d+)", c.get("t") or "")
+        if m and not c.get("pend") and c.get("launch"):
+            flown.append((c["launch"], int(m.group(1))))
+    if not flown or max(flown)[1] < int(described.group(1)):
+        return None
+    return f"{nxt['t']} is next, date TBD."
+
+
 def num(vid):
     m = re.match(r"([BS])(\d+)", vid)
     return (m.group(1), int(m.group(2))) if m else ("Z", 0)
@@ -689,10 +731,9 @@ def main():
         if re.fullmatch(r"Flight \d+", c["t"]):
             c["note"] = "Latest: " + latest_line(c)
     pend = [c for c in d["cards"] if c.get("pend")]
-    nxt = sorted((c for c in pend if c.get("launch")), key=lambda c: c["launch"])
-    if nxt and d.get("leadBold", "").startswith("Flight "):
-        c = nxt[0]
-        d["leadBold"] = f"{c['t']} ({' + '.join(vname(l['id']) for l in c['L'])}) is next, no earlier than {nice(c['launch'], False)}."
+    updated = lead_bold_update(d)
+    if updated:
+        d["leadBold"] = updated
     recent = sorted(((l["m"][-1], l["id"]) for c in pend for l in c["L"] if l["m"][-1][1] != "a" or "complete" in l["m"][-1][2]),
                     key=lambda t: t[0][0], reverse=True)[:3]
     if recent and touched:

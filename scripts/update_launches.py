@@ -26,6 +26,8 @@ import json, os, re, sys, urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
+import ingest
+
 API = ("https://ll.thespacedevs.com/2.3.0/launches/"
        "?search=starship&ordering=-net&limit=40&mode=normal")
 DATA = os.path.join(os.path.dirname(__file__), "..", "data.json")
@@ -65,9 +67,11 @@ def nice(d, year=True):
     return f"{MN[m-1]} {dd}" + (f", {y}" if year else "")
 
 
-def pair(c):
-    names = {"B": "Booster", "S": "Ship"}
-    return " + ".join(f"{names.get(l['id'][0], '')} {l['id'][1:]}".strip() for l in c["L"])
+def sync_lead_bold(d, changes):
+    """Keep leadBold in step with the next flight. Dated wording only after a launch change."""
+    updated = ingest.lead_bold_update(d, allow_dated=bool(changes))
+    if updated:
+        d["leadBold"] = updated
 
 
 def main():
@@ -119,12 +123,7 @@ def main():
             issues.append({"title": f"Flight {n} is in Launch Library: add a card",
                            "body": f"Launch Library 2 lists **{l['name']}** (NET {l['net']}). "
                                    "`data.json` has no `Flight " + str(n) + "` card yet."})
-    if changes:
-        nxt = sorted((c for c in d["cards"] if c.get("pend") and c.get("launch")),
-                     key=lambda c: c["launch"])
-        if nxt and d.get("leadBold", "").startswith("Flight "):
-            c = nxt[0]
-            d["leadBold"] = f"{c['t']} ({pair(c)}) is next, no earlier than {nice(c['launch'], False)}."
+    sync_lead_bold(d, changes)
     # Stamp every successful check, changed or not, so the page shows when it was last refreshed.
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     d = {k: v for k, v in d.items() if k != "refreshed"}
