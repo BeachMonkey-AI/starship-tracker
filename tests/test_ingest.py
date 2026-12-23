@@ -7,6 +7,7 @@ SCRIPT = os.path.join(ROOT, "scripts", "ingest.py")
 FIX = os.path.join(HERE, "fixtures")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import ingest  # noqa: E402
+import update_launches  # noqa: E402
 
 
 class Helpers(unittest.TestCase):
@@ -52,6 +53,44 @@ class Helpers(unittest.TestCase):
         self.assertEqual(ingest.check_schema(d), [])
         d["cards"][0]["L"][0]["m"].append(["2026-13-01", "s", "x"])
         self.assertTrue(ingest.check_schema(d))
+
+    def flight_data(self, lead, f17_launch=None, f16_pending=False):
+        cards = [
+            {"t": "Flight 17", "pend": 1, "launch": f17_launch, "L": [{"id": "B24"}, {"id": "S44"}]},
+            {"t": "Flight 16", "launch": "2026-12-21", "L": [{"id": "B23"}, {"id": "S43"}]},
+            {"t": "Flight 15", "launch": "2026-11-13", "L": [{"id": "B18"}, {"id": "S37"}]},
+        ]
+        if f16_pending:
+            cards[1]["pend"] = 1
+        return {"leadBold": lead, "cards": cards}
+
+    def test_lead_bold_names_undated_next_after_a_flown_flight(self):
+        lead = "Flight 16 (Booster 23 + Ship 43) is next, no earlier than Dec 21."
+        d = self.flight_data(lead)
+        self.assertEqual(ingest.lead_bold_update(d), "Flight 17 is next, date TBD.")
+        update_launches.sync_lead_bold(d, [])
+        self.assertEqual(d["leadBold"], "Flight 17 is next, date TBD.")
+
+    def test_lead_bold_keeps_dated_wording_and_skips_it_without_changes(self):
+        lead = "Flight 16 (Booster 23 + Ship 43) is next, no earlier than Dec 21."
+        d = self.flight_data(lead, f17_launch="2027-01-15")
+        self.assertEqual(
+            ingest.lead_bold_update(d),
+            "Flight 17 (Booster 24 + Ship 44) is next, no earlier than Jan 15.")
+        update_launches.sync_lead_bold(d, [])
+        self.assertEqual(d["leadBold"], lead)
+        update_launches.sync_lead_bold(d, ["Flight 17 NET TBD -> 2027-01-15"])
+        self.assertEqual(d["leadBold"], "Flight 17 (Booster 24 + Ship 44) is next, no earlier than Jan 15.")
+
+    def test_lead_bold_stays_when_it_already_names_a_later_flight(self):
+        d = self.flight_data("Flight 17 is next, date TBD.")
+        self.assertIsNone(ingest.lead_bold_update(d))
+        # Flight 16 has not flown, and it is the next flight, with no date yet.
+        d = self.flight_data("Flight 16 is next, no earlier than Dec 21.", f16_pending=True)
+        d["cards"][1]["launch"] = None
+        self.assertIsNone(ingest.lead_bold_update(d))
+        d = self.flight_data("Stacking continues.")
+        self.assertIsNone(ingest.lead_bold_update(d))
 
 
 class Run(unittest.TestCase):
@@ -107,8 +146,24 @@ class Run(unittest.TestCase):
         self.assertTrue(f16["note"].startswith("Latest: "))
         self.assertEqual(self.card(d, "Flight 17")["st"], "Booster 24 in Florida")
         self.assertIn("no earlier than Dec 20", d["leadBold"])
+        self.assertIn("Booster 23 + Ship 43", d["leadBold"])
         self.assertEqual(d["asOf"], "2026-12-12")
         self.assertEqual(ingest.check_schema(d), [])
+
+    def test_flown_flight_with_undated_next_updates_lead(self):
+        p = os.path.join(self.tmp, "data.json")
+        d = json.load(open(p))
+        c = self.card(d, "Flight 16")
+        c.pop("pend", None)
+        c.pop("net", None)
+        c["launch"] = "2026-12-21"
+        c["st"] = "Booster caught, ship caught"
+        d["leadBold"] = "Flight 16 (Booster 23 + Ship 43) is next, no earlier than Dec 21."
+        json.dump(d, open(p, "w"))
+        r, d = self.run_ingest()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(d["leadBold"], "Flight 17 is next, date TBD.")
+        self.assertIsNone(self.card(d, "Flight 17").get("launch"))
 
     def test_second_run_changes_nothing(self):
         self.run_ingest()
