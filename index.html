@@ -175,10 +175,10 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <div class="list">
 <div class="ruler row"><span class="vid">Days</span><div class="trk" id="rul"></div></div>
 <div id="cards"></div>
-<details class="howd"><summary>How to read it</summary><p class="how">Each line starts when the first section was stacked and is drawn to scale in days. Newest first. Hover or tap any dot or bar for the milestone or the duration.</p></details>
+<details class="howd"><summary>How to read it</summary><p class="how">Each line starts when the first section was stacked and is drawn to scale in days. A vehicle with no stacking-start date starts at full stack and is left out of the fastest and slowest build records. Newest first. Hover or tap any dot or bar for the milestone or the duration.</p></details>
 </div>
 <footer class="src">
-<p><b>Where the data comes from.</b> Twice a day an automatic update adds build milestones, launch dates, pairings and outcomes from <a href="https://starshipdesk.com/">Starship Desk</a>, an open ledger of sourced community tracking (only claims it marks confirmed), and launch dates from <a href="https://thespacedevs.com/llapi">Launch Library 2</a>. A scanning agent adds events Starship Desk doesn’t have yet, but only when its quotes are found word for word at two independent sources or one official one. Earlier history was compiled by hand from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Milestones last checked <span id="asof">Dec 5, 2026</span>. Dates are local: Central time at Starbase, Eastern in Florida. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight.</p>
+<p><b>Where the data comes from.</b> Twice a day an automatic update adds build milestones, launch dates, pairings and outcomes from <a href="https://starshipdesk.com/">Starship Desk</a>, an open ledger of sourced community tracking (only claims it marks confirmed), and launch dates from <a href="https://thespacedevs.com/llapi">Launch Library 2</a>. A scanning agent adds events Starship Desk doesn’t have yet, but only when its quotes are found word for word at two independent sources or one official one. Earlier history was compiled by hand from Starship Desk, Next Spaceflight, NASASpaceflight, Spaceflight Now, Space.com and Wikipedia. Milestones last checked <span id="asof">Dec 5, 2026</span>. Dates are local: Central time at Starbase, Eastern in Florida. Day counts run from the first section stacked in a Mega Bay, or for a reflown booster from its return to the Mega Bay after its first flight. A vehicle with no stacking-start date starts at full stack and is left out of the fastest and slowest build records.</p>
 <p id="cav"></p>
 <p>Code under the <a href="https://github.com/BeachMonkey-AI/starship-tracker/blob/main/LICENSE">MIT License</a>; data under <a href="https://github.com/BeachMonkey-AI/starship-tracker/blob/main/LICENSE-DATA.md">CC BY 4.0</a>. Not affiliated with SpaceX.</p>
 </footer>
@@ -227,9 +227,11 @@ for(const c of C){
  // Factory lineup reads newest-started first.
  if(c.t==='In the factory')c.L.sort((a,b)=>a.m[0][0]<b.m[0][0]?1:a.m[0][0]>b.m[0][0]?-1:0);
  c.start=c.L.map(l=>l.m[0][0]).sort()[0];
+ const stackFrom=c.L.filter(l=>!l.skipBuild).map(l=>l.m[0][0]).sort()[0];
  const done=c.L.some(l=>l.m.some(m=>m[1]==='l'));
  const gone=!c.launch&&c.L.flatMap(l=>l.m).find(m=>m[1]==='o');
- c.daysTxt=c.launch&&done?`${diff(c.start,c.launch)} days stacking to launch`:c.net?`${diff(c.start,TODAY)} days so far, ${diff(c.start,c.launch)} if it flies ${fmt(c.launch).replace(/, \d+$/,'')}`:gone?`${diff(c.start,gone[0])} days, stacking to ${c.endTxt||'loss'}`:`${diff(c.start,TODAY)} days so far`;
+ const toLaunch=stackFrom?`${diff(stackFrom,c.launch)} days stacking to launch`:`${diff(c.start,c.launch)} days from full stack to launch`;
+ c.daysTxt=c.launch&&done?toLaunch:c.net?`${diff(c.start,TODAY)} days so far, ${diff(c.start,c.launch)} if it flies ${fmt(c.launch).replace(/, \d+$/,'')}`:gone?`${diff(c.start,gone[0])} days, stacking to ${c.endTxt||'loss'}`:`${diff(c.start,TODAY)} days so far`;
 }
 
 // KPI tiles: where the next flight's vehicles, and the wait since the last launch,
@@ -238,7 +240,8 @@ const GT=[];
 {
  const next=C.filter(c=>c.pend&&c.launch).sort((a,b)=>a.launch<b.launch?-1:1)[0];
  // First-flight builds only: a reflown booster (B14-2) counts from its return to the bay, not a build.
- const built=k=>C.flatMap(c=>c.L).filter(l=>l.id[0]===k&&!l.id.includes('-')).flatMap(l=>{const L=l.m.find(m=>m[1]==='l');return L?[{id:l.id,d:diff(l.m[0][0],L[0])}]:[]});
+ // skipBuild lanes have no stacking-start date (fully stacked only) and stay out of the record.
+ const built=k=>C.flatMap(c=>c.L).filter(l=>l.id[0]===k&&!l.id.includes('-')&&!l.skipBuild).flatMap(l=>{const L=l.m.find(m=>m[1]==='l');return L?[{id:l.id,d:diff(l.m[0][0],L[0])}]:[]});
  const launches=C.filter(c=>c.launch&&!c.pend).map(c=>({t:c.t,d:c.launch})).sort((a,b)=>a.d<b.d?-1:1);
  const gaps=launches.slice(1).map((f,i)=>({id:`${launches[i].t.replace('Flight ','F')}→${f.t.replace('Flight ','')}`,d:diff(launches[i].d,f.d)}));
  const short=s=>fmt(s).replace(/, \d+$/,'');

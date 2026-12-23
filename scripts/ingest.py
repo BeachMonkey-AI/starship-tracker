@@ -106,7 +106,7 @@ def num(vid):
 
 def load_desk():
     if os.environ.get("DESK_FILE"):
-        return json.load(open(os.environ["DESK_FILE"]))
+        return json.load(open(os.environ["DESK_FILE"], encoding="utf-8"))
     req = urllib.request.Request(DESK_URL, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=90) as r:
         return json.load(r)

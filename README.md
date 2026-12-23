@@ -1,6 +1,6 @@
 # Starship fleet tracker
 
-A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Super Heavy booster and Ship: one card per booster + ship pairing, grouped by version and newest first, each vehicle's line drawn to scale in days from first stacking through cryo tests, static fires, launch and recovery. Hover or tap a dot for the milestone.
+A one-page infographic of SpaceX Starship V1 (Flights 1 to 6), V2 (Block 2) and V3 (Block 3): one card per booster + ship pairing, grouped by version and newest first, each vehicle's line drawn to scale in days from first stacking through cryo tests, static fires, launch and recovery. Hover or tap a dot for the milestone.
 
 ## Files
 
@@ -15,7 +15,7 @@ A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Su
 - `headline`, `leadBold`, `lead`, `caveats` – top-of-page and footer text.
 - `eras[]` – group headings: `v` (e.g. `V3`), `t` heading, `sub` subheading.
 - `cards[]` – one per pairing, newest first within each version. `v` version (matches an `eras` entry), `t` title, `when`, `st` status chip text, `sc` chip style (`act`, `c`, `s`, `x`), `note`, `launch` (date or null), `net: 1` for a planned date, `pend: 1` for not yet flown, `endTxt` for how a vehicle that never flew ended (default `loss`).
-- `cards[].L[]` – lanes (vehicles): `id` (e.g. `B23`, or `B14-2` for a reflight; the first letter picks the booster or ship icon), `stk: 1` if still stacking, and `m[]` milestones as `[date, type, label]`, plus a 4th field on outcomes.
+- `cards[].L[]` – lanes (vehicles): `id` (e.g. `B23`, or `B14-2` for a reflight; the first letter picks the booster or ship icon), `stk: 1` if still stacking, `skipBuild: 1` when the lane has no stacking-start date (it is drawn from full stack and left out of the fastest and slowest build records), and `m[]` milestones as `[date, type, label]`, plus a 4th field on outcomes.
 - Milestone types: `a` stacking, `c` cryo test, `s` static fire, `p` pad, move or other, `l` launch, `o` outcome (4th field `c` caught, `s` splashdown, `x` lost).
 
 ## Automatic updates
@@ -35,7 +35,7 @@ A one-page infographic of every SpaceX Starship V2 (Block 2) and V3 (Block 3) Su
 Safeguards:
 - `data.json` is checked against its format before it is written.
 - Dates are local: Starbase is Central time, Florida is Eastern. Starship Desk's UK times are converted.
-- A lane never gets a Starship Desk claim older than its last milestone from before the run, so hand-written history isn't back-filled.
+- A lane never gets a Starship Desk claim older than its last milestone from before the run, so hand-written history isn't back-filled. Flown cards only receive launch and outcome milestones, so the hand-entered V1 flights are not rewritten. New lanes are added only for Block 3 vehicles.
 - A claim applied once is never applied again, so a milestone you delete by hand stays deleted.
 - The run fails, after committing whatever did work, if Launch Library 2 or Starship Desk can't be read or Starship Desk's data is more than 48 hours old. It warns when there have been no new milestones for 7 days.
 
