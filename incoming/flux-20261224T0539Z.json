@@ -1,0 +1,30 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-24T05:39Z",
+  "window": {
+    "from": "2026-12-21",
+    "to": "2026-12-24"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json already plots Moved to Massey's test site on 23 Dec. Later posts still describe the rollout ahead of cryogenic proof testing. No cryo proof test is reported as having happened.",
+    "B24: Starship Desk and NASASpaceflight report that on 23 Dec Booster 24 is receiving engines in the Roberts Road Gigabay in Florida. That is already on Desk and is not a new whole-vehicle move. data.json still ends with the 20 Dec rollback to the Gigabay.",
+    "S44: Starship Desk reports Ship 44 is in Mega Bay 2, preparing for its static fire campaign. No static fire or rollout is reported as having happened. An FAA restriction cited by NASASpaceflight names no vehicle.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "B26: a LOX landing tank move is a section delivery, not a whole-vehicle event. Stacking is not complete.",
+    "S46, S47: no new whole-vehicle milestone. S47 stacking is still under way; the 20 Dec nosecone attachment is a section stack already on Desk. No new Block 3 booster or ship began stacking. Desk pages for B27, B28 and B29 return 404. S48 through S52 have no stacking record.",
+    "Flight 16 launch, catches and rollbacks of B23 and S43 are left to Starship Desk and Launch Library 2.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source.",
+    "City of Starbase beach and road page still lists Order 2026-30 closures on 22 and 23 Dec and names no vehicle.",
+    "NASASpaceflight RSS and forum returned 403 this run; NSF reporting was checked through Starship Desk, X, and the 23 Dec NSF article."
+  ]
+}
