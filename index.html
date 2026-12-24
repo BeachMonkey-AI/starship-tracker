@@ -11,10 +11,10 @@
 /* VOICE work: a fleet status board, dense and exact
    IDEA the Starbase pad board at night: steel, frost, engine flame
    PICTURE one card per booster and ship pairing, each lane a line drawn to scale in days with milestone dots
-   COLOUR night ground; steel assembly, frost cryo, flame static fire; gold caught, sea splash, red lost
+   COLOUR night ground; steel assembly, frost cryo, flame static fire; green caught, sea splash, red lost
    TYPE Barlow Condensed for serials and titles + Inter for text
    LAYOUT title and update time; Cadence: build-time finding and tiles; Assembly to launch: next flight, day ruler, cards newest first, key after the last card still to fly */
-:root{color-scheme:dark;--bg:#0a0d12;--panel:#121821;--line:#2a3444;--ink:#eef2f6;--mute:#9aa7b6;--steel:#cfd7e1;--asm:#8e9aab;--out:#3b4658;--cry:#bfe3ff;--fir:#ff6b1f;--catch:#ffc940;--splash:#1fa8cc;--lost:#ff5a5a}
+:root{color-scheme:dark;--bg:#0a0d12;--panel:#121821;--line:#2a3444;--ink:#eef2f6;--mute:#9aa7b6;--steel:#cfd7e1;--asm:#8e9aab;--out:#3b4658;--cry:#bfe3ff;--fir:#ff6b1f;--catch:#3ddc84;--splash:#1fa8cc;--lost:#ff5a5a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -129,7 +129,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .gz .pk{stroke:var(--fir);stroke-width:2}
 .gz .mk{stroke:#dfe6ee;stroke-width:1.5}
 .gz .nd{stroke:#fff;stroke-width:2.5;stroke-linecap:round}
-.gz .vl{stroke-width:.8;opacity:.75}
+.gz .vl{stroke-width:1;opacity:.85;stroke-linejoin:round;stroke-linecap:round}
 .gz text{font:600 11px Inter,sans-serif}
 .gz .se{font-weight:400;font-size:10px;fill:var(--mute)}
 .gz .gm{fill:transparent;pointer-events:all;cursor:pointer}
@@ -137,6 +137,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 .gz .gm:hover,.gz .gm.on{fill:rgba(238,242,246,.1)}
 .gz path.gm:hover,.gz path.gm.on{fill:none;stroke:rgba(238,242,246,.12)}
 .gk{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums}
+.gn{font-size:12px;line-height:1.4;color:var(--mute);margin:-8px 0 14px;text-align:center}
 .src{font-size:13px;color:var(--mute);max-width:90ch;padding:0 max(4vw,16px) 32px;margin:0 auto;max-width:1240px}
 .src p{margin:0 0 6px;max-width:90ch}.src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:600px){
@@ -169,6 +170,7 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 <p class="kick" id="h-cad">Cadence</p>
 <h2 class="sh" id="hl"></h2>
 <div class="kpis" id="kp"></div>
+<p class="gn">Gauges use a square-root scale.</p>
 </section>
 </header>
 <section class="band sec chart" aria-labelledby="h-asm">
@@ -287,10 +289,12 @@ const GT=[];
   const[ex,ey]=pt(270,RR[0]);
   g+=`<text class="se" x="${(ex+3).toFixed(1)}" y="${(ey+W/2+12).toFixed(1)}" text-anchor="middle">${Math.round(S)}</text>`;
   // Version labels: a column left of the dial below the lower-left arc ends, oldest on top,
-  // each with a thin leader to just short of its ring's start (inside the open bottom of the dial).
+  // each with a thin elbow leader to just short of its ring's start (inside the open bottom of the dial):
+  // right from the label, then straight up. Inner rings start further right, so a lower label's elbow
+  // sits further right and runs below the labels above it; the elbows nest and never cross.
   const[sx,sy]=pt(0,RR[0]),LX=sx-13;let H=186;
   vs.forEach((x,i)=>{const ly=sy+W/2+10+11*i,[tx,ty]=pt(-3,RR[i]);H=Math.max(H,ly+4);
-   g+=`<line class="vl" stroke="${x.c}" x1="${(LX+3).toFixed(1)}" y1="${(ly-3.5).toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`+
+   g+=`<path class="vl" stroke="${x.c}" d="M${(LX+3).toFixed(1)} ${(ly-3.5).toFixed(1)}H${tx.toFixed(1)}V${(ty+1.5).toFixed(1)}"/>`+
     `<text style="fill:${x.c}" x="${LX.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="end">${x.v}</text>`});
   // Hover and tap targets, read by the shared #tip: one per version band, then the current value on top.
   const tipV=x=>`<p><b>${x.v} · ${rng(x)} ${unit}</b></p><p><i>Fastest ${x.lo.id}, ${x.lo.d} ${unit}</i></p>`+(x.hi.d!==x.lo.d?`<p><i>Slowest ${x.hi.id}, ${x.hi.d} ${unit}</i></p>`:'');
@@ -391,7 +395,8 @@ function lane(el){
 }
 function ruler(){
  const el=document.getElementById('rul'),W=el.clientWidth;if(!W)return;
- const step=W<420?60:30;let h=`<span class="rl first" style="left:0">0</span>`;
+ // Narrow rulers take the smallest step that keeps labels at least 34px apart, so "360" and "420" don't run together.
+ const step=W<420?[60,120,180,240,360].find(s=>s*W/SPAN>=34)||480:30;let h=`<span class="rl first" style="left:0">0</span>`;
  for(let d=step;d<SPAN;d+=step){const lx=d*W/SPAN;if(W-lx<24)break;h+=`<span class="rl" style="left:${lx.toFixed(1)}px">${d}${d+step>=SPAN||W-(d+step)*W/SPAN<40?' d':''}</span>`}
  el.innerHTML=h;
 }
