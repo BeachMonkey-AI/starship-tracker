@@ -121,25 +121,22 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 /* Cadence gauges: a 270-degree dial per tile, 0 at lower left, clockwise */
 .gw{position:relative;max-width:250px;margin:0 auto}
 .gw svg{display:block;width:100%;height:auto;overflow:visible}
-.gw .kv{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.gw .kv{position:absolute;left:50%;top:49.5%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
 .gz path{fill:none}
-.gz .tr{stroke:#1b2330;stroke-width:14}
-.gz .rg{stroke:var(--out);stroke-width:14}
-.gz .fl{stroke:var(--fir);stroke-width:8}
-.gz .pz{stroke:var(--fir);stroke-width:3;stroke-dasharray:5 4}
-.gz .tk{stroke:var(--line);stroke-width:1.5}
-.gz .mk{stroke:var(--steel);stroke-width:2}
-.gz .nd{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
-.gz .pm{fill:var(--panel);stroke:var(--fir);stroke-width:2;stroke-dasharray:3 2}
-.gz text{font:600 12px Inter,sans-serif;fill:var(--steel)}
-.gz text.p{fill:var(--fir)}
-.gz .ld{stroke:var(--steel);stroke-width:1;opacity:.8}
-.gz .ld.p{stroke:var(--fir)}
+.gz .tr{stroke:#1b2330}
+.gz .fl{stroke:#ffd2b0}
+.gz .pz{stroke:#ffd2b0;stroke-width:2;stroke-dasharray:4 3}
+.gz .pk{stroke:var(--fir);stroke-width:2}
+.gz .mk{stroke:#dfe6ee;stroke-width:1.5}
+.gz .nd{stroke:#fff;stroke-width:2.5;stroke-linecap:round}
+.gz .vl{stroke-width:.8;opacity:.75}
+.gz text{font:600 11px Inter,sans-serif}
+.gz .se{font-weight:400;font-size:10px;fill:var(--mute)}
 .gz .gm{fill:transparent;pointer-events:all;cursor:pointer}
+.gz path.gm{fill:none;stroke:transparent}
 .gz .gm:hover,.gz .gm.on{fill:rgba(238,242,246,.1)}
-.gk{display:flex;justify-content:space-between;gap:10px;margin:6px 0 0;font-size:12px;line-height:1.3;color:var(--mute);text-align:left}
-.gk span:last-child{text-align:right}
-.gk b{color:var(--ink);font-weight:600}
+.gz path.gm:hover,.gz path.gm.on{fill:none;stroke:rgba(238,242,246,.12)}
+.gk{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums}
 .src{font-size:13px;color:var(--mute);max-width:90ch;padding:0 max(4vw,16px) 32px;margin:0 auto;max-width:1240px}
 .src p{margin:0 0 6px;max-width:90ch}.src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:600px){
@@ -253,49 +250,58 @@ const GT=[];
  })[0];
  // First-flight builds only: a reflown booster (B14-2) counts from its return to the bay, not a build.
  // skipBuild lanes have no stacking-start date (fully stacked only) and stay out of the record.
- const built=k=>C.flatMap(c=>c.L).filter(l=>l.id[0]===k&&!l.id.includes('-')&&!l.skipBuild).flatMap(l=>{const L=l.m.find(m=>m[1]==='l');return L?[{id:l.id,d:diff(l.m[0][0],L[0])}]:[]});
- const launches=C.filter(c=>c.launch&&!c.pend).map(c=>({t:c.t,d:c.launch})).sort((a,b)=>a.d<b.d?-1:1);
- const gaps=launches.slice(1).map((f,i)=>({id:`${launches[i].t.replace('Flight ','F')}→${f.t.replace('Flight ','')}`,d:diff(launches[i].d,f.d)}));
+ // Each record carries its card's version ("v"), so every gauge can draw one ring per version.
+ const built=k=>C.flatMap(c=>c.L.map(l=>[c,l])).filter(([,l])=>l.id[0]===k&&!l.id.includes('-')&&!l.skipBuild).flatMap(([c,l])=>{const L=l.m.find(m=>m[1]==='l');return L?[{id:l.id,v:c.v,d:diff(l.m[0][0],L[0])}]:[]});
+ const launches=C.filter(c=>c.launch&&!c.pend).map(c=>({t:c.t,v:c.v,d:c.launch})).sort((a,b)=>a.d<b.d?-1:1);
+ // A gap between two launches belongs to the version of the later flight (F6→7 is V2, F11→12 is V3).
+ const gaps=launches.slice(1).map((f,i)=>({id:`${launches[i].t.replace('Flight ','F')}→${f.t.replace('Flight ','')}`,v:f.v,d:diff(launches[i].d,f.d)}));
  const short=s=>fmt(s).replace(/, \d+$/,'');
+ // Version colours by number: V1 violet, V2 teal, V3 orange, then extras for later versions.
+ const VC=['#8d7cc3','#4f9fb8','#ff8a3d','#d9719f','#7fbf6a','#c9b458'];
+ const vn=v=>parseInt(String(v||'').replace(/\D/g,''),10)||0;
+ const vcol=v=>VC[Math.max(0,vn(v)-1)%VC.length];
  const tile=(label,rec,cur,proj,curTxt,projTxt,unit)=>{
   if(!rec.length||cur==null)return '';
-  const lo=rec.reduce((a,b)=>b.d<a.d?b:a),hi=rec.reduce((a,b)=>b.d>a.d?b:a);
-  const S=Math.max(hi.d,cur,proj||0)*1.04;
-  const sum=`${label}: ${curTxt.replace(/<[^>]+>/g,'')}. Fastest ${lo.d} days (${lo.id}), slowest ${hi.d} days (${hi.id}).`;
-  // Dial: 270 degrees from lower left (0 days) clockwise to lower right (S days).
-  const X=120,Y=106,R=78,deg=v=>270*Math.min(v,S)/S,pt=(d,r)=>{const a=(135+d)*Math.PI/180;return[X+r*Math.cos(a),Y+r*Math.sin(a)]};
+  // One ring per version, oldest outside: each version's fastest and slowest record.
+  const by={};rec.forEach(r=>{const k=r.v||'?';(by[k]=by[k]||[]).push(r)});
+  const vs=Object.keys(by).sort((a,b)=>vn(a)-vn(b)).map(v=>{const rs=by[v];return{v,c:vcol(v),lo:rs.reduce((a,b)=>b.d<a.d?b:a),hi:rs.reduce((a,b)=>b.d>a.d?b:a)}});
+  const S=Math.max(...vs.map(x=>x.hi.d),cur,proj||0)*1.04;
+  const rng=x=>x.lo.d===x.hi.d?`${x.lo.d}`:`${x.lo.d}–${x.hi.d}`;
+  const sum=`${label}: ${curTxt.replace(/<[^>]+>/g,'')}. `+vs.map(x=>`${x.v} fastest ${x.lo.d} ${unit} (${x.lo.id}), slowest ${x.hi.d} ${unit} (${x.hi.id})`).join('; ')+'.';
+  // Dial: 270 degrees from lower left (0) clockwise to lower right (S), on a square-root scale shared by all rings.
+  const X=120,Y=92,n=vs.length,ST=n>1?Math.min(13,26/(n-1)):13,W=Math.min(8,ST*.62),RR=vs.map((x,i)=>86-ST*i),RI=RR[n-1];
+  const deg=v=>270*Math.sqrt(Math.max(0,Math.min(v,S))/S),pt=(d,r)=>{const a=(135+d)*Math.PI/180;return[X+r*Math.cos(a),Y+r*Math.sin(a)]};
   const f=p=>p.map(n=>n.toFixed(1)).join(' ');
-  const arc=(a,b,cls)=>b<=a?'':`<path class="${cls}" d="M${f(pt(deg(a),R))}A${R} ${R} 0 ${deg(b)-deg(a)>180?1:0} 1 ${f(pt(deg(b),R))}"/>`;
+  const arcD=(r,d1,d2)=>`M${f(pt(d1,r))}A${r} ${r} 0 ${d2-d1>180?1:0} 1 ${f(pt(d2,r))}`;
+  const arc=(r,a,b,cls,at='')=>b<=a?'':`<path class="${cls}" stroke-width="${W.toFixed(1)}"${at} d="${arcD(r,deg(a),deg(b))}"/>`;
   const ln=(v,r1,r2,cls)=>{const[a,b]=pt(deg(v),r1),[c,d]=pt(deg(v),r2);return `<line class="${cls}" x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}"/>`};
-  const step=[5,10,20,25,50,100,200].find(s=>S/s<=12)||500;
-  let g=arc(0,S,'tr')+arc(lo.d,hi.d,'rg');
-  for(let v=0;v<S;v+=step)g+=ln(v,R-18,R-12,'tk');
-  g+=arc(0,cur,'fl')+(proj>cur?arc(cur,proj,'pz'):'')+ln(lo.d,R-9,R+11,'mk')+ln(hi.d,R-9,R+11,'mk');
-  if(proj>cur){const[a,b]=pt(deg(proj),R);g+=`<circle class="pm" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5.5"/>`}
-  g+=ln(cur,R-17,R+10,'nd');
-  // Number labels outside the dial for fastest, slowest and projected. Each starts at its own marker's
-  // angle; labels whose boxes would overlap are spread apart along the ring until they clear, and a
-  // moved label gets a thin leader line back to its marker.
-  const lb=[{v:lo.d,c:''},...(hi.d!==lo.d?[{v:hi.d,c:''}]:[]),...(proj>cur?[{v:proj,c:'p'}]:[])].sort((a,b)=>a.v-b.v);
-  const LR=R+24,anc=a=>{const c=Math.cos((135+a)*Math.PI/180);return c>.35?'start':c<-.35?'end':'middle'};
-  const box=l=>{const[x,y]=pt(l.a,LR),w=String(l.v).length*7.4+1,t=anc(l.a),x0=t==='start'?x:t==='end'?x-w:x-w/2;return[x0,y-7,x0+w,y+7]};
-  const hits=(p,q)=>{const a=box(p),b=box(q),m=4;return a[0]<b[2]+m&&b[0]<a[2]+m&&a[1]<b[3]+m&&b[1]<a[3]+m};
-  lb.forEach(l=>{l.t=l.a=deg(l.v)});
-  for(let k=0;k<400;k++){let moved=false;
-   for(let i=1;i<lb.length;i++)if(hits(lb[i-1],lb[i])){lb[i-1].a-=.5;lb[i].a+=.5;moved=true}
-   if(!moved)break}
-  for(const l of lb){const[a,b]=pt(l.a,LR);
-   if(Math.abs(l.a-l.t)>1.5){const[x1,y1]=pt(l.t,l.c?R+8:R+12),[x2,y2]=pt(l.a,R+16);
-    g+=`<line class="ld${l.c?' p':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}
-   g+=`<text${l.c?` class="${l.c}"`:''} x="${a.toFixed(1)}" y="${b.toFixed(1)}" dy=".35em" text-anchor="${anc(l.a)}">${l.v}</text>`}
-  // Hover and tap targets, read by the shared #tip.
-  const hit=(v,html)=>{const[a,b]=pt(deg(v),R);return `<circle class="gm" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="13" data-g="${GT.push(html)-1}"/>`};
-  g+=hit(lo.d,`<p><b>Fastest · ${lo.d} days</b></p><p><i>${lo.id}</i></p>`)+(hi.d!==lo.d?hit(hi.d,`<p><b>Slowest · ${hi.d} days</b></p><p><i>${hi.id}</i></p>`):'')+
-   (proj>cur?hit(proj,`<p><b>${proj} days</b> · ${projTxt}</p><p><i>Projected, planned dates are no earlier than</i></p>`):'')+
-   hit(cur,`<p><b>${cur} days</b> · ${curTxt}</p>`);
-  return `<section class="kp"><p class="kl">${label}</p><div class="gw"><svg class="gz" viewBox="0 0 240 186" role="img" aria-label="${sum.replace(/"/g,'&quot;')}">${g}</svg><p class="kv">${cur}<small>${unit}</small></p></div>`+
+  let g='',tk='';
+  vs.forEach((x,i)=>{const r=RR[i];
+   g+=arc(r,0,S,'tr')+arc(r,x.lo.d,x.hi.d,'rg',` stroke="${x.c}"`);
+   tk+=ln(x.lo.d,r-W/2-1.5,r+W/2+1.5,'mk')+(x.hi.d!==x.lo.d?ln(x.hi.d,r-W/2-1.5,r+W/2+1.5,'mk'):'')});
+  // Current value: a pale arc on the inner (current version) ring; a planned launch adds a dashed line to it.
+  g+=arc(RI,0,cur,'fl')+tk;
+  if(proj>cur)g+=`<path class="pz" d="${arcD(RI,deg(cur),deg(proj))}"/>`+ln(proj,RI-W/2-1.5,RI+W/2+1.5,'pk');
+  g+=ln(cur,RI-W/2-2.5,RI+W/2+2.5,'nd');
+  // Scale end under the outer ring's lower-right end.
+  const[ex,ey]=pt(270,RR[0]);
+  g+=`<text class="se" x="${(ex+3).toFixed(1)}" y="${(ey+W/2+12).toFixed(1)}" text-anchor="middle">${Math.round(S)}</text>`;
+  // Version labels: a column left of the dial below the lower-left arc ends, oldest on top,
+  // each with a thin leader to just short of its ring's start (inside the open bottom of the dial).
+  const[sx,sy]=pt(0,RR[0]),LX=sx-13;let H=186;
+  vs.forEach((x,i)=>{const ly=sy+W/2+10+11*i,[tx,ty]=pt(-3,RR[i]);H=Math.max(H,ly+4);
+   g+=`<line class="vl" stroke="${x.c}" x1="${(LX+3).toFixed(1)}" y1="${(ly-3.5).toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`+
+    `<text style="fill:${x.c}" x="${LX.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="end">${x.v}</text>`});
+  // Hover and tap targets, read by the shared #tip: one per version band, then the current value on top.
+  const tipV=x=>`<p><b>${x.v} · ${rng(x)} ${unit}</b></p><p><i>Fastest ${x.lo.id}, ${x.lo.d} ${unit}</i></p>`+(x.hi.d!==x.lo.d?`<p><i>Slowest ${x.hi.id}, ${x.hi.d} ${unit}</i></p>`:'');
+  const dot=(v,r,rad,html)=>{const[a,b]=pt(deg(v),r);return `<circle class="gm" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${rad}" data-g="${GT.push(html)-1}"/>`};
+  vs.forEach((x,i)=>{const d1=Math.max(0,deg(x.lo.d)-3),d2=Math.min(270,deg(x.hi.d)+3);
+   g+=`<path class="gm" stroke-width="${ST.toFixed(1)}" d="${arcD(RR[i],d1,d2)}" data-g="${GT.push(tipV(x))-1}"/>`});
+  g+=(proj>cur?dot(proj,RI,8,`<p><b>${proj} ${unit}</b> · ${projTxt}</p><p><i>Projected, planned dates are no earlier than</i></p>`):'')+
+   dot(cur,RI,9,`<p><b>${cur} ${unit}</b> · ${curTxt}</p>`);
+  return `<section class="kp"><p class="kl">${label}</p><div class="gw"><svg class="gz" viewBox="0 0 240 ${Math.ceil(H)}" role="img" aria-label="${sum.replace(/"/g,'&quot;')}">${g}</svg><p class="kv" style="top:${(Y/Math.ceil(H)*100).toFixed(1)}%">${cur}<small>${unit}</small></p></div>`+
    `<p class="ks">${curTxt}${projTxt?` · ${projTxt}`:''}</p>`+
-   `<div class="gk" aria-hidden="true"><span>Fastest <b>${lo.d}</b> ${lo.id}</span><span>Slowest <b>${hi.d}</b> ${hi.id}</span></div></section>`;
+   `<div class="gk" aria-hidden="true">${vs.map(x=>`<span style="color:${x.c}">${x.v} ${rng(x)}</span>`).join('')}</div></section>`;
  };
  const veh=(k,name)=>{
   const l=next&&next.L.find(l=>l.id[0]===k);if(!l)return '';
