@@ -1,0 +1,29 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-25T1739Z",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-25"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json already plots Moved to Massey's test site on 23 Dec. Starship Desk still lists Massey's, latest location record 23 Dec, and no cryo proof test. Desk pages are still marked updated 24 Dec 2026, 11:16 CST. No post since the last scan reports a cryo proof test as having happened. @5thv3superheavy on 24 Dec said there was still no activity at the tank farm.",
+    "B24: Starship Desk still lists the Roberts Road Gigabay in Florida, latest location record 23 Dec, receiving engines. NASASpaceflight's 23 Dec article says Booster 24 is in the Roberts Road Gigabay receiving engines after the 18 Dec tanking test, and is expected to roll back out for a static fire in mid-January. No newer whole-vehicle move.",
+    "S44: Starship Desk still lists Mega Bay 2, latest location record 23 Dec, preparing for its static fire campaign. The FAA flight restriction NASASpaceflight reads as a possible Ship 44 static fire window, 28 Dec to 7 Jan, names no vehicle. No static fire or rollout is reported as having happened.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "B26: the 23 Dec LOX landing tank move out of Starfactory is a section delivery already on Desk, not a whole-vehicle event. Stacking is not complete.",
+    "S46, S47: no new whole-vehicle milestone. S47 stacking is still under way; the 20 Dec nosecone attachment is a section stack already on Desk. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404. S48, S49 and S50 have no stacking record.",
+    "Flight 17 schedule: posts since the last scan repeat the 24 Dec FAA CADENA deck listing Starlink Group 30-1 at NET 27 Jan 2027. Starship Desk already records that deck, and launch scheduling is left to Starship Desk. Not reported.",
+    "City of Starbase beach and road page: beach open, no road delays, no public notices at this time. Previous orders list December 24, 2026 as the link date for Mayor's Order No. 2026-30, which closes the beach and Highway 4 on 22 and 23 Dec and names no vehicle. City offices are closed 21-25 Dec.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The 13 Dec S47 stacking report was ignored because the vehicle had no lane; S47 now has a lane dated 13 Dec."
+  ]
+}
