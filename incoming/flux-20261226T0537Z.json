@@ -1,0 +1,30 @@
+{
+  "agent": "flux",
+  "generated_at": "20261226T0537Z",
+  "window": {
+    "from": "2026-12-23",
+    "to": "2026-12-26"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json already plots Moved to Massey's test site on 23 Dec. Starship Desk still lists Massey's, latest location record 23 Dec, and no cryo proof test. Desk pages are still marked updated 24 Dec 2026, 11:16 CST. A 26 Dec reply from @JRPearson1959 says booster 25 is finishing up cryo testing within the next day or two, which is a forecast, not a report that a cryo proof test happened. No post since the last scan reports a B25 cryo proof test as having happened.",
+    "B24: Starship Desk still lists the Roberts Road Gigabay in Florida, latest location record 23 Dec, receiving engines. No newer whole-vehicle move.",
+    "S44: Starship Desk still lists Mega Bay 2, latest location record 23 Dec, preparing for its static fire campaign. No static fire or rollout is reported as having happened.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "B26: the 23 Dec LOX landing tank move out of Starfactory is a section delivery already on Desk, not a whole-vehicle event. Stacking is not complete.",
+    "S46, S47: no new whole-vehicle milestone. S47 stacking is still under way; the 20 Dec nosecone attachment is a section stack already on Desk. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404. S48, S49 and S50 have no stacking record.",
+    "Flight 17 schedule: posts since the last scan repeat the 24 Dec FAA CADENA deck listing Starlink Group 30-1 at NET 27 Jan 2027. Starship Desk already records that deck, and launch scheduling is left to Starship Desk. Not reported.",
+    "City of Starbase beach and road page: beach open, no road delays, no public notices at this time. Previous orders still list December 24, 2026 as the newest link, Mayor's Order No. 2026-30. City offices are closed 21-25 Dec.",
+    "Christmas Day observer posts are about Booster 22 debris recovery and Flight 16 retrospectives, not unflown-vehicle milestones.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The 13 Dec S47 stacking report was ignored because the vehicle had no lane; S47 now has a lane dated 13 Dec."
+  ]
+}
