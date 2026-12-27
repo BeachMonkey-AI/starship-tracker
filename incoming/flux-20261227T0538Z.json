@@ -1,0 +1,30 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-27T05:38Z",
+  "window": {
+    "from": "2026-12-24",
+    "to": "2026-12-27"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json already plots Moved to Massey's test site on 23 Dec. Starship Desk still lists Massey's, latest location record 23 Dec, and no cryo proof test. Desk pages are marked updated 26 Dec 2026, 17:03 CST. A 27 Dec reply from @INiallAnderson says \"B25 is yet to cryo\". The 26 Dec @highfreqhertz post about Booster 25 \"entering cryo proofing\" was already reviewed last scan and does not say a cryo proof test happened. No source reports a B25 cryo proof test as having happened.",
+    "B24: Starship Desk still lists Gigabay (Florida), latest location record 23 Dec, receiving engines. A 27 Dec post from @investuskr says Booster 24 arrives at LC-39A, which repeats the 17 Dec rollout already plotted; Desk and data.json still have the 20 Dec rollback to the Gigabay. No newer whole-vehicle move.",
+    "S44: Starship Desk still lists Mega Bay 2, latest location record 23 Dec, preparing for its static fire campaign. Posts since the last scan say the barge You'll Thank Me Later left Port Canaveral for Texas to pick up Ship 44. That is a barge movement, not a whole-vehicle move of Ship 44, and Starship Desk already records the barge outbound on 26 Dec. No static fire or rollout of Ship 44 is reported as having happened.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "B26: the 23 Dec LOX landing tank move out of Starfactory is a section delivery already on Desk, not a whole-vehicle event. Stacking is not complete.",
+    "S46, S47: no new whole-vehicle milestone. S47 stacking is still under way. No new Block 3 booster or ship began stacking. Desk pages for B27, B28 and B29 return 404. The stacking page lists S48 through S52 among vehicles with no first section claim.",
+    "Flight 17 schedule: posts since the last scan repeat the FAA CADENA deck listing Starlink Group 30-1 at NET 27 Jan 2027. Starship Desk already records that deck, and launch scheduling is left to Starship Desk. Not reported.",
+    "City of Starbase beach and road page: beach open, no road delays, no public notices at this time. Previous orders still list December 24, 2026 as the newest link. City offices are closed 21-25 Dec and reopen 28 Dec.",
+    "Starship Desk's newest feed items are Booster 22 grid-fin recovery and the barge You'll Thank Me Later outbound to Starbase. Neither is an unflown-vehicle milestone.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The 13 Dec S47 stacking report was ignored because the vehicle had no lane; S47 now has a lane dated 13 Dec."
+  ]
+}
