@@ -1,0 +1,30 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-27T17:34Z",
+  "window": {
+    "from": "2026-12-24",
+    "to": "2026-12-27"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json still plots Moved to Massey's test site on 23 Dec. Starship Desk page is unchanged since the morning scan, still Massey's, latest location record 23 Dec, no cryo proof test, updated 26 Dec 2026, 17:03 CST. No source since the morning scan reports a B25 cryo proof test as having happened.",
+    "B24: Starship Desk still lists Gigabay (Florida), latest location record 23 Dec, receiving engines. Posts since the morning scan repeat that location and a planned mid-January static fire. No newer whole-vehicle move.",
+    "S44: Starship Desk still lists Mega Bay 2, latest location record 23 Dec, preparing for its static fire campaign. Posts since the morning scan say the barge You'll Thank Me Later is headed to Starbase for Ship 44, and one post says a possible static-fire window opens 28 Dec. Those are a barge movement and a planned window, not a whole-vehicle move or a static fire that happened.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "B26: stacking is not complete. The 23 Dec LOX landing tank move is a section delivery already on Desk.",
+    "S46, S47: no new whole-vehicle milestone. S47 stacking is still under way. No new Block 3 booster or ship began stacking. Desk pages for B27 and B28 return 404. The stacking page still lists S48 through S52 among vehicles with no first section claim.",
+    "Flight 17 schedule: posts repeat the FAA CADENA planning date of NET 27 Jan 2027. Starship Desk already records that deck, and launch scheduling is left to Starship Desk. Not reported.",
+    "City of Starbase beach and road page: Boca Chica Beach is open, no road delay, no public notices at this time. Previous orders still list December 24, 2026 as the newest link.",
+    "Starship Desk vehicle pages, stacking, pipeline, tests, Massey's and the weekly page are unchanged since the morning scan. The newest Desk feed item is still the 26 Dec Booster 22 grid-fin recovery.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The newest report, flux-20261227T0538Z.report.json, has an empty events list."
+  ]
+}
