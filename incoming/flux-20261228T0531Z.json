@@ -1,0 +1,30 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-28T05:31Z",
+  "window": {
+    "from": "2026-12-25",
+    "to": "2026-12-28"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json still plots Moved to Massey's test site on 23 Dec. Starship Desk still lists Massey's, latest location record 23 Dec, no test recorded, updated 27 Dec 2026, 17:03 CST. Posts since the last scan do not report a B25 cryo proof test as having happened. One 27 Dec reply says B25 is yet to cryo.",
+    "B24: Starship Desk still lists Gigabay (Florida), latest location record 23 Dec, receiving engines. Two 28 Dec posts say Booster 24 is rolling past the VAB en route to the Gigabay, but both reuse NASASpaceflight video posted 13 Dec 2026 (https://x.com/NASASpaceflight/status/2132119349859164324). Not a new move.",
+    "S44: Starship Desk still lists Mega Bay 2, latest location record 23 Dec. Posts since the last scan repeat that the barge You'll Thank Me Later is headed to Texas for Ship 44, and that a possible static-fire window opens 28 Dec. Those are a barge movement and a planned window, not a whole-vehicle move or a static fire that happened.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "B26: stacking is not complete. Desk still lists Mega Bay 1, latest location record 4 Dec. The 23 Dec LOX landing tank move is a section delivery already on Desk.",
+    "S46, S47: no new whole-vehicle milestone. S47 stacking is still under way. Desk stacking page still lists S48 through S52 among vehicles with no first section claim. A 27 Dec post says what the author believes to be the S48 nosecone was stacked onto a payload section; the identification is hedged, it is one source, and Desk has no first-section claim. Not reported.",
+    "Flight 17 schedule: posts repeat the FAA CADENA planning date of NET 27 Jan 2027. Starship Desk already records that deck, and launch scheduling is left to Starship Desk. Not reported.",
+    "City of Starbase beach and road page is unchanged: Boca Chica Beach is open, no road delay, no public notices at this time. Previous orders still list December 24, 2026 as the newest link.",
+    "Starship Desk updated 27 Dec 2026, 17:03 CST. The one new claim is Pad 1 flame-diverter and launch-mount work at the Sanchez site as of 23 Dec, not an unflown-vehicle milestone. FAA Starship page is unchanged, last updated 9 Dec 2026.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The newest report, flux-20261227T1734Z.report.json, has an empty events list."
+  ]
+}
