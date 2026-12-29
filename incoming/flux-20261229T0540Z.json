@@ -1,0 +1,30 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-29T05:40Z",
+  "window": {
+    "from": "2026-12-26",
+    "to": "2026-12-29"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json still plots Moved to Massey's test site on 23 Dec. Starship Desk still lists Massey's, latest location record 23 Dec, no cryo recorded, updated 28 Dec 2026, 18:53 CST. The 28 Dec RGV Aerial Photography post, \"Booster 25 is at Massey's ahead of cryogenic proof testing\", is location already plotted, and the cryo test is still ahead, not happened.",
+    "B24: Starship Desk still lists Gigabay (Florida), latest location record 23 Dec, receiving engines, updated 28 Dec 2026, 18:53 CST. No new whole-vehicle move.",
+    "S44: Starship Desk still lists Mega Bay 2, latest location record 23 Dec. The possible Massey's static-fire window of 28 Dec 2026 to 7 Jan 2027 is still a planned window; Desk says the FAA notice names no vehicle or test. Posts since the last scan repeat that window and the barge You'll Thank Me Later heading to Texas. No static fire or whole-vehicle move that happened.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "B26: stacking is not complete. Desk still lists Mega Bay 1, latest location record 4 Dec.",
+    "S46, S47: no new whole-vehicle milestone. S47 stacking is still under way. Desk stacking page still lists S48 through S52 among vehicles with no first-section claim. The 27 Dec post that says what the author believes to be the S48 nosecone was stacked onto a payload section remains hedged, one source, and Desk has no first-section claim. Not reported.",
+    "Flight 17 schedule: posts repeat the FAA CADENA planning date of NET 27 Jan 2027. Starship Desk already records that deck, and launch scheduling is left to Starship Desk. Not reported.",
+    "City of Starbase beach and road page: Boca Chica Beach is open, no road delay, no public notices at this time. Previous orders still list December 24, 2026 as the newest link. A banner says City of Starbase offices will be closed Friday, January 1, 2027, for New Year's Day.",
+    "Starship Desk updated 28 Dec 2026, 18:53 CST. New claims since the previous scan are McGregor Raptor stand firings and a US Army Corps notice for Starbase Louisiana, plus continued scrapping of the S43.1 test article. None is an unflown-vehicle milestone. FAA Starship page is unchanged, last updated 9 Dec 2026.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The newest report, flux-20261228T1735Z.report.json, has an empty events list."
+  ]
+}
