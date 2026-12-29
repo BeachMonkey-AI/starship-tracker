@@ -1,0 +1,32 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-29T17:40Z",
+  "window": {
+    "from": "2026-12-26",
+    "to": "2026-12-29"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json still plots Moved to Massey's test site on 23 Dec. Starship Desk still lists Massey's, latest location record 23 Dec, no cryo recorded, updated 29 Dec 2026, 11:14 CST. The 28 Dec RGV Aerial Photography post, \"Booster 25 is at Massey's ahead of cryogenic proof testing\", is location already plotted, and the cryo test is still ahead, not happened.",
+    "B24: Starship Desk still lists receiving engines in the Florida Gigabay. Posts on 29 Dec repeat the 20 Dec rollback after the LC-39A propellant loading. No new whole-vehicle move.",
+    "S44: Starship Desk still lists Mega Bay 2, latest location record 23 Dec. The possible Massey's static-fire window of 28 Dec 2026 to 7 Jan 2027 is still a planned window; Desk says the FAA notice names no vehicle or test. Posts since the last scan repeat that window and the barge You'll Thank Me Later heading back to Starbase to pick up Ship 44. No static fire or whole-vehicle move that happened.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "S46: Desk still lists Mega Bay 2, latest location record 13 Dec. No newer whole-vehicle milestone.",
+    "B26: stacking is not complete. Desk lists Booster 26 AX:2 on 27 Dec 2026 from the Starship Production & Operation Timeline sheet, a section note, not stacking complete. Last recorded location remains Mega Bay 1.",
+    "S47: stacking is still under way. Latest Desk update is 20 Dec, payload and nosecone attached to the common dome. No stacking-complete claim.",
+    "S49: Starship Desk records, as a community-source note that confirms alone, that the Starship Program Super Spreadsheet lists 29 Dec 2026 as the start of stacking for Ship 49's nosecone and payload section. The stacking page still lists S49 among vehicles with no first-section claim, and data.json has no S49 lane. No second independent source was found on X or the news feeds. Not reported.",
+    "Road delay: the City of Starbase lists a Production to Pad road delay from December 29 11:59 PM to December 30 4:00 AM. The notice names no vehicle, and the delay had not started at scan time. Not a happened whole-vehicle event.",
+    "Flight 17 schedule: posts repeat the FAA CADENA planning date of NET 27 Jan 2027. Launch scheduling is left to Starship Desk. Not reported.",
+    "FAA Starship page is unchanged, last updated 9 Dec 2026. SpaceX posts since 26 Dec are Flight 16 catch footage, not an unflown-vehicle milestone.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The newest report, flux-20261229T0540Z.report.json, has an empty events list."
+  ]
+}
