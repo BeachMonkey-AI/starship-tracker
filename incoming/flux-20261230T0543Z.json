@@ -1,0 +1,33 @@
+{
+  "agent": "flux",
+  "generated_at": "2026-12-30T05:43Z",
+  "window": {
+    "from": "2026-12-27",
+    "to": "2026-12-30"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json still plots Moved to Massey's test site on 23 Dec. Starship Desk still lists Massey's, latest location record 23 Dec, no cryo recorded, updated 29 Dec 2026, 19:17 CST. Posts since the last scan still say B25 is at Massey's ahead of cryogenic proof testing. No cryo that happened.",
+    "B24: Starship Desk still lists Gigabay (Florida), latest location record 23 Dec, receiving engines. Posts since the last scan repeat the 20 Dec rollback and engine install. No new whole-vehicle move.",
+    "S44: Starship Desk still lists Mega Bay 2, latest location record 23 Dec. The possible Massey's static-fire window of 28 Dec 2026 to 7 Jan 2027 is still a planned window; Desk says the FAA notice names no vehicle or test. Posts since the last scan say Ship 44 has no static fire yet. No static fire or whole-vehicle move that happened.",
+    "S45: Desk still lists Mega Bay 2, latest location record 17 Dec. No newer whole-vehicle milestone.",
+    "S46: Desk still lists Mega Bay 2, latest location record 13 Dec. No newer whole-vehicle milestone.",
+    "B26: stacking is not complete. Desk lists Booster 26 AX:2 on 27 Dec 2026 from the Starship Production & Operation Timeline sheet, a section note, not stacking complete. Last recorded location remains Mega Bay 1.",
+    "S47: stacking is still under way. Desk's 29 Dec update is that Ship 47's A3:4 section was seen close up. A 30 Dec 00:35 UTC post by @VickiCocks15 says \"Ship 47's A3:4 section has moved into MB-1.\" That is a section move, not a whole-vehicle move, and not stacking complete.",
+    "S49: Starship Desk records, as a community-source note, that the Starship Program Super Spreadsheet lists 29 Dec 2026 as the start of stacking for Ship 49's nosecone and payload section. The stacking page still lists S49 among vehicles with no first-section claim, and data.json has no S49 lane. A 29 Dec 20:03 UTC post by @5thv3superheavy says \"The possible S49 nosecone has been stacked onto its payload bay inside Starfactory.\" The identification is hedged, so it is not a second independent confirmation. Not reported.",
+    "S48: Desk lists first section 24 Dec 2026, nosecone and payload bay section seen together in Starfactory, a community source. Posts still call the nosecone the speculated or believed S48. Not a confirmed stacking-began event for a new lane.",
+    "Road delay: the City of Starbase lists a Production to Pad road delay from December 29 11:59 PM to December 30 4:00 AM. The notice names no vehicle, and the delay had not started at scan time. Not a happened whole-vehicle event.",
+    "Flight 17 schedule: posts repeat the FAA planning date of 27 Jan 2027 and say there is no official date. Launch scheduling is left to Starship Desk. Not reported.",
+    "FAA Starship page is unchanged, last updated 9 Dec 2026. NASASpaceflight, Spaceflight Now and Space.com feeds since 26 Dec have no new unflown-vehicle build or test article.",
+    "Recent flux reports have no held, rejected or ignored event waiting on a second source. The newest report, flux-20261229T1740Z.report.json, has an empty events list."
+  ]
+}
