@@ -1,0 +1,32 @@
+{
+  "agent": "flux",
+  "generated_at": "2027-01-01T17:39Z",
+  "window": {
+    "from": "2026-12-29",
+    "to": "2027-01-01"
+  },
+  "events": [],
+  "nothing_new": [
+    "B25",
+    "B26",
+    "S45",
+    "S46",
+    "S47",
+    "B24",
+    "S44"
+  ],
+  "notes": [
+    "B25: data.json plots Cryo proof test on 30 Dec 2026. Starship Desk, updated 1 Jan 2027 08:34 CST, still lists Massey's test site, latest location record 30 Dec 2026, and a cryo test on 30 Dec 2026. Later posts describe that same cryo proof test. A 1 Jan post says Booster 25's rollback window opens Jan 2, which is planned, not a happened move. No static fire or whole-vehicle move after the cryo test. Already plotted. Not reported again.",
+    "B26: stacking is not complete. Starship Desk still marks stacking complete as not recorded and still lists the 30 Dec unconfirmed report that Booster 26's CH4 tank has begun stacking in Mega Bay 1, sourced to @5thv3superheavy. Those are section stacks. Not reported.",
+    "S47: stacking is still under way. Starship Desk still says stacking complete has no record yet. The 31 Dec transfer-tube rollout out of Starfactory is a section delivery, not a whole-vehicle move and not stacking complete. Not reported.",
+    "S45: Starship Desk still lists Mega Bay 2 after leaving Massey's on 17 Dec, latest recorded test a cryo test on 14 Dec 2026. No static fire recorded.",
+    "S46: Starship Desk still lists Mega Bay 2, latest location record 13 Dec 2026. No newer whole-vehicle milestone.",
+    "B24: Starship Desk still lists the Gigabay in Florida, latest location record 23 Dec 2026, engines installation in progress. Later posts repeat the earlier LC-39A propellant loading and the rollback. No new whole-vehicle move.",
+    "S44: Starship Desk still lists Mega Bay 2, preparing for its static fire campaign. Posts on 1 Jan say the barge You'll Thank Me Later entered the Port of Brownsville carrying horizontal transport hardware, and that S44 still needs its static fire before transport to Florida. The barge arrival is not a whole-vehicle move of Ship 44. A reply saying Ship 44 rollout on Sunday is not a happened rollout. No static fire or whole-vehicle move that happened.",
+    "S49: Starship Desk still records, as a community-source note, that the Starship Program Super Spreadsheet lists 29 Dec 2026 as the start of stacking for Ship 49's nosecone and payload section. The identification is hedged, and no second independent source was found. data.json has no S49 lane. Not reported.",
+    "S48: Desk lists first section 24 Dec 2026, sections last recorded at Starfactory, a community source. Not a confirmed stacking-began event for a new lane.",
+    "S53, S54 and S55: Desk identifies each as a Block 3 ship undergoing section fabrication in Starfactory. Identification is not stacking began. B27 and B28 have no Starship Desk vehicle page. Not reported.",
+    "Road delay: the City of Starbase beach and road access page says \"No Road Delay.\" and \"Boca Chica Beach is open.\" Not a happened whole-vehicle event.",
+    "NASASpaceflight, Spaceflight Now and Space.com have no new unflown-vehicle build or test article in this window that is not already on Starship Desk or data.json. Recent flux reports, including flux-20270101T0542Z.report.json, have empty events lists and no held, rejected or ignored event waiting on a second source."
+  ]
+}
