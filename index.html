@@ -203,6 +203,8 @@ function init(D){
 // init() runs again on every refresh: drop the previous render's listeners and observer first.
 if(init.ac)init.ac.abort();if(init.ro)init.ro.disconnect();
 const signal=(init.ac=new AbortController()).signal;
+// Keep what the reader had: past eras they opened stay open, and the scroll position is put back after the redraw.
+const wasOpen=new Set([...document.querySelectorAll('#cards details.era-sec[open]')].map(d=>d.dataset.v)),sy=window.scrollY;
 const TODAY=new Date().toLocaleDateString('en-CA'),C=D.cards;
 const SPAN=Math.max(...C.map(c=>{const ends=c.L.flatMap(l=>l.m.map(e=>e[0])).concat(c.launch||[],c.pend?TODAY:[]).sort();const st=c.L.map(l=>l.m[0][0]).sort()[0];return Math.round((new Date(ends[ends.length-1])-new Date(st))/864e5)}))+10;
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -354,7 +356,7 @@ C.forEach((c,ci)=>{
  if(ci===0||c.v!==C[ci-1].v){
   endEra();
   past=!!(c.v&&c.v!==curV);
-  cardsHtml+=past?`<details class="era-sec"><summary>${eraH(c.v,1)}</summary>`:`<section class="era-sec">${c.v?eraH(c.v,0):''}`;
+  cardsHtml+=past?`<details class="era-sec" data-v="${c.v}"${wasOpen.has(c.v)?' open':''}><summary>${eraH(c.v,1)}</summary>`:`<section class="era-sec">${c.v?eraH(c.v,0):''}`;
  }
  // Flight cards stack the ship row above the booster row, as the ship sits on top of the booster (DOM order,
  // so reading order matches); the header label follows the same order, ship first ("S43 + B23"). The factory
@@ -468,6 +470,7 @@ for(const[i,k]of[['hl','headline'],['lb','leadBold'],['cav','caveats']])if(D[k])
   document.getElementById('ms').hidden=false}}
 (init.ro=new ResizeObserver(draw)).observe(box);
 draw();
+if(sy&&window.scrollY!==sy)window.scrollTo(0,sy);
 }
 // Support popover: corrections, ideas and discussion links behind the lifebuoy button.
 {const hb=document.getElementById('hb'),sp=document.getElementById('sp');
