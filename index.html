@@ -351,10 +351,11 @@ C.forEach((c,ci)=>{
   cardsHtml+=past?`<details class="era-sec"><summary>${eraH(c.v,1)}</summary>`:`<section class="era-sec">${c.v?eraH(c.v,0):''}`;
  }
  // Flight cards stack the ship row above the booster row, as the ship sits on top of the booster (DOM order,
- // so reading order matches). The factory lineup keeps its own order. Each row keeps its data.json lane index.
+ // so reading order matches); the header label follows the same order, ship first ("S43 + B23"). The factory
+ // lineup keeps its own order. Each row keeps its data.json lane index.
  const rows=c.L.map((l,li)=>[l,li]);
  if(c.t!=='In the factory')rows.sort((a,b)=>(a[0].id[0]==='S'?0:1)-(b[0].id[0]==='S'?0:1));
- cardsHtml+=`<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${rows.map(([l,li])=>`<div class="row"><span class="vid">${VI(l)}${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>${ci===lastPend?KEY:''}`;
+ cardsHtml+=`<article class="card${c.pend?' pend':''}"><div class="rh"><span class="fn">${c.t}</span><span class="pair">${rows.map(([l])=>l.id).join(rows.length>2?', ':' + ')}</span><span class="when">${c.when}</span><span class="chip ${c.sc}">${c.st}</span><span class="days">${c.daysTxt}</span></div>${rows.map(([l,li])=>`<div class="row"><span class="vid">${VI(l)}${l.id}</span><div class="trk" data-c="${ci}" data-l="${li}"></div></div>`).join('')}<p class="note">${c.note}</p></article>${ci===lastPend?KEY:''}`;
 });
 endEra();
 document.getElementById('cards').innerHTML=cardsHtml;

@@ -70,8 +70,12 @@ class CardRows(unittest.TestCase):
         self.assertIn('data-c="${ci}" data-l="${li}"', self.loop)
         self.assertIn("l=c.L[+el.dataset.l]", self.html)
 
-    def test_pair_label_is_unchanged(self):
-        self.assertIn("${c.L.map(l=>l.id).join(c.L.length>2?', ':' + ')}", self.loop)
+    def test_pair_label_lists_ship_first(self):
+        # The header label follows the sorted rows, so flight cards read "S43 + B23"; the factory card's
+        # rows aren't re-sorted, so its label keeps its own order.
+        self.assertIn("<span class=\"pair\">${rows.map(([l])=>l.id).join(rows.length>2?', ':' + ')}</span>", self.loop)
+        self.assertNotIn("${c.L.map(l=>l.id).join(", self.loop)
+        self.assertLess(self.loop.index("rows.sort("), self.loop.index("<span class=\"pair\">"))
 
 
 if __name__ == "__main__":
