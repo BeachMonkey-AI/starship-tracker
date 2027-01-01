@@ -8,7 +8,19 @@ Above the cards, three Cadence gauges (booster build, ship build, time between l
 
 - `index.html` – the page. No build step and no dependencies beyond Google Fonts; it loads `data.json` from the same folder.
 - `data.json` – all the content: the headline, lead and caveats, and every card, vehicle and milestone. Update this file to update the page.
+- `pwa-refresh.js` – pull down to refresh and a quiet refresh on resume when the page runs as a home-screen app (see below). Self-contained, so other apps can copy it.
 - `favicon.svg` – the Starship silhouette used as the page icon.
+
+## Home-screen app
+
+Opened from the home screen (`display-mode: standalone`, or `navigator.standalone` on iOS), the page:
+
+- refreshes quietly when it comes back to the foreground, at most once a minute since the last successful load;
+- refreshes when you pull down from the very top and let go past 100 px of finger travel. A small ring follows your finger, spins while `data.json` is re-fetched and the page redrawn in place, then retracts. Let go sooner, or add a second finger, and it retracts without refreshing. There is no refresh button.
+
+If a refresh fails (offline), the page keeps what it was showing. In a normal browser tab none of this is active, and the browser's own pull-to-refresh and scrolling are unchanged.
+
+Every load of `data.json` bypasses caching: GitHub Pages serves files with a 10-minute `max-age`, so the page fetches with `cache: 'no-store'` and a unique query string, getting past both the browser's cache and the CDN's copy. There is no service worker. "Updated" at the top is `refreshed` from `data.json`, the time of the workflow's last check, not the time the page was loaded, so a refresh only changes it after the workflow has run.
 
 ## data.json format
 
@@ -43,7 +55,7 @@ Safeguards:
 
 Still by hand: the `headline` and `caveats` text, and the outcome wording on flown cards if you want more than the generated sentence.
 
-Run the tests with `python3 -m unittest discover -s tests`. To see what a run would do without writing anything: `DRY_RUN=1 python3 scripts/ingest.py`.
+Run the tests with `python3 -m unittest discover -s tests` (the pull-to-refresh tests need Node and are skipped without it). To see what a run would do without writing anything: `DRY_RUN=1 python3 scripts/ingest.py`.
 
 ## Run locally
 
