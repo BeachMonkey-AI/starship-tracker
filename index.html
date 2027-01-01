@@ -157,6 +157,8 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 /* The value sits below the needle's hub; a smaller figure keeps it clear of the inner ring's ends */
 .gw .kv{font-size:34px}
 }
+/* Pull-to-refresh indicator (installed app only, added by pwa-refresh.js): steel ring, flame arc */
+.pwa-ptr{--ptr-bg:#1b2431;--ptr-line:#3a475b;--ptr-track:var(--line);--ptr-accent:var(--fir)}
 </style>
 </head>
 <body>
@@ -194,9 +196,15 @@ h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:b
 </footer>
 <div id="tip" role="tooltip"></div>
 
+<script src="pwa-refresh.js"></script>
 <script>
 {
 function init(D){
+// init() runs again on every refresh: drop the previous render's listeners and observer first.
+if(init.ac)init.ac.abort();if(init.ro)init.ro.disconnect();
+const signal=(init.ac=new AbortController()).signal;
+// Keep what the reader had: past eras they opened stay open, and the scroll position is put back after the redraw.
+const wasOpen=new Set([...document.querySelectorAll('#cards details.era-sec[open]')].map(d=>d.dataset.v)),sy=window.scrollY;
 const TODAY=new Date().toLocaleDateString('en-CA'),C=D.cards;
 const SPAN=Math.max(...C.map(c=>{const ends=c.L.flatMap(l=>l.m.map(e=>e[0])).concat(c.launch||[],c.pend?TODAY:[]).sort();const st=c.L.map(l=>l.m[0][0]).sort()[0];return Math.round((new Date(ends[ends.length-1])-new Date(st))/864e5)}))+10;
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -348,7 +356,7 @@ C.forEach((c,ci)=>{
  if(ci===0||c.v!==C[ci-1].v){
   endEra();
   past=!!(c.v&&c.v!==curV);
-  cardsHtml+=past?`<details class="era-sec"><summary>${eraH(c.v,1)}</summary>`:`<section class="era-sec">${c.v?eraH(c.v,0):''}`;
+  cardsHtml+=past?`<details class="era-sec" data-v="${c.v}"${wasOpen.has(c.v)?' open':''}><summary>${eraH(c.v,1)}</summary>`:`<section class="era-sec">${c.v?eraH(c.v,0):''}`;
  }
  // Flight cards stack the ship row above the booster row, as the ship sits on top of the booster (DOM order,
  // so reading order matches); the header label follows the same order, ship first ("S43 + B23"). The factory
@@ -435,20 +443,20 @@ function show(b){
 function hide(){cur=null;tip.style.display='none';if(lit){lit.classList.remove('on');lit=null}}
 const box=document.getElementById('cards');
 // Closed sections lay out at width 0, so lane() skips them. Redraw once they are open.
-box.addEventListener('toggle',e=>{if(!e.target.matches||!e.target.matches('details.era-sec'))return;draw();requestAnimationFrame(draw)},true);
-box.addEventListener('pointerover',e=>{const b=e.target.closest(T);if(b&&e.pointerType==='mouse')show(b)});
-box.addEventListener('pointerout',e=>{const b=e.target.closest(T);if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hide()});
-box.addEventListener('click',e=>{const b=e.target.closest(T);if(!b)return;e.stopPropagation();show(b)});
-box.addEventListener('focusin',e=>{const b=e.target.closest('.dt');if(b)show(b)});
-box.addEventListener('focusout',hide);
+box.addEventListener('toggle',e=>{if(!e.target.matches||!e.target.matches('details.era-sec'))return;draw();requestAnimationFrame(draw)},{capture:true,signal});
+box.addEventListener('pointerover',e=>{const b=e.target.closest(T);if(b&&e.pointerType==='mouse')show(b)},{signal});
+box.addEventListener('pointerout',e=>{const b=e.target.closest(T);if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hide()},{signal});
+box.addEventListener('click',e=>{const b=e.target.closest(T);if(!b)return;e.stopPropagation();show(b)},{signal});
+box.addEventListener('focusin',e=>{const b=e.target.closest('.dt');if(b)show(b)},{signal});
+box.addEventListener('focusout',hide,{signal});
 // Cadence gauges share the tip: hover a marker, or tap it on touch.
 const kp=document.getElementById('kp');
-kp.addEventListener('pointerover',e=>{const b=e.target.closest('.gm');if(b&&e.pointerType==='mouse')show(b)});
-kp.addEventListener('pointerout',e=>{const b=e.target.closest('.gm');if(b&&e.pointerType==='mouse')hide()});
-kp.addEventListener('click',e=>{const b=e.target.closest('.gm');if(!b)return;e.stopPropagation();show(b)});
-document.addEventListener('click',e=>{if(!e.target.closest(T+',.gm'))hide()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
-window.addEventListener('scroll',hide,{passive:true});
+kp.addEventListener('pointerover',e=>{const b=e.target.closest('.gm');if(b&&e.pointerType==='mouse')show(b)},{signal});
+kp.addEventListener('pointerout',e=>{const b=e.target.closest('.gm');if(b&&e.pointerType==='mouse')hide()},{signal});
+kp.addEventListener('click',e=>{const b=e.target.closest('.gm');if(!b)return;e.stopPropagation();show(b)},{signal});
+document.addEventListener('click',e=>{if(!e.target.closest(T+',.gm'))hide()},{signal});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()},{signal});
+window.addEventListener('scroll',hide,{passive:true,signal});
 
 document.getElementById('asof').textContent=fmt(D.asOf);
 document.getElementById('rf').textContent=D.refreshed?new Date(D.refreshed.replace('Z',':00Z')).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):fmt(D.asOf);
@@ -456,11 +464,13 @@ for(const[i,k]of[['hl','headline'],['lb','leadBold'],['cav','caveats']])if(D[k])
 // Latest milestones above Cadence: the first two items of the lead, which the update writes as
 // "Latest: <vehicle>, <event> (<date>); ..." from each in-work vehicle's newest milestone, newest first.
 {const m=/^Latest:\s*(.+?)\.?$/.exec(D.lead||''),ul=document.getElementById('msl');
+ ul.replaceChildren();document.getElementById('ms').hidden=true;
  if(m){for(const it of m[1].split('; ').slice(0,2)){const li=document.createElement('li'),p=/^([^,]+)(,.*)$/.exec(it);
   if(p){const b=document.createElement('b');b.textContent=p[1];li.append(b,p[2])}else li.textContent=it;ul.append(li)}
   document.getElementById('ms').hidden=false}}
-const ro=new ResizeObserver(draw);ro.observe(box);
+(init.ro=new ResizeObserver(draw)).observe(box);
 draw();
+if(sy&&window.scrollY!==sy)window.scrollTo(0,sy);
 }
 // Support popover: corrections, ideas and discussion links behind the lifebuoy button.
 {const hb=document.getElementById('hb'),sp=document.getElementById('sp');
@@ -472,7 +482,16 @@ draw();
  document.addEventListener('click',e=>{if(!sp.hidden&&!e.target.closest('#sp,#hb'))close(document.activeElement===document.body||sp.contains(document.activeElement))});
  sp.addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('#sp,#hb'))close(false)});
 }
-fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{document.getElementById('cards').textContent='Could not load data.json ('+e.message+').'});
+// data.json: GitHub Pages serves it with a 10-minute max-age, cached by the browser and its CDN.
+// no-store skips the browser cache, and a unique query string gets past the CDN's copy, so every
+// load, including a pull-down or resume refresh, reads the file as last deployed. There is no service worker.
+// A refresh that fails (offline) leaves the page as it was.
+let loaded=false;
+const load=()=>fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(D=>{init(D);loaded=true});
+const first=load();
+first.catch(e=>{if(!loaded)document.getElementById('cards').textContent='Could not load data.json ('+e.message+').'});
+// Installed home-screen app only: pull down to refresh, and a quiet refresh on resume (see pwa-refresh.js).
+if(window.PwaRefresh)PwaRefresh.install({refresh:load,initial:first});
 }
 </script>
 </body>
