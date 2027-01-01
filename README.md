@@ -2,6 +2,8 @@
 
 A one-page infographic of SpaceX Starship V1 (Flights 1 to 6), V2 (Block 2) and V3 (Block 3): one card per booster + ship pairing, grouped by version and newest first, each vehicle's line drawn to scale in days from first stacking through cryo tests, static fires, launch and recovery. Hover or tap a dot for the milestone.
 
+Above the cards, three Cadence gauges (booster build, ship build, time between launches) show one ring per version on a shared square-root scale, V1 outside and V3 inside, each band running from that version's fastest to slowest. A white needle from the centre points at the current value, across every ring, and the legend under each gauge lists V3, V2, V1 from left to right.
+
 ## Files
 
 - `index.html` – the page. No build step and no dependencies beyond Google Fonts; it loads `data.json` from the same folder.
